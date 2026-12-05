@@ -32,7 +32,7 @@ The event name determines the scroll direction:
 `scrollUp`:: Fires when the component is passed while scrolling up.
 `scrollAny`:: Fires when the component is passed in either direction.
 
-Event names use camelCase. The component event system normalizes their names internally. Since events are stored by name, a page can have one `scrollUp`, one `scrollDown`, and one `scrollAny` page event. Components can each register their own event of the same name.
+Event names use camelCase. The component event system normalizes their names internally. A page can have one `scrollUp`, one `scrollDown`, and one `scrollAny` event.
 
 For the current session page, configure the event directly in a controller that implements `ElementsController`:
 
@@ -73,31 +73,6 @@ def page = createPage(PageBlank)
 page.onScroll('summary', 'scrollAny', 'onSummaryPassed')
 display page: page, content: c
 ----
-
-You can also configure a scroll event in the component's initialization arguments. In this form, the component itself is the crossing target:
-
-[source,groovy]
-----
-class OrdersController implements ElementsController {
-    def index() {
-        def c = createContent()
-        c.addComponent(
-            class: Label,
-            id: 'summary',
-            text: 'Order summary',
-            onScrollUp: 'onSummaryReturned',
-        )
-        display content: c
-    }
-
-    def onSummaryReturned() {
-        // Handle the component being passed while scrolling up
-        display
-    }
-}
-----
-
-The `onScrollUp`, `onScrollDown`, and `onScrollAny` initialization properties use the same event names and invoke the specified controller action when the component crosses the page boundary.
 
 [[contents]]
 === Contents

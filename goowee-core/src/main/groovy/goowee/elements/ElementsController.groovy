@@ -318,6 +318,7 @@ trait ElementsController implements Controller, RestResponder, WebRequestAware, 
 
         if (args.content) {
             PageContent content = args.content as PageContent
+            getMainPage().content = content
             content.setRenderProperties(args)
             t.renderContent(content)
 

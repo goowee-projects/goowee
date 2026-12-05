@@ -1,0 +1,69 @@
+plugins {
+    id "java-library"
+    id "maven-publish"
+    id "signing"
+}
+
+group = projectGroup
+version = projectVersion
+
+java {
+    withJavadocJar()
+    withSourcesJar()
+}
+
+jar {
+    into("META-INF/maven/$project.group/$project.name") {
+        from { generatePomFileForMavenJavaPublication }
+        rename ".*", "pom.xml"
+    }
+}
+
+publishing {
+    publications {
+        mavenJava(MavenPublication) {
+            artifactId = project.name
+            from components.java
+            pom {
+                name = project.name
+                description = project.name
+                url = "https://goowee.com"
+                licenses {
+                    license {
+                        name = "The Apache License, Version 2.0"
+                        url = "http://www.apache.org/licenses/LICENSE-2.0.txt"
+                    }
+                }
+                developers {
+                    developer {
+                        id = "gianluca.sartori"
+                        name = "Gianluca Sartori"
+                        email = "g.sartori@gmail.com"
+                    }
+                    developer {
+                        id = "francesco.piceghello"
+                        name = "Francesco Piceghello"
+                        email = "f.piceghello@gmail.com"
+                    }
+                }
+                scm {
+                    connection = 'scm:https://github.com/goowee-projects/goowee-elements.git'
+                    url = 'https://github.com/goowee-projects'
+                }
+            }
+        }
+    }
+}
+
+signing {
+    def key = System.getenv("GPG_PRIVATE_KEY")
+    def pass = System.getenv("GPG_PASSPHRASE")
+
+    if (key && pass) {
+        useInMemoryPgpKeys(key, pass)
+        sign publishing.publications.mavenJava
+
+    } else {
+        logger.lifecycle("GPG keys not found — skipping signing (probably local build)")
+    }
+}

@@ -1,0 +1,15 @@
+Third-Party Notices
+
+This product includes the following third-party software:
+
+1. JTOpen / JT400 21.0.7 (`net.sf.jt400:jt400:21.0.7`)
+   - Copyright: IBM Corp. and others.
+   - License: IBM Public License, Version 1.0.
+   - License text: `licenses/JTOpen-license.html` and the dependency JAR.
+   - Source: https://github.com/IBM/JTOpen
+
+2. OpenPDF 2.4.0 (`com.github.librepdf:openpdf:2.4.0`)
+   - Copyright: LibrePDF contributors.
+   - License: Mozilla Public License 2.0 (MPL-2.0).
+   - License text: https://www.mozilla.org/MPL/2.0/
+   - Source: https://github.com/LibrePDF/OpenPDF

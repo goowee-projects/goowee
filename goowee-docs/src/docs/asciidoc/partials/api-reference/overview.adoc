@@ -1,0 +1,3 @@
+[#api-reference]
+== API Reference
+Goowee is an https://grails.apache.org/[Apache Grails,window=_blank] plugin designed for developing enterprise applications.

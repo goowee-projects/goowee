@@ -1,0 +1,252 @@
+[[printing]]
+== Printing
+
+Goowee provides document generation from DOCX templates and can send print
+jobs to printers managed by the Goowee Print Agent.
+
+[[document-generator]]
+=== Document Generator
+
+The `DocumentGeneratorService` creates PDF or DOCX documents from DOCX
+templates. Store templates for the current tenant in
+`private/document/templates`. Pass the template name without the `.docx`
+extension. To use a localized template, add the language suffix to its
+filename, for example `invoice_it.docx`; the service uses it when available
+and falls back to `invoice.docx` otherwise.
+
+`DocumentGeneratorData` holds the values to insert into a template. Set scalar
+fields with `fields` or `addField`, repeating rows with `addTable`, and images
+with one of its `addImage` methods. Set `pdf` to `true` for PDF output or
+`false` for DOCX output. Here is an example controller:
+
+[source,groovy]
+----
+import goowee.commons.document.DocumentGeneratorData
+import goowee.elements.ElementsController
+import goowee.elements.components.Button
+import goowee.elements.contents.ContentForm
+import goowee.elements.controls.Select
+import goowee.printing.DocumentGeneratorService
+import goowee.security.SecurityService
+
+class DocumentGeneratorController implements ElementsController {
+
+    DocumentGeneratorService documentGeneratorService
+    SecurityService securityService
+
+    def index() {
+        def c = createContent(ContentForm)
+        c.form.addField(
+            class: Select,
+            id: 'template',
+            optionsFromList: documentGeneratorService.listAvailableTemplates(),
+        )
+        c.form.addField(class: Button, id: 'generate', action: 'generate', targetNew: true)
+        display content: c
+    }
+
+    def generate() {
+        String language = securityService.getCurrentUser(true).language
+        String templateName = params.template
+
+        DocumentGeneratorData data = new DocumentGeneratorData()
+        data.pdf = true
+        data.title = 'Sample document'
+        data.fields = [
+            'firstName': 'Mario',
+            'lastName' : 'Rossi',
+            'plate'    : 'FX 555 FC',
+        ]
+        data.addTable('people', [
+            [name: 'Mario Rossi', address: 'Via del Lupo, 14'],
+            [name: 'Giuseppe Verdi', address: 'Via del Lupo, 14'],
+        ])
+
+        String extension = data.pdf ? 'pdf' : 'docx'
+        OutputStream output = getDownloadOutputStream("${templateName}.${extension}", true)
+        documentGeneratorService.generateDocument(output, data, templateName, language)
+    }
+}
+----
+
+The service provides these methods:
+
+[cols="2,4",options="header"]
+|===
+|Method |Description
+
+|`listAvailableTemplates()`
+|Returns the current tenant's available DOCX template names without the
+`.docx` extension. Returns an empty list if the template directory is missing.
+
+|`generateDocument(OutputStream output, DocumentGeneratorData data, String templateName, String language)`
+|Writes the generated PDF or DOCX to the supplied stream. The stream remains
+open after the call. Throws `ElementsException` if the stream is null or the
+template is unavailable.
+
+|`generateDocument(String outputFilename, DocumentGeneratorData data, String templateName, String language)`
+|Writes the generated PDF or DOCX to the specified file. Its extension must
+match the selected format (`.pdf` or `.docx`).
+|===
+
+==== Document Data
+
+`DocumentGeneratorData` contains the fields, repeating tables, images, output
+format, and metadata passed to `DocumentGeneratorService`. The `pdf` property
+defaults to `true`; set it to `false` to generate DOCX. Metadata is set through
+the `title`, `creator`, `description`, `subject`, `keywords`, `category`,
+`contentStatus`, and `revision` properties.
+
+Each image already present in the DOCX template is assigned an automatic name
+in sequence, from the first image to the last: `image1`, `image2`, `image3`,
+and so on. Use that name when adding an image or a generated code to the
+corresponding image position. For example, `data.addImageQRCode('image2',
+'1234567890', 100, 100)` sets the second image to a QR code. The same names can
+be passed to `addImage`, `addImageEAN13`, `addImageCode128`, and the other image
+and barcode methods.
+
+[cols="2,4",options="header"]
+|===
+|Method |Description
+
+|`setFields(Map<String, String> fields)`
+|Replaces all scalar template fields.
+
+|`addField(String name, String value)`
+|Adds or replaces one scalar template field.
+
+|`addTable(String name, List<Map<String, String>> recordset)`
+|Adds or replaces a repeating table. Each row maps template field names to values.
+
+|`addImage(String name, String imagePathname, Integer width, Integer height)`
+|Loads and resizes an image to the specified dimensions.
+
+|`addImage(String name, String imagePathname, Boolean originalSize = false)`
+|Loads an image from a file. Set `originalSize` to `true` to use its original dimensions.
+
+|`addImage(String name, BufferedImage image, Boolean originalSize = false)`
+|Adds a `BufferedImage` as PNG data. Set `originalSize` to `true` to use its original dimensions.
+
+|`addImageScaleWidth(String name, String imagePathname, Integer width)`
+|Scales an image to the requested width while preserving its aspect ratio.
+
+|`addImageScaleHeight(String name, String imagePathname, Integer height)`
+|Scales an image to the requested height while preserving its aspect ratio.
+
+|`addImageEAN13(String name, String code, Integer width, Integer height)`
+|Generates and adds an EAN-13 barcode image.
+
+|`addImageUPCA(String name, String code, Integer width, Integer height)`
+|Generates and adds a UPC-A barcode image.
+
+|`addImageCode128(String name, String code, Integer width, Integer height)`
+|Generates and adds a Code 128 barcode image.
+
+|`addImageITF(String name, String code, Integer width, Integer height)`
+|Generates and adds an ITF barcode image.
+
+|`addImageDataMatrix(String name, String code, Integer width, Integer height)`
+|Generates and adds a Data Matrix barcode image.
+
+|`addImageQRCode(String name, String code, Integer width, Integer height)`
+|Generates and adds a QR code image.
+
+|`setTitle(String title)`
+|Sets the document title metadata.
+
+|`setCreator(String creator)`
+|Sets the document creator metadata.
+
+|`setDescription(String description)`
+|Sets the document description metadata.
+
+|`setSubject(String subject)`
+|Sets the document subject metadata.
+
+|`setKeywords(String keywords)`
+|Sets the document keywords metadata.
+
+|`setCategory(String category)`
+|Sets the document category metadata.
+
+|`setContentStatus(String contentStatus)`
+|Sets the document content status metadata.
+
+|`setRevision(String revision)`
+|Sets the document revision metadata.
+
+|`getHasMetadata()`
+|Returns `true` if a metadata setter has been called.
+|===
+
+[[goowee-print-agent]]
+=== Goowee Print Agent
+
+The Goowee Print Agent runs on premises, on a Windows computer where the
+printers and their drivers are installed. It connects to the Goowee application,
+sends the list of printers available to that computer, and polls for print jobs.
+You can then manage those printers in Goowee, including their settings, enabled
+status, test prints, and print queues. The agent initiates the connection, so
+the computer must be able to reach the Goowee application URL.
+
+==== Install
+
+. Generate the Windows distribution package from the
+https://github.com/goowee-projects/goowee-print-agent[Goowee Print Agent project].
+. Install Java 21 or later on the computer that will host the agent.
+. Extract the package on that computer, for example to `C:/goowee-print-agent`.
+. In Goowee, open *Printing* and then *Printers*. Open *Print Agents*, create an
+  agent with a descriptive name, and copy its API key. Keep this key secret.
+
+==== Configure
+
+In the extracted package, rename `config.yml.example` to `config.yml`. Set the
+API key created in Goowee and the full base URL of the Goowee application,
+including its context path when it has one:
+
+[source,yaml]
+----
+agent:
+  api-key: "replace-with-the-print-agent-api-key"
+  enable-print: true
+
+server:
+  url: "https://goowee.example.com/my-application/"
+  force-valid-ssl-certificate: true
+  polling-frequency-sec: 2
+  on-error-wait-sec: 30
+----
+
+`enable-print` must be `true` to send jobs to printers. The agent verifies the
+server's SSL certificate by default; keep `force-valid-ssl-certificate: true`
+for servers with a valid certificate. `polling-frequency-sec` sets how often
+the agent checks for jobs (default: 2 seconds), and `on-error-wait-sec` sets how
+long it waits after a connection or processing error (default: 30 seconds).
+The agent also supports `enable-delete` (default: `true`) to remove downloaded
+print files after processing, `spool-directory` to choose their local storage
+directory, and `use-threads` (default: `false`) to process printers in parallel.
+
+From Command Prompt, start the agent with the package's Windows script and the
+configuration file path (adjust the path if you extracted the package
+elsewhere):
+
+[source,batch]
+----
+set JAVA_OPTS=-Dspring.config.location=C:/goowee-print-agent/config.yml
+C:/goowee-print-agent/bin/run.bat
+----
+
+For a persistent Windows service, follow the package's
+`install/install.bat.example` instructions: update the paths in that file and
+`bin/service.bat.example`, remove the `.example` suffixes, and run
+`install/install.bat`.
+
+After the agent connects, open *Printing* > *Printers* in Goowee to view and
+configure the synchronized printers. Use the synchronization action in *Print
+Agents* after changing the printers installed on the host computer.
+
+image::images/quickstart/printing-printers.png[Printers synchronized from the Print Agent]
+
+Open a printer's queue to review its print jobs and their status.
+
+image::images/quickstart/printing-spool.png[Print queue for a printer]

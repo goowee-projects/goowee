@@ -1,0 +1,14 @@
+:root {
+    --page-sticky-box-gap: 1rem;
+}
+
+#page-sticky-box {
+    position: fixed;
+    top: 0;
+    z-index: 1000;
+    width: 100% !important;
+    /* Align the sticky box with the padded content layout. */
+    margin: 0 -1rem 0 -1rem;
+    padding: calc(var(--page-sticky-box-top, 0px) + var(--page-sticky-box-gap)) 1rem 0 1rem;
+    background-color: rgb(var(--elements-main-bg));
+}

@@ -1,0 +1,22 @@
+.grid-column {
+    display: flex;
+    flex-direction: column;
+}
+
+.grid-column > div {
+    flex: auto;
+}
+
+.grid-column > div > *:last-child {
+    margin-bottom: 0 !important;
+}
+
+.grid-column .grid-tag {
+    border-radius: var(--bs-border-radius-xl);
+}
+
+.grid-column.scrollable {
+    height: calc(100vh - 4rem);
+    overflow-y: auto;
+    overflow-x: hidden;
+}

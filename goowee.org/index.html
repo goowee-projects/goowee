@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDH6HHHZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try {
+                const savedChoice = localStorage.getItem('goowee-theme');
+                if (['system', 'light', 'dark'].includes(savedChoice)) {
+                    choice = savedChoice;
+                }
+            } catch (error) {
+                // Use the system preference when browser storage is unavailable.
+            }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const mobileViewport = window.matchMedia('(max-width: 760px)').matches;
+            const useSystemTheme = mobileViewport || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Build enterprise applications with AI using Goowee."/>
+    <title>Goowee — Build enterprise applications with AI</title>
+    <link rel="icon" type="image/png" href="images/brand/avatar.png"/>
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Goowee home">
+            <img src="images/brand/avatar.png" alt="Goowee" class="brand-mark"/>
+            <span class="brand-name">goowee</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
+            <a href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i> Docs</a>
+            <a href="community.php"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true">
+                <i class="fa-solid fa-desktop" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false">
+                <i class="fa-solid fa-sun" aria-hidden="true"></i>
+            </button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="home" aria-labelledby="hero-title">
+        <div class="hero-copy">
+            <h1 id="hero-title">Build Enterprise Applications with <span>AI</span></h1>
+            <div class="hero-actions">
+                <p class="hero-description hero-tagline">Speak your vision. Let <strong>Goowee Developer</strong> forge your app.</p>
+            </div>
+        </div>
+        <div class="hero-art">
+            <a class="hero-cta hero-art-cta" href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+        </div>
+    </section>
+
+    <section class="platform-section" id="platform" aria-labelledby="platform-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="platform-title">Enterprise-ready. <span>From day one.</span></h2>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card feature-web">
+                <div class="web-card-copy">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-mobile-screen-button"></i></span><h3>One application, many devices</h3></div>
+                    <div class="web-details">
+                        <p>Build one Progressive Web App (PWA) for desktops, tablets and phones. Install it on Windows, macOS, Linux, Android or iOS.</p>
+                        <div class="device-options" aria-label="Supported operating systems">
+                            <span>Windows</span><span>macOS</span><span>iOS</span>
+                            <span>Linux</span><span>Android</span>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <article class="feature-card feature-deployment" id="deployment">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-cloud-arrow-up"></i></span><h3>Deploy anywhere</h3></div>
+                <p>Deploy Goowee on your own infrastructure or in the cloud.</p>
+                <ul class="tag-list" aria-label="Deployment options">
+                    <li>On premises</li><li>Cloud</li><li>As a service</li>
+                </ul>
+            </article>
+
+            <article class="feature-card feature-auth">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span><h3>Authentication included</h3></div>
+                <p>Sign in locally, with a physical token, or through your organization&apos;s identity systems.</p>
+                <ul class="check-list">
+                    <li>Local username and password</li>
+                    <li>Hardware security tokens</li>
+                    <li>LDAP and Active Directory</li>
+                    <li>IBM i (AS/400, iSeries, System i)</li>
+                    <li>OpenID Connect
+                        <ul class="auth-sublist">
+                            <li>Google Cloud Identity</li>
+                            <li>Microsoft Entra ID</li>
+                            <li>SAP Identity Authentication Service</li>
+                        </ul>
+                    </li>
+                </ul>
+            </article>
+
+            <article class="feature-card feature-tenancy">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-database"></i></span><h3>Multi-tenant by design</h3></div>
+                <p>Run multiple tenants from the same codebase, each with a separate database and isolated data.</p>
+                <div class="tenant-visual" aria-label="One codebase serving isolated tenant databases">
+                    <span class="tenant-source">One codebase</span>
+                    <span class="tenant-branch" aria-hidden="true"></span>
+                    <span class="tenant-db">Tenant A <i></i></span>
+                    <span class="tenant-db">Tenant B <i></i></span>
+                    <span class="tenant-db">Tenant C <i></i></span>
+                </div>
+            </article>
+
+            <article class="feature-card feature-printing">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span><h3>Printing</h3></div>
+                <p>Goowee Print Agent links your on-premises printers with Goowee, allowing cloud-hosted applications to print locally while you manage printer settings and queues from Goowee.</p>
+            </article>
+
+            <div class="feature-trio">
+                <article class="feature-card feature-ux">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-layer-group"></i></span><h3>Familiar UX</h3></div>
+                    <p>Goowee apps share a familiar interface, making them easy to recognize and use.</p>
+                </article>
+
+                <article class="feature-card feature-keyboard">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-keyboard"></i></span><h3>Legacy-friendly</h3></div>
+                    <p>Goowee brings familiar AS/400-style keyboard navigation to the web.</p>
+                </article>
+
+                <article class="feature-card feature-i18n">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-language"></i></span><h3>Native i18n</h3></div>
+                    <p>Built-in internationalization makes your app easy to localize.</p>
+                    <div class="language-chips" aria-label="Example languages"><span>EN</span><span>IT</span><span>日本語</span><span>ES</span></div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="platform-section" id="for-anyone" aria-labelledby="for-anyone-title">
+        <div class="section-heading">
+            <div>
+                <h2 id="for-anyone-title">Enterprise-grade. <span>For anyone.</span></h2>
+            </div>
+        </div>
+
+        <div class="feature-grid">
+            <article class="feature-card feature-language">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span><h3>Easy to learn</h3></div>
+                <p>Goowee uses <a href="https://groovy-lang.org/" target="_blank" rel="noopener noreferrer">Apache Groovy</a> alone - no HTML, CSS or JavaScript. It is easy to learn, reducing onboarding costs. Focus on business logic, keep complexity low, and write less code. That lowers costs in traditional and AI-assisted development, with fewer tokens.</p>
+            </article>
+
+            <article class="feature-card feature-anyone">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-scale-balanced"></i></span><h3>Just use it</h3></div>
+                <p>Goowee is licensed under the <a href="https://www.apache.org/licenses/LICENSE-2.0" target="_blank" rel="noopener noreferrer">Apache License 2.0</a>, so you can use, modify, and redistribute it, including in your commercial software.</p>
+            </article>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html"><img src="images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a>
+        <a href="#home">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
+</main>
+<script src="theme.js" defer></script>
+</body>
+</html>

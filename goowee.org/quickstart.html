@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-WDH6HHHZ"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+
+        gtag('js', new Date());
+    </script>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try {
+                const savedChoice = localStorage.getItem('goowee-theme');
+                if (['system', 'light', 'dark'].includes(savedChoice)) {
+                    choice = savedChoice;
+                }
+            } catch (error) {
+                // Use the system preference when browser storage is unavailable.
+            }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const mobileViewport = window.matchMedia('(max-width: 760px)').matches;
+            const useSystemTheme = mobileViewport || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Start a Grails 8 web application and add the Goowee Developer AI skill."/>
+    <title>Quickstart — Goowee</title>
+    <link rel="icon" type="image/png" href="images/brand/avatar.png"/>
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Goowee home">
+            <img src="images/brand/avatar.png" alt="Goowee" class="brand-mark"/>
+            <span class="brand-name">goowee</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="quickstart.html" aria-current="page"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
+            <a href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i> Docs</a>
+            <a href="community.php"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true"><i class="fa-solid fa-desktop" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+
+    <div class="quickstart-page">
+        <section class="quickstart-hero" aria-labelledby="quickstart-title">
+            <p class="eyebrow">Quickstart</p>
+            <h1 id="quickstart-title">Build your first <span>AI-powered app.</span></h1>
+        </section>
+
+        <section aria-labelledby="steps-title">
+            <div class="quickstart-section-heading">
+                <p class="eyebrow" id="steps-title">Three steps to get going</p>
+            </div>
+
+            <div class="quickstart-grid">
+                <article class="feature-card quickstart-step">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-1"></i></span><h3>Java</h3></div>
+                    <p>Install the <strong>Java Development Kit (JDK), version 21</strong> or later.</p>
+                    <a class="quickstart-link" href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Java Development Kit</a>
+                </article>
+
+                <article class="feature-card quickstart-step">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-2"></i></span><h3>Grails</h3></div>
+                    <p>Forge a new <strong>Grails 8 Web Application</strong> with <strong>Java 21</strong> or later.</p>
+                    <a class="quickstart-link" href="https://grails.apache.org/start/" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Grails Forge</a>
+                </article>
+
+                <article class="feature-card quickstart-step">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-3"></i></span><h3>Goowee</h3></div>
+                    <p>Download the <strong>Goowee Developer</strong> and copy its <strong>.agents</strong> folder into your project&apos;s root directory.</p>
+                    <a class="quickstart-link" href="https://github.com/goowee-projects/goowee-developer/archive/refs/heads/main.zip" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Goowee Developer</a>
+                </article>
+
+                <div class="quickstart-section-heading quickstart-more-heading quickstart-code-heading">
+                    <p class="eyebrow">TWO STEPS TO CODE</p>
+                </div>
+
+                <article class="feature-card quickstart-step quickstart-ai">
+                    <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-face-smile"></i></span><h3>Artificial Intelligence</h3></div>
+                    <p class="quickstart-ai-description">Open the project in your coding agent and <strong>write a prompt</strong> like this. Then, continue describing what you want your app to do.</p>
+                    <div class="quickstart-prompt quickstart-ai-prompt">
+                        <p class="quickstart-shell-label">PROMPT</p>
+                        <pre class="quickstart-ai-prompt-code"><code>Build a Goowee application, a bookstore for Books and Authors.</code></pre>
+                    </div>
+                </article>
+            </div>
+
+            <article class="feature-card quickstart-step quickstart-traditional" aria-labelledby="traditional-title">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-code"></i></span><h3 id="traditional-title">Traditional coding</h3></div>
+                <p>If you prefer to write your own code, Goowee makes that easy too. Download the <strong>Goowee Application Template</strong>, run it to see Goowee in action, and explore its simple, beautiful code.</p>
+                <div class="quickstart-traditional-actions">
+                    <a class="quickstart-link" href="https://github.com/goowee-projects/goowee-app-template" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Application Template</a>
+                    <a class="quickstart-link" href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i> Documentation</a>
+                </div>
+            </article>
+        </section>
+
+        <div class="quickstart-section-heading quickstart-more-heading">
+            <p class="eyebrow">One more to go</p>
+        </div>
+
+        <article class="feature-card quickstart-step quickstart-run" aria-labelledby="run-title">
+            <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-play"></i></span><h3 id="run-title">Run</h3></div>
+            <p>Start the app and open <a href="http://localhost:8080" target="_blank" rel="noopener noreferrer"><code>http://localhost:8080</code></a>.</p>
+            <div class="quickstart-prompt quickstart-command-box">
+                <div class="quickstart-shell-group">
+                    <p class="quickstart-shell-label">Linux / macOS</p>
+                    <pre class="quickstart-shell-command"><code><span class="quickstart-shell-prompt">$</span> ./gradlew bootRun</code></pre>
+                </div>
+                <div class="quickstart-shell-group">
+                    <p class="quickstart-shell-label">Windows</p>
+                    <pre class="quickstart-shell-command"><code><span class="quickstart-shell-prompt">$</span> gradlew.bat bootRun</code></pre>
+                </div>
+            </div>
+        </article>
+
+        <section class="quickstart-printing" aria-labelledby="printing-title">
+            <div class="quickstart-section-heading quickstart-more-heading">
+                <p class="eyebrow" id="printing-title">CLOUD APPS. LOCAL PRINTERS.</p>
+            </div>
+            <article class="feature-card feature-printing">
+                <div class="card-heading"><span class="card-icon" aria-hidden="true"><i class="fa-solid fa-print"></i></span><h3>Printing</h3></div>
+                <p>Download Goowee Print Agent to print to on-premises printers from cloud-deployed applications, and manage those printers and their print queues directly from Goowee.</p>
+                <a class="printing-link" href="https://goowee.org/download/goowee-print-agent-1.0.zip" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Goowee Print Agent</a>
+            </article>
+        </section>
+    </div>
+
+    <footer class="site-footer">
+        <a class="footer-brand" href="index.html"><img src="images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a>
+        <a href="#quickstart-title">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
+    </footer>
+</main>
+<script src="theme.js" defer></script>
+</body>
+</html>

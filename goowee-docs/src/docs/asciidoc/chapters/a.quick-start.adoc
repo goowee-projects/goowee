@@ -1,0 +1,588 @@
+ifeval::["{docname}" == "index"]
+:api-reference-xref: chapters/z.api-reference.adoc
+endif::[]
+ifeval::["{docname}" != "index"]
+:api-reference-xref: z.api-reference.adoc
+endif::[]
+
+== Goals
+*Build enterprise applications with AI or through traditional coding: describe your application in a prompt for the `goowee-developer` agent, or implement it yourself with the Goowee API.*
+
+Goowee applications are designed to:
+
+. Run as Progressive Web Applications on desktops, tablets and phones, with a native-like installable experience.
+. Deploy on your own infrastructure, in the cloud, or as a service.
+. Authenticate users with local credentials, hardware tokens, LDAP and Active Directory, IBM i, or OpenID Connect.
+. Serve multiple tenants from one codebase, with a separate database and isolated data for each tenant.
+. Generate PDF documents from DOCX templates and print them on on-premises printers using the Goowee Print Agent.
+. Give users a familiar, consistent interface across applications.
+. Support keyboard navigation for users familiar with legacy systems such as AS/400.
+. Localize applications with built-in internationalization.
+
+NOTE: Goowee separates business logic from the _User Interface (GUI)_, which can reduce maintenance costs. Developers can focus on application code instead of maintaining a separate front end with HTML, CSS, and JavaScript.
+
+== Non-Goals
+*Goowee is designed for enterprise applications that benefit from a consistent, component-based interface. It may not be the right fit for:*
+
+. Simple, content-focused websites made up primarily of text, images, and basic interactions.
+. Highly visual or animation-heavy web applications.
+. Projects where the client needs strict control over the look and feel of the user interface.
+
+For these cases, the https://grails.apache.org/[Apache Grails,window=_blank] framework may be a better fit because it offers more flexibility for building a custom interface.
+
+== Apache Groovy & Grails
+Goowee applications are built with the https://grails.apache.org/[Apache Grails,window=_blank] framework and the https://groovy-lang.org/[Apache Groovy,window=_blank] programming language. The official resources below can help you get started with both.
+
+NOTE: Apache Grails is a web application framework built on https://spring.io/projects/spring-boot[Spring Boot,window=_blank]. Find the latest guides and documentation on the https://grails.apache.org/documentation.html[Grails website,window=_blank].
+
+NOTE: Apache Groovy is a JVM language that interoperates with Java. Start with the https://groovy-lang.org/documentation.html[official documentation,window=_blank] and https://groovy-lang.org/learn.html[learning resources,window=_blank].
+
+== Goowee
+Download and run the https://github.com/goowee-projects/goowee-app-template[Goowee Application Template,window=_blank] to see Goowee in action.
+
+== Basics
+In Goowee, everything is a component. Every visual element derives from the `Component` base class, so you can assemble an interface much like a set of LEGO bricks.
+
+The `org.goowee:goowee-core` Grails plugin automatically creates and manages some components for each application. Let's take a closer look.
+
+=== The Shell
+The `Shell` component provides the Goowee user interface. All Goowee applications share a common user experience and content structure.
+
+==== Login
+This is the login screen.
+
+image::images/quickstart/basics-login.png[Login]
+
+==== Home, Application Menu & Favourites
+The Application Menu is on the left. Select the Home icon at the top left to see your most relevant features (favourites).
+
+image::images/quickstart/basisc-home.png[Main Menu]
+
+==== User Menu
+Use the menu at the top right to access user options.
+
+image::images/quickstart/basics-user-menu.png[User Menu]
+
+==== Navigation Bar
+The Navigation Bar runs across the top. From left to right, it contains the Main Menu, Home, and User Menu buttons.
+
+image::images/quickstart/basisc-navigation-bar.png[Navigation Bar]
+
+==== Content
+Each feature appears as an interactive screen in the main area, framed by the shell. We call this area the Shell _Content_.
+
+image::images/quickstart/basisc-content.png[Content]
+
+You can also display content in a modal dialog. This keeps the user focused on a specific part of a feature while completing a task, such as editing an object.
+
+Modals are available in four sizes: `normal` (the default), `small`, `large`, and `fullscreen`.
+
+image::images/quickstart/basisc-content-modal.png[Modal Content]
+
+==== Hotkeys
+
+Any `Link` or `Button` can have a keyboard shortcut assigned through its `hotkey` property, using a value from the `Hotkey` class, such as `Hotkey.F12` or `Hotkey.ENTER`. Press it with `Command` on macOS or `AltGr` on Windows and Linux; holding the modifier displays the available hotkey hints.
+
+image::images/quickstart/basics-hotkeys.png[Keyboard shortcuts displayed on buttons]
+
+==== User Messages
+Applications can display messages to alert users or ask them to confirm actions.
+
+Message boxes do not accept hotkeys to confirm or cancel, protecting users from accidental key presses. To respond from the keyboard, press `Tab` to show focus on `Cancel`, then navigate normally to `OK` and press `Enter`.
+
+image::images/quickstart/basics-content-message.png[Message]
+
+==== Responsiveness
+Goowee applications adapt to desktop and mobile devices automatically, without extra work for developers. The examples below show the same application on a desktop, tablet, and phone.
+
+[.text-center]
+image::images/quickstart/basisc-device-desktop.png[Desktop]
+
+image::images/quickstart/basisc-device-tablet.png[Tablet]
+
+image::images/quickstart/basisc-device-mobile.png[Phone]
+
+=== Project Structure
+Goowee applications are Grails applications. Their project structure follows the _convention over configuration_ principle, with each folder containing a specific type of source file.
+
+----
+/myapp                      <1>
+
+  /grails-app               <2>
+    /controllers            <3>
+    /services               <4>
+    /domain                 <5>
+    /i18n                   <6>
+    /init                   <7>
+    /conf                   <8>
+
+  /src
+    /main
+      /groovy              <9>
+----
+<1> Project root
+<2> Web application root
+<3> User interface. Controller classes in this directory must end with `Controller` (for example, `PersonController`).
+<4> Business logic. Service classes in this directory must end with `Service` (for example, `PersonService`).
+<5> Domain model. Domain classes in this directory must begin with `T` (for example, `TPerson`).
+<6> Translations
+<7> Initialization
+<8> Configuration files
+<9> Other application source files
+
+Files in these folders follow the application's package structure. For example, if the main package is `myapp`, the source tree looks like this:
+
+----
+/myapp
+  /grails-app
+
+    /controllers
+      /myapp
+        MyController.groovy
+
+    /services
+      /myapp
+        MyService.groovy
+
+    /domain
+      /myapp
+        MyDomainClass.groovy
+
+    /init
+      /myapp
+        BootStrap.groovy
+
+  /src
+    /main
+      /groovy
+        /myapp
+          MyClass.groovy
+----
+
+=== Features
+
+A Goowee application contains a set of _Features_.
+
+Each feature groups visual elements that help users complete a specific task. Features appear as items in the Application Menu on the left; selecting one displays its content.
+
+Register application features in `BootStrap.groovy`.
+
+./grails-app/init/BootStrap.groovy
+[source, groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication // <1>
+
+    def init = {
+        gooweeApplication.onInit { // <2>
+            registerFeature( // <3>
+                controller: 'person',
+                icon: 'fa-user',
+            )
+        }
+    }
+}
+----
+<1> `GooweeApplication` configures the application.
+<2> Grails runs the `init = { ... }` closure each time the application starts.
+<3> Inside `gooweeApplication.onInit { ... }`, you can call any `gooweeApplication` method. Here, we call xref:{api-reference-xref}#registerFeature[`registerFeature()`].
+
+=== Controllers
+
+A _Feature_ links to a _controller_, which contains one or more _actions_.
+
+Actions that users can take in an application, such as selecting a button, are implemented as methods in a _controller_ class. Each action corresponds to a URL that the browser sends to the server. The URL follows this structure:
+
+----
+http://my.company.com/${controllerName}/${actionName}
+----
+
+For example, the following controller defines two actions that you can call at these URLs:
+
+----
+http://my.company.com/person/index <1>
+http://my.company.com/person/edit/1 <2>
+----
+
+[source, groovy]
+./grails-app/controllers/PersonController.groovy
+----
+class PersonController implements ElementsController {
+
+    def index() { // <1>
+        display ...
+    }
+
+    def edit() {  // <2>
+        def id = params.id //<3>
+        display ... //<4>
+    }
+
+}
+----
+<1> The `index` action is the default action, so you can omit its name and call `http://my.company.com/person`.
+<2> The `edit` action receives `1` as the `id` parameter.
+<3> The implicit `params` variable is a `Map` of submitted parameters. Here, it contains the `id` from the `edit` URL.
+<4> The `display` method ends the action and tells the browser which component to display.
+
+=== Services
+Keep business logic out of controllers and put it in _services_. A service is a class whose methods can be called from a controller.
+
+For example, the following service provides a `sayHello()` method.
+
+[source, groovy]
+./grails-app/services/PersonService.groovy
+----
+@Slf4j
+@CurrentTenant
+@CompileStatic
+class PersonService {
+
+    String sayHello() {
+        log.info "Saying hello to the folks!"
+        return "Hi folks!"
+    }
+
+}
+----
+
+A controller can call it like this:
+
+[source, groovy]
+./grails-app/controllers/PersonController.groovy
+----
+class PersonController implements ElementsController {
+
+    PersonService personService // <1>
+
+    def index() {
+        def hello = personService.sayHello()
+        display message: hello // <2>
+    }
+
+}
+----
+<1> The service is injected here. Its variable name is the `camelCase` version of the class name.
+<2> The `display` method renders content in the browser; here, it displays a message.
+
+=== Domain
+
+Use https://gorm.grails.org/["GORM, the Grails Object Relational Mapper",window=_blank] to map database tables to domain classes.
+
+In Grails 8, domain properties are nullable by default. Add `nullable: false` to the constraints for required properties; leave optional properties out of the constraints.
+
+[source, groovy]
+./grails-app/domain/TPerson.groovy
+----
+class TPerson implements GormEntity, MultiTenant<TPerson> { //<1>
+    Long id
+    LocalDateTime dateCreated
+
+    String firstname
+    String lastname
+    String address
+
+    static constraints = {
+        firstname nullable: false
+        lastname nullable: false
+    }
+}
+----
+<1> Goowee domain class names start with `T`, making domain classes easy to recognize in the code.
+
+=== Database Connections
+
+Each application has a `DEFAULT` database connection configured in `grails-app/conf/application.yml`. Goowee uses this connection to store its own data, and the connection cannot be changed at runtime.
+
+. Configure multiple databases for each environment (such as development, test, and production) in `application.yml`. See the https://grails.apache.org/docs/latest/guide/single.html#environments[Grails environment guide,window=_blank].
+
+. Create or edit database connections at runtime in the Goowee interface. Sign in as `super` and select `Application Management -> Connection Sources`.
+
+. You can also create database connections programmatically at runtime with `ConnectionSourceService`:
+
+./grails-app/init/BootStrap.groovy
+[source, groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication // <1>
+    ConnectionSourceService connectionSourceService // <2>
+
+    def init = {
+        gooweeApplication.onTenantInstall { String tenantId -> // <3>
+            connectionSourceService.create( // <4>
+                name: 'runtimeDatasource',
+                driverClassName: 'org.h2.Driver',
+                dbCreate: 'update',
+                username: 'sa',
+                password: '',
+                url: 'jdbc:h2:mem:DYNAMIC_CONNECTION;LOCK_TIMEOUT=10000 DB_CLOSE_ON_EXIT=TRUE',
+            )
+        }
+    }
+
+}
+----
+<1> `GooweeApplication` configures the application.
+<2> `ConnectionSourceService` is injected here.
+<3> The `onTenantInstall { ... }` closure runs the first time the application starts for the `DEFAULT` tenant and whenever a new tenant is created.
+<4> The `create()` method adds a connection. Goowee reconnects to it on subsequent starts. To change its details, sign in as `super` and select `Application Management -> Connection Sources`.
+
+=== Tenants
+
+_Multi-tenant_ applications share one codebase while connecting each tenant to a separate database, usually one per company. This keeps tenant data separate.
+
+Goowee selects the tenant based on the host name configured for it in `Application Management -> Tenants`. In development, the login screen shows the selected tenant in the lower-right corner. This indicator is hidden in production.
+
+Each tenant has its own administrator account with the default credentials `admin` / `admin`. Users belong to a single tenant, so anyone who needs access to multiple tenants must have a separate account in each one.
+
+NOTE: After signing in as the tenant administrator, change the default password under `User Menu (top right) -> Profile`.
+
+To create a tenant, sign in as `super` and select `Application Management -> Tenants`. If your application does not need multiple tenants, use the `DEFAULT` tenant, which Goowee creates automatically.
+
+=== Authentication Providers
+
+Authentication Providers control which sign-in methods are available to each tenant, such as local username and password, LDAP, or OpenID Connect. Administrators can enable providers and configure their connection details. Providers use a default order.
+
+[cols="1,2",options="header"]
+|===
+|Provider |Description
+
+|Local access (`LOCAL`)
+|Authenticates users with a Goowee username and password.
+
+|Badge/Token access (`PHYSICAL`)
+|Supports sign-in through a physical badge or token.
+
+|LDAP / Microsoft Active Directory (`LDAP`)
+|Authenticates users against an LDAP directory, including Microsoft Active Directory.
+
+|IBM i (`IBM`)
+|Authenticates users against IBM i (AS/400, iSeries, System i).
+
+|Google Cloud Identity (`GOOGLE`)
+|OpenID Connect sign-in with Google.
+
+|Microsoft Entra ID (`MS_ENTRA`)
+|OpenID Connect sign-in with Microsoft Entra ID.
+
+|SAP Identity Authentication Service (`SAP_IAS`)
+|OpenID Connect sign-in with SAP IAS.
+
+|OpenID Connect (`OIDC`)
+|OpenID Connect sign-in with another compatible identity provider.
+
+|Remember Me (`REMEMBERME`)
+|Keeps a user signed in for the configured duration; it complements a sign-in provider.
+|===
+
+image::images/quickstart/basisc-authentication-providers.png[Authentication Providers]
+
+=== User Management
+
+Users sign in to a Goowee application with a username and password. A tenant admin manages users and groups under `Tenant Management -> Users` and `Tenant Management -> Groups`.
+
+==== Users
+image::images/quickstart/basisc-users.png[Users]
+
+==== Groups
+image::images/quickstart/basisc-users-group.png[Groups]
+
+=== Audit Logs
+
+Each audit record is authenticated with an HMAC-SHA-256 fingerprint generated from its main fields using a tenant-specific secret key. Integrity verification recomputes and compares the fingerprint to detect changes; it does not encrypt the record. The audit log is intended to serve as a legally relevant register, within the evidentiary scope of integrity-authenticated but unencrypted records. HMAC is not an asymmetric digital signature.
+
+Only successful `LOGIN` and `LOGOUT` events are logged automatically. The application developer must explicitly log all other supported activities: `VIEW`, `CREATE`, `EDIT`, and `DELETE`.
+
+image::images/quickstart/bascis-audit-logs.png[Audit Logs]
+
+=== Tenant Properties
+
+Tenant Properties store configuration values separately for each tenant, allowing administrators to customize settings such as branding and business behavior for one organization without affecting others.
+
+image::images/quickstart/basics-tenant-properties.png[Tenant Properties]
+
+=== Branding
+
+Tenant Properties let each tenant present its own brand. Follow these steps to add a logo, customize the login page, and apply a color palette.
+
+==== Prepare the logo and login background
+
+Ask your preferred GPT to create a logo for the company. Specify PNG format with a transparent background so the logo can be placed over the application without a solid box. For example, use this prompt:
+
+[source,text]
+----
+Create a logo for My Company to be used in a Goowee application. Use the following color for accents: #018B84. Format is PNG with a transparent background.
+----
+
+image::images/quickstart/branding-logo-example.png[Example company logo with transparent background]
+
+Ask your preferred GPT to create a JPG background image for the login page. For example, use this prompt and adjust the company name and accent color to match your brand:
+
+[source,text]
+----
+Create a background image for My Company to be used as login background. Use the following color for accents: #018B84. Resolution is 1536x1024. Format is JPEG
+----
+
+image::images/quickstart/branding-background-example.png[Example login background image]
+
+==== Add the assets to the application
+
+Place the files in `src/main/resources/deploy/public/brand`. Use these names so Goowee can initialize the matching tenant properties when the tenant is installed:
+
+----
+src/main/resources/deploy/public/brand/
+  appicon.png
+  favicon.png
+  login-background.jpg
+  login-logo.png
+  logo.png
+----
+
+Goowee copies the assets to the tenant's public directory and sets the `APPICON`, `FAVICON`, `LOGIN_BACKGROUND_IMAGE`, `LOGIN_LOGO`, and `LOGO` properties to use them. To use different files for a tenant, update those properties under Tenant Properties. Set `LOGO_TAG` and `LOGIN_LOGO_TAG` to display labels over the application and login logos; leave either value empty to hide its label. Set `LOGIN_COPY` to show a copyright notice or other text beneath the login form.
+
+image::images/quickstart/branding-login-preview.png[Login page with custom logo and background]
+
+==== Set the tenant colors
+
+In the application menu, open _System Administration -> Settings_ (Tenant Properties) and search for `color` to find the palette settings.
+
+Use `PRIMARY_BACKGROUND_COLOR` and `PRIMARY_TEXT_COLOR` for primary actions, and `SECONDARY_BACKGROUND_COLOR` and `SECONDARY_TEXT_COLOR` for common actions and selections. The `MAIN_*` properties control the main content, while `FRAME_*` properties control frame elements. For example, set `PRIMARY_BACKGROUND_COLOR` to `#018B84` and `PRIMARY_BACKGROUND_COLOR_ALPHA` to `0.25`. Sign out and back in to reload the shell with the new colors.
+
+[.text-center]
+image::images/quickstart/branding-color-login.png[Login page with the updated color palette]
+
+image::images/quickstart/branding-color-home.png[Application home page with the updated color palette]
+
+image::images/quickstart/branding-color-form.png[Application form with the updated color palette]
+
+==== Apply branding defaults to new tenants
+
+To avoid entering the same color and login text for each tenant, set the defaults in the `GooweeApplication.onTenantInstall` callback in `BootStrap.groovy`. Inject `TenantPropertyService` into `BootStrap`, then add the properties you want to initialize:
+
+[source,groovy]
+----
+import goowee.tenant.TenantPropertyService
+
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+    TenantPropertyService tenantPropertyService
+
+    def init = {
+        gooweeApplication.onTenantInstall { String tenantId ->
+            tenantPropertyService.setString('PRIMARY_BACKGROUND_COLOR', '#018B84')
+            tenantPropertyService.setNumber('PRIMARY_BACKGROUND_COLOR_ALPHA', 0.25)
+            tenantPropertyService.setString(
+                'LOGIN_COPY',
+                'Copyright &copy; <a href="https://my-company.com" target="_blank">My Company</a><br/>Made in Italy',
+            )
+        }
+    }
+}
+----
+
+==== Override page colors at runtime
+
+Tenant Properties provide the default palette for a tenant. A controller that implements `ElementsController` can override colors on the current page with `overrideColors`. The override is stored on the page in the session and remains active for that session.
+
+Add a button to the form and handle its action by applying the new colors before redirecting back to the page:
+
+[source,groovy]
+----
+def index() {
+    def c = createContent(ContentForm)
+    c.form.addField(
+        class: Button,
+        id: 'changeColor',
+        action: 'onChangeColor',
+        text: 'Change color',
+    )
+    display content: c
+}
+
+def onChangeColor() {
+    overrideColors(
+        primaryBackgroundColor: '#018B84',
+        primaryTextColor: '#ffffff',
+    )
+    display action: 'index'
+}
+----
+
+Use the page color property names as map keys:
+
+[cols="1,2,1",options="header"]
+|===
+|Property |Purpose |Tenant default
+
+|`mainTextColor`
+|Text color for the main content.
+|`#333030`
+
+|`mainBackgroundColor`
+|Background color for the main content.
+|`#f4f1f1`
+
+|`mainForegroundColor`
+|Foreground color for the main content.
+|`#ffffff`
+
+|`frameTextColor`
+|Text color for frame elements.
+|`#f4f1f1`
+
+|`frameBackgroundColor`
+|Background color for frame elements.
+|`#333030`
+
+|`primaryTextColor`
+|Text color for primary actions.
+|`#ffffff`
+
+|`primaryBackgroundColor`
+|Background color for primary actions.
+|`#255aa8`
+
+|`primaryBackgroundColorAlpha`
+|Alpha used when shading the primary background color.
+|`0.4`
+
+|`secondaryTextColor`
+|Text color for secondary actions.
+|`#ffffff`
+
+|`secondaryBackgroundColor`
+|Background color for secondary actions.
+|`#4C4141`
+
+|`indicatorColor`
+|Color for required-field indicators, errors, notifications, and selected filter counts.
+|`#c04c48`
+|===
+
+Omit a key to leave that color unchanged.
+
+Call `overrideColors` before creating content that should use the new palette. New page content inherits the colors stored on the session page. The next request to `index` creates and renders that content with the updated colors.
+
+==== Customize the startup banner
+
+Spring Boot prints the contents of `src/main/resources/banner.txt` when the application starts. Create that file in the application, or copy `goowee-core/src/main/resources/banner.txt` as a starting point, then replace the text and ASCII art with the company name, logo, or website. For example:
+
+[source,text]
+----
+====================================
+           MY COMPANY
+       https://my-company.com
+====================================
+----
+
+The customized banner appears in the application startup logs each time it starts.
+
+== Dev Tools
+The *DEV* entries in the user menu are available only to users who belong to a group with the `ROLE_DEVELOPER` authority. They help inspect and troubleshoot the application:
+
+* *Toggle Logs* enables or disables the client's error and debug logs. When enabled, these messages appear in the browser's developer console. Logs are enabled by default when a tenant is installed in development and disabled in other environments, including production.
+* *Toggle Hints* displays additional information in the interface: component and field types and IDs, required-field markers, hidden form key fields with their names and values, and table key columns. It also prints each request's method, path, and parameters to the server console.
+* *GORM Explorer* lets developers browse the application's GORM domain classes and records at runtime, and create, edit, or delete records. Superadmins can select a tenant; other developers are restricted to their current tenant. The explorer also provides a SQL Console for executing SQL against a connection source. Changes affect the database directly.

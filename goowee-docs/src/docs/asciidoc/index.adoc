@@ -1,0 +1,20 @@
+= Goowee
+:source-highlighter: highlight.js
+:compat-mode!:
+:icons: font
+:toc: left
+:toclevels: 2
+:description: Goowee documentation and API reference
+:revnumber: {goowee-version}
+
+// Install the "AsciiDoc" IntelliJ plugin
+// IT - http://ramses.altervista.org/AppuntiAsciidoc.html
+// EN - https://asciidoctor.org/docs/asciidoc-syntax-quick-reference/
+
+include::chapters/a.quick-start.adoc[]
+
+include::chapters/b.first-application.adoc[]
+
+include::chapters/c.printing.adoc[]
+
+include::chapters/z.api-reference.adoc[]

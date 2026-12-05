@@ -1,0 +1,2 @@
+spring.devtools.livereload.enabled: true
+logging.pattern.dateformat: HH:mm:ss.SSS

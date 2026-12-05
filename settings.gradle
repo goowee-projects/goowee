@@ -1,0 +1,15 @@
+pluginManagement {
+    includeBuild("build-logic")
+}
+
+rootProject.name = projectName
+
+include "goowee-commons"
+include "goowee-core"
+include "goowee-plugin-example"
+
+include "goowee-docs"
+include "goowee-docs-book"
+include "goowee-docs-app"
+
+include "app-test"

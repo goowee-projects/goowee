@@ -1,0 +1,99 @@
+[[transitions]]
+== Transitions
+A transition is a set of instructions sent from the server to the client (browser) to update the currently displayed content. For example, selecting a book from a list can populate a text field with its description. Use transitions to implement this behavior.
+
+NOTE: See <<controls>> and <<components>> for the events available to each component.
+
+NOTE: See <<websockets>> to learn how to trigger events programmatically from sources other than user input.
+
+.grails-app/controllers/ReadController.groovy
+[source,groovy]
+----
+class ReadController implements ElementsController {
+
+    BookService bookService
+
+    def index() {
+        def c = createContent(ContentForm)
+
+        c.header.removeNextButton()
+
+        c.form.with {
+            addField(
+                class: Select,
+                id: 'book',
+                optionsFromRecordset: bookService.list(),
+                onChange: 'onChangeBook', // <1>
+            )
+            addField(
+                class: Textarea,
+                id: 'description',
+            )
+        }
+
+        display content: c
+    }
+
+    def onChangeBook() {
+        def t = createTransition() // <2>
+        def book = bookService.get(params.book)
+
+        if (book) {
+            t.set('description', book.description) // <3>
+            t.set('description', 'readonly', true) // <4>
+        } else {
+            t.set('description', null)
+            t.set('description', 'readonly', false)
+        }
+
+        display transition: t
+    }
+}
+----
+<1> We tell the `Select` field which action to execute when the `change` event occurs (See <<events>>)
+<2> We create a new Transition
+<3> The `set` method sets the value of the `description` field
+<4> We also set the `Textarea` to a `readonly` state
+
+image::images/quickstart/reference-transition.png[onChange transition]
+
+To finish, register a pretty printer for the book record and configure the `Select` control to use it when displaying items.
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerPrettyPrinter('BOOK', '${it.title} - ${it.author}') // <1>
+        }
+
+    }
+}
+----
+<1> A pretty printer called `BOOK` will display each book by title and author. The `it` variable refers to an instance of the book record (a `Map` in this case)
+
+.grails-app/controllers/ReadController.groovy
+[source,groovy]
+----
+class ReadController implements ElementsController {
+    ...
+
+        addField(
+            class: Select,
+            id: 'book',
+            optionsFromRecordset: bookService.list(),
+            prettyPrinter: 'BOOK', // <1>
+            onChange: 'onChangeBook',
+        )
+
+    ...
+}
+----
+<1> We configure the `Select` control to use the `BOOK` pretty printer to format the books
+
+image::images/quickstart/reference-transition-pretty.png[onChange transition]

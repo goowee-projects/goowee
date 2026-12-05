@@ -1,0 +1,331 @@
+[[custom-components]]
+== Custom Components
+
+A Goowee component joins a server-side model to a GSP template and a browser-side JavaScript class. CSS supplies its presentation. The `goowee-plugin-example` module demonstrates custom Chart.js components with a shared `Chart` model: `LineChart` and `DoughnutChart`. This chapter uses `LineChart` to show how the parts fit together; Chart.js is optional for custom components that do not need charts.
+
+The four parts have distinct responsibilities:
+
+* The Groovy class receives the component configuration and selects the GSP template.
+* The GSP renders HTML and exposes the component name, properties, and events through `data-21-*` attributes.
+* The JavaScript class reads those attributes and initializes browser behaviour.
+* The CSS file styles the component, while asset manifests load the CSS, JavaScript, and any third-party library in the correct order.
+
+=== Structure
+
+Keep the files under matching package and asset paths. The chart components in `goowee-plugin-example` use this layout:
+
+[source,text]
+----
+goowee-plugin-example/src/main/groovy/goowee/elements/components/
+    Chart.groovy
+    LineChart.groovy
+    DoughnutChart.groovy
+goowee-plugin-example/grails-app/views/goowee/elements/components/
+    _LineChart.gsp
+    _DoughnutChart.gsp
+goowee-plugin-example/grails-app/assets/goowee/elements/components/
+    LineChart.js
+    LineChart.css
+    DoughnutChart.js
+    DoughnutChart.css
+goowee-plugin-example/grails-app/assets/goowee/
+    libs.min.js
+    libs.min.css
+    libs/
+        chart-4.6.1.min.js
+        chart-LICENSE.md
+----
+
+The plugin loads component JavaScript and CSS from its `elements/components` asset tree and loads Chart.js from `libs.min.js`. An application can use `LineChart` and `DoughnutChart` after depending on `goowee-plugin-example`.
+
+The component does not have to use the `goowee.elements.components` package. If it uses a different GSP directory, set `viewPath` accordingly in the Groovy class. The GSP partial name must match `viewTemplate`, which defaults to the Groovy class's simple name.
+
+For a component local to an application, the same pieces can live in that application's source, views, and asset directories. It needs an asset bundle registered as shown below.
+
+The source excerpts below omit the license comment for readability. Every new source file committed to Goowee must include the canonical ASF license header used by the surrounding files.
+
+=== Groovy Model
+
+Every component extends `goowee.elements.core.Component` and accepts a `Map` constructor argument. The base constructor requires a unique `id`, registers any event arguments, and initializes common properties such as `visible`, `display`, `readonly`, `cssClass`, and `containerSpecs`.
+
+The example extracts shared chart data into an abstract class:
+
+.Example chart model: `goowee-plugin-example/src/main/groovy/goowee/elements/components/Chart.groovy`
+[source,groovy]
+----
+package goowee.elements.components
+
+import goowee.elements.core.Component
+import groovy.transform.CompileStatic
+
+@CompileStatic
+abstract class Chart extends Component {
+
+    List values
+    List labels
+    List colors
+
+    Chart(Map args) {
+        super(args)
+
+        viewPath = '/goowee/elements/components/'
+
+        values = args.values as List ?: []
+        labels = args.labels as List ?: []
+        colors = args.colors as List ?: []
+
+        containerSpecs.multiline = true
+    }
+
+    @Override
+    String getPropertiesAsJSON(Map properties = [:]) {
+        Map thisProperties = [
+            values: values,
+            labels: labels,
+            colors: colors,
+        ]
+
+        return super.getPropertiesAsJSON(thisProperties + properties)
+    }
+}
+----
+
+`getPropertiesAsJSON()` is the contract between Groovy and JavaScript. Always delegate to `super`: the base implementation adds standard component properties, removes empty values, and safely encodes the result as JSON. Do not build JSON or HTML attributes by string concatenation.
+
+The concrete component supplies layout defaults:
+
+.Example line chart class: `goowee-plugin-example/src/main/groovy/goowee/elements/components/LineChart.groovy`
+[source,groovy]
+----
+package goowee.elements.components
+
+import groovy.transform.CompileStatic
+
+@CompileStatic
+class LineChart extends Chart {
+
+    LineChart(Map args) {
+        super(args)
+
+        containerSpecs.rows = 8
+    }
+}
+----
+
+`containerSpecs` contains hints for a parent container. Here the chart requests eight rows. A parent that does not use these hints may ignore them.
+
+=== GSP Template
+
+Goowee renders a component using its `view` and passes the component itself to the template as `c`. Because `LineChart` keeps the default `viewTemplate`, its view is `/goowee/elements/components/LineChart`, resolved to the `_LineChart.gsp` partial.
+
+.Example line chart template: `goowee-plugin-example/grails-app/views/goowee/elements/components/_LineChart.gsp`
+[source,html]
+----
+<div class="component-chart-line ${c.cssClass}"
+    data-21-component="${c.className}"
+    data-21-id="${c.id}"
+    data-21-properties="${c.propertiesAsJSON}"
+    data-21-events="${c.eventsAsJSON}"
+><canvas id="${c.id}"></canvas></div>
+----
+
+The root element is the component boundary. Preserve these attributes:
+
+* `data-21-component` identifies the registered JavaScript class. The value is case-sensitive.
+* `data-21-id` identifies this instance and must be unique on the page.
+* `data-21-properties` carries the JSON produced by the Groovy class.
+* `data-21-events` carries events registered by the base `Component` class.
+
+Use `${c.cssClass}` so callers can add application-specific styling. When a component contains child Goowee components, render them with `<render:component>` or `<render:componentList>` instead of duplicating their markup.
+
+=== JavaScript
+
+The JavaScript class name must match the value of `c.className`. Extend the Goowee `Component` class, implement the lifecycle methods the component needs, and register the class after its declaration.
+
+.Example line chart script: `goowee-plugin-example/grails-app/assets/goowee/elements/components/LineChart.js`
+[source,javascript]
+----
+class LineChart extends Component {
+    static finalize($element, $root) {
+        let properties = Component.getProperties($element);
+        let canvas = $element.find('canvas')[0];
+        let color = properties.colors[0];
+
+        new Chart(canvas, {
+            type: 'line',
+            options: {
+                maintainAspectRatio: false,
+                events: ['mousemove', 'touchstart'],
+                plugins: {
+                    legend: {
+                        display: false,
+                    },
+                },
+            },
+            data: {
+                labels: properties.labels,
+                datasets: [{
+                    label: '',
+                    data: properties.values,
+                    borderColor: color,
+                    backgroundColor: color,
+                    fill: false,
+                    tension: 0.1,
+                }],
+            }
+        });
+    }
+}
+
+Component.register(LineChart);
+----
+
+Goowee components can define either or both of the optional static lifecycle methods `initialize($element, $root)` and `finalize($element, $root)`. Goowee calls `initialize()` after the component HTML has been inserted, while initializing the content and before it initializes controls. It then initializes controls and calls `finalize()` during content finalization. On the initial page load, finalization happens after the page's load event; when Goowee inserts or reinitializes content, it runs the same initialize-then-finalize sequence for that content. Already initialized components are skipped unless the content is explicitly reinitialized.
+
+Use `initialize()` to prepare component markup or state before controls are initialized. Usually, `finalize()` registers event handlers and initializes browser libraries after the markup and controls are ready. Make event registration safe to repeat because `finalize()` can run again when content is reinitialized.
+
+Goowee uses jQuery for component DOM access: `$element` is the current component as a jQuery object, and `$root` is the jQuery object for the content being initialized. For example, `$element.find('canvas')` scopes a query to one component instance, while `$element.on(...)` registers a handler. `Component.getProperties($element)` reads the server-side JSON contract. Scoping selectors to `$element` prevents one instance from changing another.
+
+The base JavaScript class also provides helpers such as `Component.getId()`, `getProperty()`, `getEvent()`, and `getValues()`. Components that expose mutable standard properties can implement static setters following existing components, for example `static setText($element, value)`.
+
+Finally, add the component styling:
+
+.Example line chart styles: `goowee-plugin-example/grails-app/assets/goowee/elements/components/LineChart.css`
+[source,css]
+----
+.component-chart-line {
+    width: 100%;
+    padding: 0.75rem;
+}
+----
+
+Prefix selectors with a component-specific class so styles do not leak into the rest of the application.
+
+=== Assets
+
+For a custom component library, create JavaScript and CSS manifests. Dependencies must appear before the components that use them. The example plugin's chart components use `libs.min.js` for Chart.js and are loaded from the plugin asset tree.
+
+.Chart.js entry in the example library manifest: `goowee-plugin-example/grails-app/assets/goowee/libs.min.js`
+[source,javascript]
+----
+//= require libs/chart-4.6.1.min
+----
+
+.Create `grails-app/assets/goowee/elements/elements-custom.js`
+[source,javascript]
+----
+//= require ../libs.min
+
+//= require components/MyComponent
+----
+
+.Create `grails-app/assets/goowee/elements/elements-custom.css`
+[source,css]
+----
+/*
+ *= require ../libs.min
+
+ *= require components/MyComponent
+ */
+----
+
+If you add more components, include their assets in these manifests. Keep third-party licenses with the assets and review their terms before distributing them.
+
+Register the bundle during application or plugin startup:
+
+.Edit `grails-app/init/com/example/BootStrap.groovy`
+[source,groovy]
+----
+package com.example
+
+import goowee.application.GooweeApplication
+import groovy.transform.CompileStatic
+
+@CompileStatic
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+        gooweeApplication.registerComponents('elements/elements-custom')
+    }
+
+    def destroy = {
+    }
+}
+----
+
+Pass the common asset path without the `.js` or `.css` extension. Goowee adds both compiled assets to every page. Registration is idempotent, but should normally happen only once for each custom bundle. Built-in core components need no additional registration.
+
+=== Usage
+
+`LineChart` and `DoughnutChart` are provided by `goowee-plugin-example`. Add that module as an application dependency:
+
+[source,groovy]
+----
+dependencies {
+    implementation project(":goowee-plugin-example")
+}
+----
+
+Once the plugin and its assets are available, add the components like any other Goowee components. This example places them in a form so the container can apply their column and row specifications:
+
+[source,groovy]
+----
+package com.example
+
+import goowee.elements.ElementsController
+import goowee.elements.components.DoughnutChart
+import goowee.elements.components.LineChart
+import goowee.elements.contents.ContentForm
+
+class ChartsController implements ElementsController {
+
+    def index() {
+        def c = createContent(ContentForm)
+        c.header.removeNextButton()
+
+        c.form.with {
+            addField(
+                class: LineChart,
+                id: 'salesTrend',
+                labels: ['Jan', 'Feb', 'Mar'],
+                values: [100, 133, 167],
+                colors: ['rgba(200, 0, 0, 0.6)'],
+                cols: 6,
+            )
+            addField(
+                class: DoughnutChart,
+                id: 'salesByBrand',
+                labels: ['FIAT', 'BMW', 'AUDI'],
+                values: [100, 133, 167],
+                colors: [
+                    'rgba(200, 0, 0, 0.6)',
+                    'rgba(0, 200, 0, 0.6)',
+                    'rgba(0, 0, 200, 0.6)',
+                ],
+                cols: 6,
+            )
+        }
+
+        display content: c
+    }
+}
+----
+
+The `id` must be unique within the page. Constructor arguments become Groovy properties, `getPropertiesAsJSON()` transfers the selected values, the GSP renders the component boundary, and each chart's `finalize()` method creates its Chart.js instance.
+
+=== Checklist
+
+Before considering a new component complete, verify that:
+
+* the Groovy class calls `super(args)` and has a unique `id` when instantiated;
+* `viewPath` and `viewTemplate` resolve to the intended GSP partial;
+* the GSP root contains the four `data-21-*` attributes and includes `c.cssClass`;
+* the Groovy and JavaScript class names match exactly;
+* the JavaScript class calls `Component.register(...)`;
+* the manifests load third-party libraries before dependent code and include the CSS file;
+* the asset bundle is registered with `gooweeApplication.registerComponents(...)`;
+* two instances can appear on the same page without sharing DOM state;
+* empty, missing, and representative property values are handled; and
+* server-side tests cover property/default behaviour, while a browser or integration test covers JavaScript initialization and interaction where practical.

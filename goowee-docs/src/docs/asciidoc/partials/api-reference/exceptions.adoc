@@ -1,0 +1,28 @@
+[[exceptions]]
+== Exceptions
+
+During development, all unhandled exceptions are displayed in the browser as follows.
+
+NOTE: In production, exception details are hidden and only a `sad face` is displayed.
+
+image::images/quickstart/reference-book-exception.png[onChange transition]
+
+To display a message box instead, add an exception handler to the controller:
+
+.grails-app/controllers/ReadController.groovy
+[source,groovy]
+----
+class ReadController implements ElementsController {
+
+    def handleException(Exception e) {
+        display exception: e
+    }
+
+    def handleMyCustomException(MyCustomException e) {
+        display exception: e
+    }
+
+}
+----
+
+image::images/quickstart/reference-book-exception-handler.png[onChange transition]

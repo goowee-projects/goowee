@@ -1,0 +1,55 @@
+.component-link span {
+    padding-right: var(--elements-spacing-y);
+}
+
+.input-group:has(.component-link[disabled]) {
+    cursor: default;
+}
+
+.component-link {
+    cursor: pointer;
+}
+
+.component-link[data-21-hotkey] {
+    position: relative;
+}
+
+.component-link[data-21-hotkey-active]::after {
+    content: attr(data-21-hotkey-label);
+    display: none;
+    position: absolute;
+    right: .5rem;
+    bottom: -.5rem;
+    z-index: 12;
+    padding: .15rem .5rem;
+    color: rgb(var(--elements-main-text));
+    background-color: rgb(var(--elements-main-bg));
+    border: 1px solid rgba(var(--elements-main-text), .45);
+    border-bottom: .15rem solid rgba(var(--elements-main-text), .50);
+    box-shadow: 0 .06rem 0 .1rem rgba(var(--elements-main-text), .65);
+    border-radius: var(--bs-border-radius-sm);
+    font-family: var(--bs-font-monospace), monospace;
+    font-size: .75em;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+body.hotkeys-visible .component-link[data-21-hotkey-active]:not([disabled])::after {
+    display: block;
+}
+
+.component-link[disabled] {
+    pointer-events: none;
+}
+
+.btn:focus-visible,
+button:focus-visible,
+.nav-link:focus-visible {
+    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+}
+
+.component-link:has([data-21-component]) {
+    text-decoration: none;
+}

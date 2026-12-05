@@ -1,0 +1,133 @@
+[[page]]
+== Page
+
+`Page` is the root page object. It provides keyboard events, scroll events, and the content area displayed within the page.
+
+[[page-keyboard-events]]
+=== Keyboard Events
+
+`PageKeyboardEvent` is a standard component already present on every `Page`. It handles hotkeys configured on `Link` and `Button` components and detects scanner-speed input from barcode and RFID readers. When it detects a scan, it invokes `keyboardEvent/onScan`; read the scanned value in that action through `scannedValue`.
+
+[source,groovy]
+----
+class KeyboardEventController implements ElementsController {
+    def onScan() {
+        String value = scannedValue
+        // Handle the scanned value
+        display
+    }
+}
+----
+
+Use the page's existing keyboard-event component; do not create or configure a separate `PageKeyboardEvent`.
+
+[[page-scroll-events]]
+=== Scroll Events
+
+Register a scroll event with `onScroll(component, event, action)`. The event fires when the top edge of the specified component crosses the page's top content boundary. If a navbar or sticky box is present, its occupied height is included in that boundary.
+
+The event name determines the scroll direction:
+
+`scrollDown`:: Fires when the component is passed while scrolling down.
+`scrollUp`:: Fires when the component is passed while scrolling up.
+`scrollAny`:: Fires when the component is passed in either direction.
+
+Event names use camelCase. The component event system normalizes their names internally. Since events are stored by name, a page can have one `scrollUp`, one `scrollDown`, and one `scrollAny` page event. Components can each register their own event of the same name.
+
+For the current session page, configure the event directly in a controller that implements `ElementsController`:
+
+[source,groovy]
+----
+class OrdersController implements ElementsController {
+    def index() {
+        def c = createContent()
+        c.addComponent(
+            class: Label,
+            id: 'summary',
+            text: 'Order summary',
+        )
+
+        onScroll('summary', 'scrollDown', 'onSummaryPassed')
+        display content: c
+    }
+
+    def onSummaryPassed() {
+        // Handle the component being passed while scrolling down
+        display
+    }
+}
+----
+
+When creating a page explicitly, register the event on that `Page` instance instead:
+
+[source,groovy]
+----
+def c = createContent()
+c.addComponent(
+    class: Label,
+    id: 'summary',
+    text: 'Order summary',
+)
+
+def page = createPage(PageBlank)
+page.onScroll('summary', 'scrollAny', 'onSummaryPassed')
+display page: page, content: c
+----
+
+You can also configure a scroll event in the component's initialization arguments. In this form, the component itself is the crossing target:
+
+[source,groovy]
+----
+class OrdersController implements ElementsController {
+    def index() {
+        def c = createContent()
+        c.addComponent(
+            class: Label,
+            id: 'summary',
+            text: 'Order summary',
+            onScrollUp: 'onSummaryReturned',
+        )
+        display content: c
+    }
+
+    def onSummaryReturned() {
+        // Handle the component being passed while scrolling up
+        display
+    }
+}
+----
+
+The `onScrollUp`, `onScrollDown`, and `onScrollAny` initialization properties use the same event names and invoke the specified controller action when the component crosses the page boundary.
+
+[[contents]]
+=== Contents
+
+`PageContent` is the base class for the content area displayed within a `Page`. Page content can contain components and controls, and a `Transition` can replace it without reloading the whole page. Goowee provides ready-to-use page content classes for common layouts. To build a custom page content area, create a `ContentBlank` and add <<components>> to it.
+
+Components are added to page content in a _vertical strip_, one after another. Components cannot be laid out directly; to create a layout, use the `Form` or `Grid` component, or create a custom component.
+
+==== PageContent
+Abstract base class for the main content area of a `Page`.
+
+==== ContentBlank
+Extends `PageContent` and provides an empty page content area that you can populate with components.
+
+==== ContentHome
+Internal page content used by the application shell for its home page. It extends `ContentBlank` and provides a `favouriteMenu` for quick access to the user's favourite features. It is not intended for direct use in application code.
+
+==== ContentHeader
+Extends `ContentBlank` and adds a sticky `Header` with a primary _Confirm_ button. By default, the button submits the component with ID `form` to the `onConfirm` action.
+
+==== ContentForm
+Extends `ContentHeader` and embeds a `Form` called `form`.
+
+==== ContentCreate
+Extends `ContentForm` and configures the header's primary button with the _Save_ label and the `onCreate` action. The button submits the `form` component.
+
+==== ContentEdit
+Extends `ContentForm` and configures the header's primary button with the _Save_ label and the `onEdit` action. The button submits the `form` component.
+
+==== ContentTable
+Extends `ContentHeader` and embeds a `Table` component. Provides a _New_ `Button` that redirects to the `create` action.
+
+By default, the table displays _Edit_ and _Delete_ actions for each row and passes the row's key values to the corresponding actions, `edit` and `onDelete`. The row's `id` is used as a key when available; otherwise, the first table column is used. _Delete_ asks for confirmation before invoking `onDelete`.

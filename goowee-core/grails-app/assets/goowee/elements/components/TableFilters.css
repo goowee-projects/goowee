@@ -1,0 +1,54 @@
+.component-filters-buttons .btn {
+    position: relative;
+}
+
+.component-filters-buttons .btn:focus {
+    z-index: 5;
+}
+
+.component-filters-buttons.btn-group .btn:hover,
+.component-filters-buttons.btn-group .btn:active,
+.component-filters-buttons.btn-group .btn:focus,
+.component-filters-buttons.btn-group .btn {
+    color: rgb(var(--elements-main-text));
+    background-color: rgb(var(--elements-main-fg));
+}
+
+.component-filters-search {
+    margin-left: var(--elements-1px);
+}
+
+.component-filters-search > .component-link:not(:last-child) {
+    margin-right: var(--elements-1px);
+}
+
+.component-filters-toggle:not(.btn.collapsed) {
+    border-top-right-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+}
+
+.component-filters-toggle.dropdown-toggle:after {
+    transform: rotate(-180deg);
+}
+
+.component-filters-toggle.dropdown-toggle.collapsed:after {
+    transform: rotate(0deg);
+}
+
+.component-filters-toggle.dropdown-toggle:after {
+    transition: .35s;
+}
+
+.component-filters-counter {
+    color: rgb(var(--elements-primary-text));
+    background-color: rgb(var(--elements-primary-bg));
+    font-size: .7rem;
+    border-radius: 1rem;
+    display: inline-block;
+    min-width: 1.05rem;
+    margin-left: -.3rem;
+}
+
+.component-filters-box {
+    background-color: rgba(var(--elements-main-fg), .75) !important;
+}

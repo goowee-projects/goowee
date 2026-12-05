@@ -1,0 +1,230 @@
+[[features]]
+== Features
+A Goowee application is a container for the features you want to make available to users. Register features in the `onInit` closure. The main menu on the right side of the GUI lists the features each user can access, based on their permissions.
+
+Implement the features in <<controllers>>.
+
+[[registerFeature]]
+=== registerFeature()
+Registers a feature.
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerFeature(
+                controller: 'book', // <1>
+                action: 'index', // <2>
+                icon: 'fa-book', // <3>
+                authorities: ['ROLE_CAN_EDIT_BOOKS'] // <4>
+            )
+            registerFeature(
+                controller: 'read',
+                icon: 'fa-glasses',
+            )
+
+            registerFeature(
+                controller: 'configuration', // <5>
+            )
+            registerFeature(
+                parent: 'configuration', // <6>
+                controller: 'authors',
+                icon: 'fa-user',
+            )
+            registerFeature(
+                parent: 'configuration',
+                controller: 'publishers',
+                icon: 'fa-user-shield',
+            )
+        }
+
+    }
+}
+----
+<1> Name of the controller that implements the feature
+<2> Name of the action to execute when the feature is clicked (default: `index`)
+<3> Menu item icon. Choose one from https://fontawesome.com/[Font Awesome,window=_blank].
+<4> The feature is displayed only to users with one of the roles in the list (default: `ROLE_USER`).
+<5> A feature with only a controller can group other features and act as their parent.
+<6> Specifies the feature's parent.
+
+****
+IMPORTANT: `ROLE_CAN_EDIT_BOOKS` is an example authority. Replace it with the authority required for your feature, and annotate the controller class with `@Secured(...)` to prevent users without that authority from accessing the feature. See <<controllers>>.
+****
+
+Available options:
+
+[cols="1,1,1,7a"]
+|===
+|Name|Type|Default|Description
+
+|`controller`
+|`String`
+|`controllerName`
+|The name of the controller that implements the feature. If not specified it is automatically set to the current controller name.
+
+|`action`
+|`String`
+|`'index'`
+|_(OPTIONAL)_ The name of the action to execute
+
+|`params`
+|`Map<String, Object>`
+|
+|_(OPTIONAL)_ Parameters to add when calling the `action` or `url`
+
+|`submit`
+|`List<String>`
+|
+|_(OPTIONAL)_ List of the component names that will be processed to retrieve the values to be passed when calling the `action` or `url`
+
+|`icon`
+|`String`
+|
+|_(OPTIONAL)_ Menu item icon, you can choose one from https://fontawesome.com/[Font Awesome,window=_blank]
+
+|`authorities`
+|`List<String>`
+|`['ROLE_USER']`
+|_(OPTIONAL)_ The feature will be displayed only to the users configured with the roles in the list
+
+|`favourite`
+|`Boolean`
+|
+|_(OPTIONAL)_ If `true` the feature will be displayed on the bookmark page as well (accessible clicking the home menu)
+
+|`url`
+|`String`
+|
+|_(OPTIONAL)_ An absolute URL. When specified it takes precedence so `controller` and `action` won't be taken into account
+
+|`direct`
+|`Boolean`
+|
+|_(OPTIONAL)_ Menu items are URLs managed by Goowee. When set to `true` the URL gets managed directly by the browser without any processing
+
+|`target`
+|`String`
+|
+|_(OPTIONAL)_ The feature will be displayed in a new browser tab with the provided name
+
+|`targetNew`
+|`String`
+|
+|_(OPTIONAL)_ The feature will be displayed in a new browser tab (`_blank`)
+
+|`confirmMessage`
+|`String`
+|
+|_(OPTIONAL)_ Message to display before the feature is displayed giving the option to cancel or confirm the operation
+
+|`infoMessage`
+|`String`
+|
+|_(OPTIONAL)_ If set, the message will be displayed instead of the feature
+|===
+
+=== registerUserFeature()
+Registers a feature in the _User Menu_. See <<registerFeature>> for the available options.
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerUserFeature(
+                controller: 'manual',
+                icon: 'fa-book',
+                targetNew: true,
+            )
+        }
+
+    }
+}
+----
+
+=== registerPrettyPrinter()
+Registers a string template for rendering an instance of a specific _Class_. You can also register a pretty printer by name alone; in that case, assign it explicitly to a control when defining the control.
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerPrettyPrinter(TProject, '${it.name}') //<1>
+            registerPrettyPrinter('PROJECT_ID', '${it.padLeft(4, "0")}') // <2>
+        }
+
+    }
+}
+----
+<1> Registers a pretty printer for the `TProject` domain class. Here, `it` refers to a `TProject` instance, and the template displays its `name` property.
+<2> Registers a pretty printer called `PROJECT_ID`. Since the project ID is a `String`, the template can call its `padLeft()` method.
+
+=== registerTransformer()
+Registers a callback for rendering an instance of a specific _Class_. Assign it explicitly to a control when defining the control.
+
+NOTE: The closure receives the value being transformed and must return a _String_.
+
+****
+IMPORTANT: Keep transformer closures fast; slow closures can affect performance.
+****
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+    SecurityService securityService
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerTransformer('USER_FULLNAME') { Object value ->
+                return securityService.getUserByUsername(value).fullname
+            }
+        }
+
+    }
+}
+----
+
+=== registerCredits()
+Registers project credits, including the people who contributed during development. A new item appears in the _User Menu_ when credits are registered.
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerCredits('Application Development',
+                'Mario Rossi',
+                'Giuseppe Verdi',
+            )
+        }
+
+    }
+}
+----

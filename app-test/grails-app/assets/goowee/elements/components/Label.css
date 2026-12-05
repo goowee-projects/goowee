@@ -1,0 +1,84 @@
+.tooltip {
+    --bs-tooltip-font-size: .9rem;
+    --bs-tooltip-color: rgb(var(--elements-frame-text));
+    --bs-tooltip-bg: rgb(var(--elements-frame-bg));
+    --bs-tooltip-padding-x: .6rem;
+    --bs-tooltip-padding-y: .25rem;
+    --bs-border-radius: var(--bs-border-radius-sm);
+}
+
+.tooltip.show {
+    opacity: 1;
+}
+
+.image-icon {
+    margin-top: -.2rem;
+    height: 1.3rem;
+    border: .15rem solid rgb(var(--elements-main-fg));
+    border-radius: 100%;
+}
+
+.component-label {
+    border-radius: 0;
+}
+
+.component-label.has-notification,
+.component-link.has-notification {
+    position: relative;
+}
+
+.component-notification {
+    position: absolute;
+    right: 0;
+    top: 0;
+    transform: translate(15%, -25%);
+    z-index: 11;
+    display: inline-flex;
+    color: rgb(var(--elements-primary-text));
+    background-color: rgb(var(--elements-indicator-color));
+    font-size: .75em;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+.component-label.tag.component-notification {
+    height: auto;
+    padding: var(--elements-spacing-y) var(--elements-spacing-x);
+    border-radius: 50rem;
+}
+
+.component-label.tag {
+    padding: var(--elements-spacing-y) var(--elements-spacing-x);
+    border-radius: var(--bs-border-radius-sm);
+    border: none !important;
+    height: 100%;
+}
+
+.component-label.text-monospace.tag {
+    padding: .5rem .642857rem;
+}
+
+.no-wrap,
+.no-wrap .text {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.soft-wrap .text {
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+.line-wrap .text {
+    white-space: pre-line;
+    word-wrap: break-word;
+}
+
+.line-break .text {
+    white-space: pre;
+    word-wrap: break-word;
+    overflow-x: scroll;
+}

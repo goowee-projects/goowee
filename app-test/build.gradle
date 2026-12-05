@@ -1,0 +1,42 @@
+plugins {
+    id "goowee-application"
+}
+
+repositories {
+    //mavenLocal()
+    mavenCentral()
+    maven {
+        url = 'https://repo.grails.org/grails/restricted'
+    }
+}
+
+dependencies {
+    implementation project(":goowee-core")
+    implementation project(":goowee-plugin-example")
+
+    // Spring Boot DevTools may cause performance slowdowns or compatibility issues on larger applications
+    developmentOnly "org.springframework.boot:spring-boot-devtools"
+
+}
+
+bootRun {
+    jvmArgs(
+            "-Xms2g",
+            "-Xmx2g",
+    )
+}
+
+configurations.all {
+    resolutionStrategy {
+        cacheChangingModulesFor 0, "seconds"
+    }
+}
+
+assets {
+    skipNonDigests = true
+    minifyOptions = [
+            //SIMPLE (default) or ADVANCED or WHITESPACE_ONLY
+            optimizationLevel: "SIMPLE",
+//            excludes: ["**/libs/**"]
+    ]
+}

@@ -1,0 +1,458 @@
+ifeval::["{docname}" == "index"]
+:api-reference-xref:
+endif::[]
+ifeval::["{docname}" != "index"]
+:api-reference-xref: z.api-reference.adoc
+endif::[]
+
+[[first-application]]
+== First Application
+=== Create
+Use https://start.grails.org[Grails Forge,window=_blank] to generate a *Web Application* with *Java 21 or later*. Goowee does not support earlier Java versions. Add the Goowee dependency to the generated Grails application:
+
+.build.gradle
+[source,groovy,subs="attributes,normal"]
+----
+dependencies {
+    ...
+    implementation "org.goowee:goowee-core:{goowee-version}"
+}
+----
+
+=== Features
+The application must declare `gooweeApplication.onInit { ... }` in `BootStrap.groovy`. Use this closure to register the movie feature:
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+
+    def init = {
+        gooweeApplication.onInit {
+            registerFeature(
+                controller: 'movie', // <1>
+                icon: 'fa-film',
+                favourite: true,
+                authorities: ['ROLE_CAN_EDIT_MOVIES'], // <2>
+            )
+        }
+    }
+}
+----
+<1> The `movie` controller name links this feature to `MovieController`.
+<2> Goowee displays the feature only to users who have the `ROLE_CAN_EDIT_MOVIES` authority.
+
+==== Authorities
+An _Authority_ is a role. Create it with `SecurityService.createAuthority()`. Assign the authority to a tenant group, then assign that group to users who should access the feature:
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+import goowee.security.SecurityService
+
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+    SecurityService securityService
+
+    def init = {
+        gooweeApplication.onTenantInstall { String tenantId ->
+            securityService.createAuthority('ROLE_CAN_EDIT_MOVIES')
+            securityService.createGroup(
+                tenantId: tenantId,
+                name: 'MOVIE_EDITORS',
+                authorities: ['ROLE_CAN_EDIT_MOVIES'],
+            )
+        }
+    }
+}
+----
+
+==== Controller
+A feature's `controller` value names the controller class that implements it. A controller implements `ElementsController` and defines the actions that handle the feature. For CRUD, define actions for displaying forms and handling updates; keep the business logic in a service.
+
+Use the same authority on the controller to protect direct requests to its URLs:
+
+.grails-app/controllers/MovieController.groovy
+[source,groovy]
+----
+@Secured(['ROLE_CAN_EDIT_MOVIES']) // <1>
+class MovieController implements ElementsController { // <2>
+
+    def index() {
+        // will display a list of movies
+    }
+
+    def create() { //<3>
+        // will display a form with the movie title
+    }
+
+    def onCreate() { // <3>
+        // will create the movie record on the database
+    }
+
+    def edit() {
+        // will display the details of a movie
+    }
+
+    def onEdit() {
+        // will update the movie record on the database
+    }
+
+    def onDelete() {
+        // will delete a movie record from the database
+    }
+}
+----
+<1> Only users with the `ROLE_CAN_EDIT_MOVIES` authority can access this controller's actions.
+<2> Implementing `ElementsController` exposes the Goowee API to this controller.
+<3> By convention, name actions that display the interface with a verb or noun. Prefix actions that execute business logic with `on`.
+
+=== Domain
+Next, define a simple data model with https://gorm.grails.org/[GORM for Hibernate,window=_blank], then build the user interface on top of it.
+
+.grails-app/domain/TMovie.groovy
+[source,groovy]
+----
+class TMovie implements GormEntity, MultiTenant<TMovie> {
+    Long id
+    LocalDateTime dateCreated
+
+    String title
+    Integer released
+
+    static hasMany = [actors: TActor]
+
+    static constraints = {
+        title nullable: false
+        released nullable: false
+    }
+}
+----
+
+.grails-app/domain/TActor.groovy
+[source,groovy]
+----
+class TActor implements GormEntity, MultiTenant<TActor> {
+    Long id
+    LocalDateTime dateCreated
+
+    String firstname
+    String lastname
+
+    static constraints = {
+        firstname nullable: false
+        lastname nullable: false
+    }
+}
+----
+
+=== Service
+Use https://gorm.grails.org/[GORM for Hibernate,window=_blank], Grails' default object-relational mapper, to implement the database operations.
+
+.grails-app/services/MovieService.groovy
+[source,groovy]
+----
+import grails.gorm.DetachedCriteria
+import grails.gorm.multitenancy.CurrentTenant
+import grails.gorm.transactions.Transactional
+import groovy.contracts.Requires
+import groovy.transform.CompileDynamic
+import groovy.transform.CompileStatic
+
+@CurrentTenant
+@CompileStatic
+class MovieService {
+
+    @CompileDynamic
+    private DetachedCriteria<TMovie> buildQuery(Map filterParams, Boolean readOnly = false) {
+        def query = TMovie.where {}
+
+        if (filterParams.containsKey('id')) {
+            query = query.where { id == filterParams.id }
+        }
+        if (filterParams.containsKey('title')) {
+            query = query.where { title == filterParams.title }
+        }
+        if (filterParams.containsKey('released')) {
+            query = query.where { released == filterParams.released }
+        }
+
+        if (filterParams.find) {
+            String search = filterParams.find.replaceAll('\\*', '%')
+            query = query.where {
+                title =~ "%${search}%"
+            }
+        }
+
+        // Add additional filters here
+
+        query.readOnly(readOnly)
+        return query
+    }
+
+    private Map getFetchAll() {
+        // Add any relationship here
+        // like references to other DomainObjects or hasMany
+        return fetch + [
+            actors: 'join',
+        ]
+    }
+
+    private Map getFetch() {
+        // Add only single-sided relationships here
+        // like references to other Domain Objects
+        // Do not fetch hasMany relationships in paginated lists,
+        // they can cause pagination issues.
+        return [:]
+    }
+
+    TMovie get(Serializable id) {
+        return find(id: id)
+    }
+
+    TMovie find(Map filterParams) {
+        return buildQuery(filterParams).get(fetch: fetchAll)
+    }
+
+    List<TMovie> list(Map filterParams = [:], Map fetchParams = [:]) {
+        if (!fetchParams.sort) {
+            fetchParams.sort = [dateCreated: 'asc']
+        }
+        if (!fetchParams.fetch) {
+            fetchParams.fetch = fetch
+        }
+
+        def query = buildQuery(filterParams)
+        return query.list(fetchParams)
+    }
+
+    Number count(Map filterParams = [:]) {
+        def query = buildQuery(filterParams)
+        return query.count()
+    }
+
+    @Transactional
+    TMovie create(Map args = [:]) {
+        if (args.failOnError == null) {
+            args.failOnError = false
+        }
+
+        TMovie obj = new TMovie(args)
+        obj.save(flush: true, failOnError: args.failOnError)
+
+        return obj
+    }
+
+    @Transactional
+    @CompileDynamic
+    @Requires({ args.id })
+    TMovie update(Map args = [:]) {
+        if (args.failOnError == null) {
+            args.failOnError = false
+        }
+
+        TMovie obj = get(args.id)
+        obj.properties = args
+        obj.save(flush: true, failOnError: args.failOnError)
+
+        return obj
+    }
+
+    @Transactional
+    void delete(Serializable id) {
+        TMovie obj = get(id)
+        if (obj) {
+            obj.delete(flush: true)
+        }
+    }
+}
+----
+
+=== Controller
+Use `ContentTable` to list records and `ContentCreate` and `ContentEdit` to create and edit them (see xref:{api-reference-xref}#contents[Contents]).
+
+.grails-app/controllers/MovieController.groovy
+[source,groovy]
+----
+@Secured(['ROLE_CAN_EDIT_MOVIES'])
+class MovieController implements ElementsController {
+
+    MovieService movieService // <1>
+
+    def index() {
+        def c = createContent(ContentTable)
+        c.table.with {
+            filters.with {
+                addField(
+                    class: TextField,
+                    id: 'find',
+                    label: TextDefault.FIND,
+                    cols: 12,
+                )
+            }
+            sortable = [
+                title: 'asc',
+            ]
+            columns = [
+                'title',
+                'released',
+            ]
+
+            body.eachRow { TableRow row, Map values ->
+                // Do not execute slow operations here to avoid slowing down the table rendering
+            }
+        }
+
+        c.table.body = movieService.list(c.table.filterParams, c.table.fetchParams)
+        c.table.paginate = movieService.count(c.table.filterParams)
+
+        display content: c
+    }
+
+    private buildForm(TMovie obj = null) {
+        def c = obj
+                ? createContent(ContentEdit)
+                : createContent(ContentCreate)
+
+        c.form.with {
+            validate = TMovie
+            addField(
+                class: TextField,
+                id: 'title',
+            )
+            addField(
+                class: NumberField,
+                id: 'released',
+            )
+        }
+
+        if (obj) {
+            c.form.values = obj
+        }
+
+        return c
+    }
+
+    def create() {
+        def c = buildForm()
+        display content: c, modal: true
+    }
+
+    def onCreate() {
+        def obj = movieService.create(params)
+        if (obj.hasErrors()) {
+            display errors: obj
+            return
+        }
+
+        display action: 'index'
+    }
+
+    def edit() {
+        def obj = movieService.get(params.id)
+        def c = buildForm(obj)
+        display content: c, modal: true
+    }
+
+    def onEdit() {
+        def obj = movieService.update(params)
+        if (obj.hasErrors()) {
+            display errors: obj
+            return
+        }
+
+        display action: 'index'
+    }
+
+    def onDelete() {
+        try {
+            movieService.delete(params.id)
+            display action: 'index'
+
+        } catch (e) {
+            display exception: e
+        }
+    }
+}
+----
+<1> The service implementation above is injected here.
+
+=== URL Path
+You can serve the Goowee shell under a path within your site. In this example, the shell is available at `http://localhost:8080/admin`, while the website remains at `/`. Set `SHELL_URL_MAPPING` to `/admin` and configure the landing paths users should reach after signing in and out.
+
+Add the tenant properties to the existing `BootStrap.groovy`, alongside the `onInit` closure that registers the movie feature:
+
+.grails-app/init/BootStrap.groovy
+[source,groovy]
+----
+import goowee.security.SecurityService
+
+class BootStrap {
+
+    GooweeApplication gooweeApplication
+    TenantPropertyService tenantPropertyService
+    SecurityService securityService
+
+    def init = {
+
+        gooweeApplication.onInit {
+            registerFeature(
+                controller: 'movie',
+                icon: 'fa-film',
+                favourite: true,
+                authorities: ['ROLE_CAN_EDIT_MOVIES'],
+            )
+        }
+
+        gooweeApplication.onTenantInstall { String tenantId ->
+            securityService.createAuthority('ROLE_CAN_EDIT_MOVIES')
+            securityService.createGroup(
+                tenantId: tenantId,
+                name: 'MOVIE_EDITORS',
+                authorities: ['ROLE_CAN_EDIT_MOVIES'],
+            )
+            tenantPropertyService.setString('SHELL_URL_MAPPING', '/admin')
+            tenantPropertyService.setString('LOGIN_LANDING_URL', '/') // <1>
+            tenantPropertyService.setString('LOGOUT_LANDING_URL', '/') // <2>
+        }
+
+    }
+}
+----
+<1> After sign-in, the shell redirects to this path.
+<2> After sign-out, the shell redirects to this path.
+
+Add URL mappings for both the website root and the Goowee shell path. Here, `/` opens `WebsiteController`, and `/admin` opens the shell:
+
+.grails-app/controllers/WebsiteUrlMappings.groovy
+[source,groovy]
+----
+class WebsiteUrlMappings {
+
+    static mappings = {
+        "/"(controller: 'website')
+        "/admin"(controller: 'shell') // <1>
+    }
+
+}
+----
+<1> This path must match the `SHELL_URL_MAPPING` tenant property.
+
+=== Run
+To display Spring Boot and Goowee logs, add these properties to:
+
+.grails-app/conf/application.yml
+[source,yaml]
+----
+logging:
+  level:
+    org.springframework.boot.SpringApplication: INFO
+    goowee: INFO
+----
+
+Start the application from its root directory with `./gradlew bootRun`. Open `http://localhost:8080/admin` and sign in as the system administrator with username `super` and password `super`. You can then create, list, edit, and delete movies.
+
+image::images/quickstart/basics-login.png[Login]

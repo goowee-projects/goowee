@@ -709,6 +709,14 @@ abstract class Component implements WebRequestAware, Serializable {
         return events.find { it.key == eventName } ? true : false
     }
 
+    ComponentEvent getEvent(String event) {
+        return events[event?.toLowerCase()]
+    }
+
+    void removeEvent(String event) {
+        events.remove(event?.toLowerCase())
+    }
+
     void addContainerAttribute(String name, String value) {
         containerSpecs.attributes[name] = value
     }

@@ -45,6 +45,8 @@ import org.grails.web.util.WebUtils
 @CompileStatic
 abstract class Page extends Component {
 
+    private static final String SCROLL_EVENTS_REQUEST_ATTRIBUTE = '_21ScrollEvents'
+
     /** The modal dialog container for this page. */
     PageModal modal
 
@@ -93,8 +95,29 @@ abstract class Page extends Component {
     }
 
     void setContent(PageContent content) {
+        replacePageScrollEvents()
+        this.scrollEvents = getRequestScrollEvents()
         this.@content = content
         applyScrollEvents(content)
+    }
+
+    private List<Map<String, String>> getRequestScrollEvents() {
+        List<Map<String, String>> requestScrollEvents = request.getAttribute(SCROLL_EVENTS_REQUEST_ATTRIBUTE) as List<Map<String, String>>
+        if (requestScrollEvents == null) {
+            requestScrollEvents = []
+            request.setAttribute(SCROLL_EVENTS_REQUEST_ATTRIBUTE, requestScrollEvents)
+        }
+
+        return requestScrollEvents
+    }
+
+    private void replacePageScrollEvents() {
+        for (String eventName in ['scrollup', 'scrolldown', 'scrollany']) {
+            ComponentEvent pageEvent = getEvent(eventName)
+            if (pageEvent?.params?.containsKey('_21ScrolledComponentId')) {
+                removeEvent(eventName)
+            }
+        }
     }
 
     /**
@@ -150,12 +173,9 @@ abstract class Page extends Component {
         }
 
         Map<String, String> scrollEvent = [component: component, event: eventName, action: action]
-        scrollEvents.removeAll { it.component == component && it.event == eventName }
-        scrollEvents.add(scrollEvent)
-
-        if (content) {
-            applyScrollEvent(content, scrollEvent)
-        }
+        List<Map<String, String>> requestScrollEvents = getRequestScrollEvents()
+        requestScrollEvents.removeAll { it.component == component && it.event == eventName }
+        requestScrollEvents.add(scrollEvent)
     }
 
     private void applyScrollEvents(PageContent content) {
@@ -186,12 +206,6 @@ abstract class Page extends Component {
 
         if (target) {
             target.on([
-                event : scrollEvent.event,
-                action: scrollEvent.action,
-                params: [_21ScrolledComponentId: componentId],
-            ])
-        } else {
-            on([
                 event : scrollEvent.event,
                 action: scrollEvent.action,
                 params: [_21ScrolledComponentId: componentId],

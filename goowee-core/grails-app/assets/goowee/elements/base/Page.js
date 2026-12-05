@@ -115,7 +115,7 @@ class Page {
             log.error('Error finalizing content for "' + page.name + '": ' + e);
         }
 
-        PageEvents.refresh();
+        PageEvents.initialize();
     }
 
     static deactivateComponents() {

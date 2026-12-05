@@ -245,8 +245,8 @@ After the agent connects, open *Printing* > *Printers* in Goowee to view and
 configure the synchronized printers. Use the synchronization action in *Print
 Agents* after changing the printers installed on the host computer.
 
-image::images/quickstart/printing-printers.png[Printers synchronized from the Print Agent]
+image::images/printing-printers.png[Printers synchronized from the Print Agent]
 
 Open a printer's queue to review its print jobs and their status.
 
-image::images/quickstart/printing-spool.png[Print queue for a printer]
+image::images/printing-spool.png[Print queue for a printer]

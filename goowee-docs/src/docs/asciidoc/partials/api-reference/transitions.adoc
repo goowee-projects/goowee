@@ -55,7 +55,7 @@ class ReadController implements ElementsController {
 <3> The `set` method sets the value of the `description` field
 <4> We also set the `Textarea` to a `readonly` state
 
-image::images/quickstart/reference-transition.png[onChange transition]
+image::images/reference-transition.png[onChange transition]
 
 To finish, register a pretty printer for the book record and configure the `Select` control to use it when displaying items.
 
@@ -96,4 +96,4 @@ class ReadController implements ElementsController {
 ----
 <1> We configure the `Select` control to use the `BOOK` pretty printer to format the books
 
-image::images/quickstart/reference-transition-pretty.png[onChange transition]
+image::images/reference-transition-pretty.png[onChange transition]

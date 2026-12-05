@@ -156,11 +156,11 @@ class BookService {
 
 Book listing:
 
-image::images/quickstart/reference-book-List.png[Book listing]
+image::images/reference-book-List.png[Book listing]
 
 Editing a book:
 
-image::images/quickstart/reference-book-edit.png[Editing a book]
+image::images/reference-book-edit.png[Editing a book]
 
 [[validation]]
 === Validation
@@ -364,7 +364,7 @@ class BookController implements ElementsController {
 
 NOTE: To see which URL each button calls, hover over the _Delete_, _Create_, or _Save_ button and check the bottom-left corner of your browser.
 
-image::images/quickstart/reference-book-validation.png[Book listing]
+image::images/reference-book-validation.png[Book listing]
 
 === Internationalization (i18n)
 When building the GUI, Goowee automatically suggests labels for components that need text. To translate a label, add its key and translation to the appropriate `grails-app/i18n/messages_*.properties` file.
@@ -384,7 +384,7 @@ book.title=Title
 book.author=Author
 ----
 
-image::images/quickstart/reference-book-en.png[Book listing]
+image::images/reference-book-en.png[Book listing]
 
 Italian:
 
@@ -399,11 +399,11 @@ book.title=Titolo
 book.author=Autore
 ----
 
-image::images/quickstart/reference-book-it.png[Book listing]
+image::images/reference-book-it.png[Book listing]
 
 The _User Menu_ automatically displays the available languages based on the language files present.
 
-image::images/quickstart/reference-book-languages.png[Available languages]
+image::images/reference-book-languages.png[Available languages]
 
 === display()
 The `display` method is a key Goowee feature. It renders the GUI on the server and sends it to the browser.

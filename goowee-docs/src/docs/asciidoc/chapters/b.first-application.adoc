@@ -455,4 +455,4 @@ logging:
 
 Start the application from its root directory with `./gradlew bootRun`. Open `http://localhost:8080/admin` and sign in as the system administrator with username `super` and password `super`. You can then create, list, edit, and delete movies.
 
-image::images/quickstart/basics-login.png[Login]
+image::images/basics-login.png[Login]

@@ -5,7 +5,7 @@ During development, all unhandled exceptions are displayed in the browser as fol
 
 NOTE: In production, exception details are hidden and only a `sad face` is displayed.
 
-image::images/quickstart/reference-book-exception.png[onChange transition]
+image::images/reference-book-exception.png[onChange transition]
 
 To display a message box instead, add an exception handler to the controller:
 
@@ -25,4 +25,4 @@ class ReadController implements ElementsController {
 }
 ----
 
-image::images/quickstart/reference-book-exception-handler.png[onChange transition]
+image::images/reference-book-exception-handler.png[onChange transition]

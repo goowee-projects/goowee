@@ -51,56 +51,56 @@ The `Shell` component provides the Goowee user interface. All Goowee application
 ==== Login
 This is the login screen.
 
-image::images/quickstart/basics-login.png[Login]
+image::images/basics-login.png[Login]
 
 ==== Home, Application Menu & Favourites
 The Application Menu is on the left. Select the Home icon at the top left to see your most relevant features (favourites).
 
-image::images/quickstart/basisc-home.png[Main Menu]
+image::images/basisc-home.png[Main Menu]
 
 ==== User Menu
 Use the menu at the top right to access user options.
 
-image::images/quickstart/basics-user-menu.png[User Menu]
+image::images/basics-user-menu.png[User Menu]
 
 ==== Navigation Bar
 The Navigation Bar runs across the top. From left to right, it contains the Main Menu, Home, and User Menu buttons.
 
-image::images/quickstart/basisc-navigation-bar.png[Navigation Bar]
+image::images/basisc-navigation-bar.png[Navigation Bar]
 
 ==== Content
 Each feature appears as an interactive screen in the main area, framed by the shell. We call this area the Shell _Content_.
 
-image::images/quickstart/basisc-content.png[Content]
+image::images/basisc-content.png[Content]
 
 You can also display content in a modal dialog. This keeps the user focused on a specific part of a feature while completing a task, such as editing an object.
 
 Modals are available in four sizes: `normal` (the default), `small`, `large`, and `fullscreen`.
 
-image::images/quickstart/basisc-content-modal.png[Modal Content]
+image::images/basisc-content-modal.png[Modal Content]
 
 ==== Hotkeys
 
 Any `Link` or `Button` can have a keyboard shortcut assigned through its `hotkey` property, using a value from the `Hotkey` class, such as `Hotkey.F12` or `Hotkey.ENTER`. Press it with `Command` on macOS or `AltGr` on Windows and Linux; holding the modifier displays the available hotkey hints.
 
-image::images/quickstart/basics-hotkeys.png[Keyboard shortcuts displayed on buttons]
+image::images/basics-hotkeys.png[Keyboard shortcuts displayed on buttons]
 
 ==== User Messages
 Applications can display messages to alert users or ask them to confirm actions.
 
 Message boxes do not accept hotkeys to confirm or cancel, protecting users from accidental key presses. To respond from the keyboard, press `Tab` to show focus on `Cancel`, then navigate normally to `OK` and press `Enter`.
 
-image::images/quickstart/basics-content-message.png[Message]
+image::images/basics-content-message.png[Message]
 
 ==== Responsiveness
 Goowee applications adapt to desktop and mobile devices automatically, without extra work for developers. The examples below show the same application on a desktop, tablet, and phone.
 
 [.text-center]
-image::images/quickstart/basisc-device-desktop.png[Desktop]
+image::images/basisc-device-desktop.png[Desktop]
 
-image::images/quickstart/basisc-device-tablet.png[Tablet]
+image::images/basisc-device-tablet.png[Tablet]
 
-image::images/quickstart/basisc-device-mobile.png[Phone]
+image::images/basisc-device-mobile.png[Phone]
 
 === Project Structure
 Goowee applications are Grails applications. Their project structure follows the _convention over configuration_ principle, with each folder containing a specific type of source file.
@@ -377,17 +377,17 @@ Authentication Providers control which sign-in methods are available to each ten
 |Keeps a user signed in for the configured duration; it complements a sign-in provider.
 |===
 
-image::images/quickstart/basisc-authentication-providers.png[Authentication Providers]
+image::images/basisc-authentication-providers.png[Authentication Providers]
 
 === User Management
 
 Users sign in to a Goowee application with a username and password. A tenant admin manages users and groups under `Tenant Management -> Users` and `Tenant Management -> Groups`.
 
 ==== Users
-image::images/quickstart/basisc-users.png[Users]
+image::images/basisc-users.png[Users]
 
 ==== Groups
-image::images/quickstart/basisc-users-group.png[Groups]
+image::images/basisc-users-group.png[Groups]
 
 === Audit Logs
 
@@ -395,13 +395,13 @@ Each audit record is authenticated with an HMAC-SHA-256 fingerprint generated fr
 
 Only successful `LOGIN` and `LOGOUT` events are logged automatically. The application developer must explicitly log all other supported activities: `VIEW`, `CREATE`, `EDIT`, and `DELETE`.
 
-image::images/quickstart/bascis-audit-logs.png[Audit Logs]
+image::images/bascis-audit-logs.png[Audit Logs]
 
 === Tenant Properties
 
 Tenant Properties store configuration values separately for each tenant, allowing administrators to customize settings such as branding and business behavior for one organization without affecting others.
 
-image::images/quickstart/basics-tenant-properties.png[Tenant Properties]
+image::images/basics-tenant-properties.png[Tenant Properties]
 
 === Branding
 
@@ -416,7 +416,7 @@ Ask your preferred GPT to create a logo for the company. Specify PNG format with
 Create a logo for My Company to be used in a Goowee application. Use the following color for accents: #018B84. Format is PNG with a transparent background.
 ----
 
-image::images/quickstart/branding-logo-example.png[Example company logo with transparent background]
+image::images/branding-logo-example.png[Example company logo with transparent background]
 
 Ask your preferred GPT to create a JPG background image for the login page. For example, use this prompt and adjust the company name and accent color to match your brand:
 
@@ -425,7 +425,7 @@ Ask your preferred GPT to create a JPG background image for the login page. For 
 Create a background image for My Company to be used as login background. Use the following color for accents: #018B84. Resolution is 1536x1024. Format is JPEG
 ----
 
-image::images/quickstart/branding-background-example.png[Example login background image]
+image::images/branding-background-example.png[Example login background image]
 
 ==== Add the assets to the application
 
@@ -442,7 +442,7 @@ src/main/resources/deploy/public/brand/
 
 Goowee copies the assets to the tenant's public directory and sets the `APPICON`, `FAVICON`, `LOGIN_BACKGROUND_IMAGE`, `LOGIN_LOGO`, and `LOGO` properties to use them. To use different files for a tenant, update those properties under Tenant Properties. Set `LOGO_TAG` and `LOGIN_LOGO_TAG` to display labels over the application and login logos; leave either value empty to hide its label. Set `LOGIN_COPY` to show a copyright notice or other text beneath the login form.
 
-image::images/quickstart/branding-login-preview.png[Login page with custom logo and background]
+image::images/branding-login-preview.png[Login page with custom logo and background]
 
 ==== Set the tenant colors
 
@@ -451,11 +451,11 @@ In the application menu, open _System Administration -> Settings_ (Tenant Proper
 Use `PRIMARY_BACKGROUND_COLOR` and `PRIMARY_TEXT_COLOR` for primary actions, and `SECONDARY_BACKGROUND_COLOR` and `SECONDARY_TEXT_COLOR` for common actions and selections. The `MAIN_*` properties control the main content, while `FRAME_*` properties control frame elements. For example, set `PRIMARY_BACKGROUND_COLOR` to `#018B84` and `PRIMARY_BACKGROUND_COLOR_ALPHA` to `0.25`. Sign out and back in to reload the shell with the new colors.
 
 [.text-center]
-image::images/quickstart/branding-color-login.png[Login page with the updated color palette]
+image::images/branding-color-login.png[Login page with the updated color palette]
 
-image::images/quickstart/branding-color-home.png[Application home page with the updated color palette]
+image::images/branding-color-home.png[Application home page with the updated color palette]
 
-image::images/quickstart/branding-color-form.png[Application form with the updated color palette]
+image::images/branding-color-form.png[Application form with the updated color palette]
 
 ==== Apply branding defaults to new tenants
 

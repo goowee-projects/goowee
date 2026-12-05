@@ -4,9 +4,6 @@
     <%-- Header --%>
     <page:header component="${c}" />
 
-    <%-- Custom Page CSS --%>
-    <asset:stylesheet src="elements/pages/PageBlank.css" />
-
     <%-- Colors --%>
     <page:colors component="${c}"/>
 </head>
@@ -24,9 +21,6 @@
 
     <%-- Footer --%>
     <page:footer component="${c}" />
-
-    <%-- Custom Page JS --%>
-    <asset:javascript src="elements/pages/PageBlank.js" />
 
     <%-- Page Init --%>
     <page:initialize />

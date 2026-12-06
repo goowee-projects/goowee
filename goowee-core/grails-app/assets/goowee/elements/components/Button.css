@@ -8,8 +8,11 @@ button,
     border: none;
 }
 
-.input-group:has(> .component-button) {
-    --elements-focus-border-radius: var(--bs-border-radius);
+.component-button > .component-link:focus-visible,
+.component-button > button:focus-visible {
+    position: relative;
+    z-index: 5;
+    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
 }
 
 .component-button button {

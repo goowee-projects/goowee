@@ -53,13 +53,25 @@ class Form extends Component {
                 return;
             }
 
-            FormField.setError($field, message);
+            let $control = $field.find('[data-21-control]');
+            if ($control.length) {
+                Control.setError($control, message);
+            } else {
+                FormField.setError($field, message);
+            }
         }
     }
 
     static resetErrors($element) {
-        $element.find('.error-message').addClass('d-none');
-        $element.find('.input-group').removeClass('error-highlight');
+        $element.find('[data-21-component="FormField"]').each(function () {
+            let $field = $(this);
+            let $control = $field.find('[data-21-control]');
+            if ($control.length) {
+                Control.setError($control, null);
+            } else {
+                FormField.setError($field, null);
+            }
+        });
     }
 }
 

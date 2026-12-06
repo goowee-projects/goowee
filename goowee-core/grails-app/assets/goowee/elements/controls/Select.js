@@ -64,7 +64,7 @@ class Select extends Control {
 
         $element.find('.vscomp-value').off('click.select').on('click.select', Select.onValueClick);
         $element.closest('.input-group').children('.component-link').off('keydown.select').on('keydown.select', Select.onActionKeyDown);
-        $element.closest('.input-group').children('.component-help').off('keydown.select').on('keydown.select', Select.onHelpKeyDown);
+        $element.closest('.component-form-field').find('.component-help').off('keydown.select').on('keydown.select', Select.onHelpKeyDown);
         $element.closest('form').off('keydown.selectNavigation').on('keydown.selectNavigation', Select.onFormKeyDown);
         $element.off('beforeOpen').on('beforeOpen', Select.onOpen);
         $element.off('change').on('change', Select.onChange);
@@ -184,14 +184,11 @@ class Select extends Control {
         if (event.key !== 'Tab' || !event.shiftKey) return;
 
         let $element = $(event.currentTarget);
-        let $group = $element.closest('.input-group');
-        let $actions = $group
+        let $field = $element.closest('.component-form-field');
+        let $select = $field.find('[data-21-control="Select"]:not([disabled])').first();
+        let $actions = $select.closest('.input-group')
             .children('.component-link:not([disabled])')
             .filter(':visible');
-
-        let $select = $group
-            .closest('.input-group')
-            .children('[data-21-control="Select"]:not([disabled])');
 
         if (!$select.length) return;
 
@@ -390,9 +387,15 @@ class Select extends Control {
     }
 
     static getTrailingFocusable($element) {
-        return $element.closest('.input-group')
-            .children('.component-link:not([disabled]), .component-help:not(:disabled)')
-            .filter(':visible');
+        let $inputGroup = $element.closest('.input-group');
+        let $focusGroup = $inputGroup.parent('.control-focus-group');
+        let $focusable = $inputGroup.children('.component-link:not([disabled])');
+
+        if ($focusGroup.length) {
+            $focusable = $focusable.add($focusGroup.children('.component-help:not(:disabled)'));
+        }
+
+        return $focusable.filter(':visible');
     }
 
     /**

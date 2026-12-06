@@ -124,6 +124,23 @@ abstract class Control extends Component {
         value = args.value
     }
 
+    @Override
+    String getView() {
+        return viewPath + 'Control'
+    }
+
+    String getControlView() {
+        return viewPath + viewTemplate
+    }
+
+    String buildInputGroupAttributes() {
+        String attributes = getContainerAttributes()
+        if (!attributes.contains('id=')) {
+            attributes = 'id="' + id + '" ' + attributes
+        }
+        return attributes
+    }
+
     /**
      * Registers a server-side action to be invoked when the user submits this control
      * (e.g. by pressing Enter). If an {@code enter} event is already registered, this

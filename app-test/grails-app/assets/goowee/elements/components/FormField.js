@@ -1,5 +1,19 @@
 class FormField extends Component {
 
+    static initialize($element) {
+        $element.off('.formField');
+        $element.on('control:nullable.formField', '[data-21-control]', (event, value) => {
+            FormField.setNullable($element, value);
+        });
+        $element.on('control:readonly.formField', '[data-21-control]', (event, value) => {
+            let nullable = value ? true : Component.getProperty($(event.target), 'nullable');
+            FormField.setNullable($element, nullable);
+        });
+        $element.on('control:error.formField', '[data-21-control]', (event, value) => {
+            FormField.setErrorMessage($element, value);
+        });
+    }
+
     static setLabel($element, value) {
         let $label = $element.find('label');
         $label.find('span').text(value);
@@ -11,18 +25,20 @@ class FormField extends Component {
     }
 
     static setError($element, value) {
+        FormField.setErrorMessage($element, value);
+    }
+
+    static setErrorMessage($element, value) {
         LoadingScreen.show(false);
         let $errorMessage = $element.find('.error-message');
 
         if (value) {
             $errorMessage.find('span').html(value);
             Component.setDisplay($errorMessage, true);
-            $element.find('.input-group').addClass('error-highlight');
 
         } else {
             $errorMessage.find('span').html('');
             Component.setDisplay($errorMessage, false);
-            $element.find('.input-group').removeClass('error-highlight');
         }
     }
 

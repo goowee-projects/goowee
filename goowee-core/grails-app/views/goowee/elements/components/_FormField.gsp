@@ -18,8 +18,7 @@
         </label>
     </g:if>
 
-    <div class="input-group control-focus-group ${c.highlight ? 'field-highlight' : ''} ${c.displayLabel ? '' : 'mt-2'}"
-         ${raw(c.component.getContainerAttributes())}
+    <div class="control-focus-group ${c.highlight ? 'field-highlight' : ''} ${c.displayLabel ? '' : 'mt-2'}"
          ${c.rows ? raw('style="' + c.rows + '"') : ''}
     >
         <render:component id="${c.component.getId()}" instance="${c.component}" properties="[:]" />

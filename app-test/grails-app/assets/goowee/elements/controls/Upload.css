@@ -65,7 +65,7 @@
     box-shadow: 0 0 0 .125rem rgb(var(--elements-primary-bg-shaded));
 }
 
-.control-upload:not([disabled]):focus-within {
+.input-group:has(> .control-upload:not([disabled])):focus-within {
     box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
 }
 
@@ -82,7 +82,7 @@
     cursor: default;
 }
 
-.input-group.control-focus-group > .control-upload:focus-within {
+.input-group:has(> .control-upload) .control-upload:focus-within {
     box-shadow: none !important;
 }
 

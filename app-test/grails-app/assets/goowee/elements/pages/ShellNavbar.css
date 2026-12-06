@@ -28,11 +28,14 @@
     margin-left: .5rem;
 }
 
+#shell-navbar-home .component-button {
+    margin-left: -.5rem;
+}
+
 #shell-navbar-home a:hover,
 #shell-navbar-home a:focus,
 #shell-navbar-home a:active,
 #shell-navbar-home a {
-    margin-left: -.5rem;
     border: 0;
     background: transparent;
     color: rgb(var(--elements-main-text));

@@ -214,6 +214,7 @@ class FormController implements ElementsController {
                 optionsFromRecordset: personService.list(),
                 transformer: 'PERSON',
                 textStyle: [TextStyle.LINE_THROUGH, TextStyle.MONOSPACE],
+                help: 'Help me, please!',
             )
             addField(
                 class: Select,

@@ -15,12 +15,33 @@
 package apptest
 
 import goowee.elements.ElementsController
+import goowee.elements.components.Header
 import goowee.elements.contents.ContentBlank
 
 class ComponentsController implements ElementsController {
 
     def index() {
         def c = createContent(ContentBlank)
+
+        Header nextHeader = c.addComponent(Header, 'headerWithNextButton', [
+            text: 'Header with nextButton',
+            icon: 'fa-circle-info',
+        ])
+        nextHeader.addNextButton(action: 'index')
+
+        Header backHeader = c.addComponent(Header, 'headerWithBackButton', [
+            text: 'Header with backButton',
+            icon: 'fa-circle-info',
+        ])
+        backHeader.addBackButton()
+
+        Header bothHeader = c.addComponent(Header, 'headerWithBothButtons', [
+            text: 'Header with both buttons',
+            icon: 'fa-circle-info',
+        ])
+        bothHeader.addBackButton()
+        bothHeader.addNextButton(action: 'index')
+
         ComponentsShowcase.addToContent(c, linkPublicResource('images/apple_small.png'))
 
         display content: c

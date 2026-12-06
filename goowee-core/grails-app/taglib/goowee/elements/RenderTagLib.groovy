@@ -43,15 +43,7 @@ class RenderTagLib implements WebRequestAware {
 //            StopWatch sw = new StopWatch()
 //            sw.start()
 
-            for (property in properties) {
-                if (property.key == 'id')
-                    continue
-
-                component[property.key] = property.value
-            }
-
-            String attributes = attrs.collect { it.key + '="' + it.value + '"' }.join(', ')
-            out << render(template: component.getView(), model: component.getModel() + [attributes: attributes])
+            out << renderComponentView(component, properties, attrs)
 
 //            sw.stop()
 //            log.info "Rendered component '${component.className} ${component.id}' in ${sw.toString()}"
@@ -74,7 +66,7 @@ class RenderTagLib implements WebRequestAware {
                 out << """<div class="dev-hints p-1 px-2 my-1" role="alert">${description}</div>"""
             }
 
-            String componentView = render(template: component.getView(), model: component.getModel())
+            String componentView = renderComponentView(component)
             out << componentView
         }
     }
@@ -85,9 +77,30 @@ class RenderTagLib implements WebRequestAware {
     def transitionComponentList(Map attrs) {
         List<Component> components = attrs.instance.components
         for (component in components) {
-            String componentView = '<div>' + render(template: component.getView(), model: component.getModel()) + '</div>'
+            String componentView = '<div>' + renderComponentView(component) + '</div>'
             out << componentView
         }
+    }
+
+    private String renderComponentView(Component component, Map properties = [:], Map tagAttributes = [:]) {
+        for (property in (properties ?: [:])) {
+            if (property.key != 'id') {
+                component[property.key] = property.value
+            }
+        }
+
+        Map viewAttributes = tagAttributes ?: [:]
+        if (component instanceof Control) {
+            viewAttributes = viewAttributes.findAll { it.key != 'id' }
+        }
+
+        String attributes = viewAttributes.collect { it.key + '="' + it.value + '"' }.join(', ')
+        String componentView = render(
+            template: component.getView(),
+            model: component.getModel() + [attributes: attributes],
+        )
+
+        return componentView
     }
 
     /**

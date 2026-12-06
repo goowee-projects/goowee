@@ -52,12 +52,8 @@
     padding: 0;
 }
 
-.component-header-back > .component-button {
-    padding-right: .15rem;
-}
-
 /* In a form, a Header is used as a section divider, like the previous divider component. */
-.component-form-field:has(> .input-group > .component-header) > .input-group {
+.component-form-field:has(> .control-focus-group > .component-header) > .control-focus-group {
     margin-top: -.25rem !important;
 }
 
@@ -66,7 +62,6 @@
     width: 100%;
     margin: 2.5rem 0 0;
     padding: 0 0 .5rem;
-    overflow: hidden;
     font-weight: 600;
     border-bottom: var(--bs-border-width) solid rgb(var(--elements-main-bg));
     background-color: rgb(var(--elements-main-fg));

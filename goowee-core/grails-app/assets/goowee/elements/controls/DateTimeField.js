@@ -287,8 +287,7 @@ class DateTimeField extends Control {
     }
 
     static setError($element, value) {
-        let $formField = $element.closest('[data-21-component="FormField"]');
-        FormField.setError($formField, value);
+        Control.setError($element, value);
     }
 
 }

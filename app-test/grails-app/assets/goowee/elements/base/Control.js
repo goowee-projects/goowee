@@ -98,14 +98,17 @@ class Control extends Component {
     }
 
     static setNullable($element, value) {
-        let $formField = $element.closest('[data-21-component="FormField"]');
-        if ($formField) FormField.setNullable($formField, value);
+        $element.trigger('control:nullable', [value]);
     }
 
     static setReadonly($element, value) {
         Component.setReadonly($element, value);
+        $element.trigger('control:readonly', [value]);
+    }
 
-        let $formField = $element.closest('[data-21-component="FormField"]');
-        if ($formField) FormField.setReadonly($formField, value);
+    static setError($element, value) {
+        let $inputGroup = $element.closest('.input-group');
+        $inputGroup.toggleClass('error-highlight', !!value);
+        $element.trigger('control:error', [value]);
     }
 }

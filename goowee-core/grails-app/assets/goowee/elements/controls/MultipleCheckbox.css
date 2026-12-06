@@ -10,7 +10,7 @@
     top: .571em;
 }
 
-.input-group.control-focus-group:has(> .control-multiple-checkbox input:focus):not(.field-highlight, .error-highlight) {
+.input-group:has(.control-multiple-checkbox input:focus):not(.field-highlight, .error-highlight) {
     box-shadow: none !important;
 }
 

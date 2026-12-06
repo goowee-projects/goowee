@@ -168,8 +168,8 @@
     display: inline-flex;
     position: relative;
     vertical-align: bottom;
-    width: 1.0714rem; /* 15px at 14px font size */
-    height: 1.0714rem; /* 15px at 14px font size */
+    width: 1.3rem;
+    height: 1.3rem;
 }
 
 .component-table-dataset :is(.component-table-selection, .component-table-selection-header) .checkbox.simple:has(.form-check-input:focus-visible)::after {
@@ -177,9 +177,10 @@
 }
 
 .component-table-dataset :is(.component-table-selection, .component-table-selection-header) .checkbox.simple::after {
+    transition-property: transform, background-color, border-color, width;
     transition-duration: .2s;
     border: .1429rem solid rgba(var(--elements-main-text), .7); /* 2px at 14px font size */
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: 50%;
     content: "";
     display: inline-block;
     width: 100%;
@@ -190,6 +191,7 @@
     transform: rotate(90deg) translate(0, -.25rem);
     border-color: rgb(var(--elements-primary-bg));
     background-color: rgb(var(--elements-primary-bg));
+    border-radius: var(--bs-border-radius-lg);
     width: 50%;
 }
 

@@ -1,5 +1,4 @@
-.btn,
-input[type] {
+.btn {
     padding: var(--elements-spacing-y) var(--elements-spacing-x);
     border-radius: var(--bs-border-radius-sm);
 }
@@ -16,50 +15,30 @@ input[type] {
     color: rgb(var(--elements-indicator-color));
 }
 
-.component-form-field > .input-group {
+.component-form-field > .control-focus-group {
     margin-top: -.3rem;
 }
 
-.input-group select,
-.input-group textarea,
-.input-group textarea:focus,
-.input-group input,
-.input-group input:focus {
-    border-radius: var(--bs-border-radius-sm);
+.control-focus-group {
+    display: flex;
+    flex-flow: nowrap;
+    width: 100%;
+}
+
+.control-focus-group > .component-help,
+.control-focus-group > .component-help:hover,
+.control-focus-group > .component-help:focus,
+.control-focus-group > .component-help:active {
     border: none;
-    font-weight: bold;
+    border-top-left-radius: 0;
+    border-bottom-left-radius: 0;
+    background-color: rgb(var(--elements-main-bg));
+    color: rgba(var(--elements-main-text), .7);
 }
 
-.input-group a.btn,
-.input-group button {
-    border: none;
-}
-
-
-.input-group:has([disabled]) > span,
-.input-group:has([disabled]) > a,
-.input-group:has([disabled]) > a:hover,
-.input-group:has([disabled]) > a:focus,
-.input-group:has([disabled]) > a:focus:hover,
-.input-group:has([disabled]) > select,
-.input-group:has([disabled]) textarea,
-.input-group:has([disabled]) > input {
-    box-shadow: none !important;
-    cursor: default;
-}
-
-.input-group-text {
-    border: none;
-    font-weight: bold;
-}
-
-.input-group input ~ a:not(:last-child),
-.input-group .dropdown ~ a:not(:last-child) {
-    margin-right: var(--elements-1px);
-}
-
-.input-group > .component-link + .component-link {
-    margin-left: 0 !important;
+.control-focus-group > .component-help:focus-visible {
+    position: relative;
+    z-index: 5;
 }
 
 .component-form-field .error-message div,
@@ -82,26 +61,34 @@ input[type] {
     border-bottom-right-radius: var(--bs-border-radius-sm);
 }
 
-.component-form-field:has(.help-message.collapsing,.help-message.collapse.show) .input-group > :last-child {
+.component-form-field:has(> .control-focus-group > .component-help) .input-group > :last-child {
+    border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
 
-.component-form-field:has(.help-message.collapsing,.help-message.collapse.show) .input-group > :first-child {
+.component-form-field:has(> .control-focus-group > .component-help) .input-group > :first-child {
     border-bottom-left-radius: 0 !important;
 }
 
-.component-form-field:has(.help-message.collapsing,.help-message.collapse.show) > .btn.component-help {
+.component-form-field:has(> .control-focus-group > .component-help) .input-group:has(> .character-counter:last-child) > .control-text-field {
+    border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
 
-.component-form-field:has(.help-message.collapsing,.help-message.collapse.show) > .input-group {
+.component-form-field:has(> .control-focus-group > .component-help) .input-group:focus-within,
+.component-form-field:has(> .control-focus-group > .component-help) .input-group:has(> .control-select .vscomp-wrapper.focused) {
+    border-top-right-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
     border-bottom-right-radius: 0 !important;
 }
 
-.input-group .component-help,
-.input-group .component-help:hover {
-    border: none;
+.component-form-field:has(> .control-focus-group > .component-help) > .control-focus-group > .btn.component-help {
+    border-bottom-right-radius: 0 !important;
+}
+
+.component-form-field:has(> .control-focus-group > .component-help) > .control-focus-group {
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
 }
 
 .component-form-field .help-message {
@@ -113,81 +100,14 @@ input[type] {
     color: rgb(var(--elements-indicator-color));
 }
 
-.input-group {
-    flex-flow: nowrap;
-}
-
 /* COLORS
 */
-input:focus,
-input:focus-visible,
 .btn.btn-secondary:focus-visible,
 .btn.dropdown-toggle:focus-visible {
     box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
 }
 
-.input-group.control-focus-group:focus-within:not(:has(a:focus, button:focus, .component-header)) {
-    border-radius: var(--elements-focus-border-radius, var(--bs-border-radius-sm));
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
-}
-
-.input-group.control-focus-group :focus:not(a, button) {
-    box-shadow: none !important;
-}
-
-.input-group:has(.form-control, .control-select) a.btn,
-.input-group:has(.form-control, .control-select) a.btn:hover,
-.input-group:has(.form-control, .control-select) a.btn:focus,
-.input-group:has(.form-control, .control-select) a.btn:active,
-.input-group:has(.form-control, .control-select) .dropdown-toggle,
-.input-group:has(.form-control, .control-select) .dropdown-toggle:hover,
-.input-group:has(.form-control, .control-select) .dropdown-toggle:focus,
-.input-group:has(.form-control, .control-select) .dropdown-toggle:active,
-.input-group textarea, .input-group textarea:focus,
-.input-group input, .input-group input:focus {
-    background-color: rgb(var(--elements-main-bg));
-    color: rgb(var(--elements-main-text));
-}
-
-.input-group:has([disabled]) > span,
-.input-group:has([disabled]) > a,
-.input-group:has([disabled]) > a:hover,
-.input-group:has([disabled]) > a:focus,
-.input-group:has([disabled]) > a:focus:hover,
-.input-group:has([disabled]) > select,
-.input-group:has([disabled]) textarea,
-.input-group:has([disabled]) > input,
-.input-group:has([disabled]) > button {
-    background-color: rgba(var(--elements-main-bg), .4) !important;
-    opacity: 1;
-}
-
-.input-group:has([disabled]) > a,
-.input-group:has([disabled]) > button {
-    color: rgba(var(--elements-main-text), .7) !important;
-}
-
-.input-group-text,
-.input-group .component-help,
-.input-group .component-help:hover,
-.input-group .component-help:active {
-    background-color: rgb(var(--elements-main-bg));
-    color: rgba(var(--elements-main-text), .7);
-}
-
-.input-group:has([disabled]) .input-group-text,
-.input-group:has([disabled]) .component-help,
-.input-group:has([disabled]) .component-help:hover {
-    background-color: rgba(var(--elements-main-bg), .4) !important;
-    color: rgba(var(--elements-main-text), .7) !important;
-}
-
-.input-group.error-highlight {
-    border-radius: var(--bs-border-radius-sm);
-    box-shadow: 0 0 0 .1rem rgba(var(--elements-indicator-color), .7) !important;
-}
-
-.input-group.field-highlight {
+.control-focus-group.field-highlight {
     border-radius: var(--elements-focus-border-radius, var(--bs-border-radius-sm));
     box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
 }

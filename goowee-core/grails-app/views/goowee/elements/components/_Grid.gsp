@@ -1,5 +1,5 @@
 <div id="${c.id}"
-     class="component-grid mb-2"
+     class="component-grid"
      data-21-component="${c.className}"
      data-21-id="${c.id}"
      data-21-properties="${c.propertiesAsJSON}"

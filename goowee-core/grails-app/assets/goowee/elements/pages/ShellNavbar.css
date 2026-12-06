@@ -26,6 +26,7 @@
 
 #shell-navbar-home {
     margin-left: .5rem;
+    margin-right: auto;
 }
 
 #shell-navbar-home .component-button {

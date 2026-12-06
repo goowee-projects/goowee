@@ -1,3 +1,7 @@
+.component-filters {
+    margin-bottom: .25rem;
+}
+
 .component-filters-buttons .btn {
     position: relative;
 }
@@ -22,7 +26,8 @@
     margin-right: var(--elements-1px);
 }
 
-.component-filters-search.collapse.show {
+.component-filters-search.collapse.show,
+.component-filters-search.collapsing {
     display: flex;
 }
 
@@ -55,4 +60,5 @@
 
 .component-filters-box {
     background-color: rgba(var(--elements-main-fg), .75) !important;
+    border-radius: var(--bs-border-radius-lg);
 }

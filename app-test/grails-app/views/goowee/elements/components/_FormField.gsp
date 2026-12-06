@@ -32,11 +32,11 @@
 
     <g:if test="${c.component.getClassName() != 'HiddenField'}">
         <g:if test="${c.help}">
-            <div id="${c.id}-help" class="help-message collapse${c.helpCollapsed ? '' : ' show'}">
+            <div id="${c.id}-help" class="help-message collapse user-select-text${c.helpCollapsed ? '' : ' show'}">
                 <div><render:message code="${c.help}" args="${c.helpArgs}"/></div>
             </div>
         </g:if>
-        <div class="error-message d-none">
+        <div class="error-message d-none user-select-text">
             <div><i class="fa-solid fa-circle-exclamation"></i><span class="ps-1">Error!</span></div>
         </div>
     </g:if>

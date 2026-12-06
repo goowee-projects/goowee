@@ -25,3 +25,17 @@
 #page-content-scrollbar-content-mirror {
     height: .5rem;
 }
+
+#page-content > [data-21-component] {
+    width: 100%;
+    border-radius: var(--bs-border-radius-lg);
+    display: block;
+}
+
+:where(#page-content > [data-21-component]) {
+    background-color: rgb(var(--elements-main-fg));
+}
+
+#page-content > [data-21-component] ~ [data-21-component] {
+    margin-top: .25rem;
+}

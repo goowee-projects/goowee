@@ -76,6 +76,7 @@
 }
 
 .component-form-field:has(> .control-focus-group > .component-help) .input-group:focus-within,
+.component-form-field:has(> .control-focus-group > .component-help) .input-group.error-highlight,
 .component-form-field:has(> .control-focus-group > .component-help) .input-group:has(> .control-select .vscomp-wrapper.focused) {
     border-top-right-radius: 0 !important;
     border-bottom-left-radius: 0 !important;
@@ -110,4 +111,8 @@
 .control-focus-group.field-highlight {
     border-radius: var(--elements-focus-border-radius, var(--bs-border-radius-sm));
     box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+}
+
+.control-focus-group.field-highlight:has(> .component-button) {
+    border-radius: var(--bs-border-radius);
 }

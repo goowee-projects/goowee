@@ -18,10 +18,6 @@
     border-radius: 100%;
 }
 
-.component-label {
-    border-radius: 0;
-}
-
 .component-label.has-notification,
 .component-link.has-notification {
     position: relative;

@@ -25,7 +25,7 @@ class FormField extends Component {
     }
 
     static setError($element, value) {
-        FormField.setErrorMessage($element, value);
+        Control.setError($element.find('[data-21-control]'), value);
     }
 
     static setErrorMessage($element, value) {

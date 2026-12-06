@@ -9,6 +9,23 @@
     width: 100% !important;
     /* Align the sticky box with the padded content layout. */
     margin: 0 -1rem 0 -1rem;
-    padding: calc(var(--page-sticky-box-top, 0px) + var(--page-sticky-box-gap)) 1rem 0 1rem;
+    padding: calc(var(--page-sticky-box-top, 0px) + var(--page-sticky-box-gap)) 1rem .25rem;
     background-color: rgb(var(--elements-main-bg));
+}
+
+#page-sticky-box > [data-21-component]:not([data-21-component="Header"]) {
+    width: 100%;
+    border-radius: var(--bs-border-radius-lg);
+}
+
+#page-sticky-box > [data-21-component] {
+    display: block;
+}
+
+#page-sticky-box > [data-21-component]:not([data-21-component="Header"]):not([data-21-component="Table"]) {
+    background-color: rgb(var(--elements-main-fg));
+}
+
+#page-sticky-box > [data-21-component] ~ [data-21-component] {
+    margin-top: .25rem;
 }

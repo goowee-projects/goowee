@@ -1,7 +1,6 @@
 .component-header {
-    background-color: rgb(var(--elements-main-bg));
+    background-color: rgba(var(--elements-main-bg), .5);
     padding-top: .25rem;
-    margin-bottom: .5rem;
 }
 
 /* The shell offsets content by the navbar height, so add the shared gap here. */
@@ -11,7 +10,6 @@
 
 .component-header .component-header-box {
     padding: .25rem;
-    margin-bottom: .25rem;
     border-radius: var(--bs-border-radius-lg);
     background-color: rgba(var(--elements-main-fg), .5);
 }

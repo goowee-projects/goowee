@@ -5,6 +5,10 @@
     color: inherit;
 }
 
+.component-table {
+    background-color: rgb(var(--elements-main-bg));
+}
+
 .component-table table {
     -webkit-touch-callout: default; /* Safari */
     -webkit-user-select: text;
@@ -42,7 +46,18 @@
     background-color: rgb(var(--elements-main-fg));
     border-top-left-radius: var(--bs-border-radius-lg);
     border-top-right-radius: var(--bs-border-radius-lg);
+    border-bottom-right-radius: var(--bs-border-radius-lg);
+    border-bottom-left-radius: 0;
     padding: .5rem 0 .5rem .75rem;
+}
+
+.component-table:has(> .component-filters.d-none) > .component-header {
+    border-bottom-right-radius: 0;
+}
+
+.component-table:has(> .component-header:not(.d-none)):has(> .component-filters.d-none) .component-table-dataset-wrapper {
+    border-top-left-radius: 0;
+    border-top-right-radius: 0;
 }
 
 .component-table > .component-header .component-header-box {
@@ -81,19 +96,20 @@
     margin-left: 0;
 }
 
-.component-table:has(.component-header:not(.d-none)):has(.component-filters.d-none) .component-table-dataset-wrapper,
 .component-table:has(.component-header:not(.d-none)):has(.component-filters:not(.d-none)) .component-filters-buttons * {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
 
-.component-table:has(.component-filters:not(.d-none)) > .component-header {
-    border-bottom-right-radius: var(--bs-border-radius-lg) !important;
-}
-
 .component-table-dataset-wrapper {
     padding-bottom: .5rem;
     background-color: rgb(var(--elements-main-fg));
+    border-radius: var(--bs-border-radius-lg);
+    overflow: hidden;
+}
+
+.component-table:has(> .component-pagination) .component-table-dataset-wrapper {
+    margin-bottom: .25rem;
 }
 
 .component-table-dataset .table-hover tr:hover td {
@@ -248,10 +264,6 @@
 .component-table tr.table-no-results td,
 .component-table tr.table-no-results:hover td {
     background-color: rgb(var(--elements-main-fg));
-}
-
-.component-table:has(.table-no-results) {
-    border-radius: var(--bs-border-radius-lg);
 }
 
 .component-table-dataset:not(:has(.bootstrap-table)) {

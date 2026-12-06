@@ -65,6 +65,7 @@ class CrudController implements ElementsController {
             c.addComponent(
                 class: Label,
                 id: 'isMobileDevice',
+                before: 'table',
                 text: "Running on a mobile device.",
                 backgroundColor: Color.WARNING_BACKGROUND,
                 textColor: Color.WARNING_TEXT,

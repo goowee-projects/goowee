@@ -1,4 +1,4 @@
-<div class="component-pagination pagination-container text-center mt-1 ${c.cssClass}"
+<div class="component-pagination pagination-container text-center ${c.cssClass}"
      data-21-component="${c.className}"
      data-21-id="${c.id}"
      data-21-properties="${c.propertiesAsJSON}"

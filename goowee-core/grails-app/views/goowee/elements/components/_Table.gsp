@@ -1,4 +1,4 @@
-<div class="component-table mb-1 ${c.cssClass}"
+<div class="component-table ${c.cssClass}"
      data-21-component="${c.className}"
      data-21-id="${c.id}"
      data-21-properties="${c.propertiesAsJSON}"

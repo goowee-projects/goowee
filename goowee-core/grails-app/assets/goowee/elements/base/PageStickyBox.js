@@ -70,7 +70,7 @@ class PageStickyBox {
                 // Making space for the #page-content
                 let offsetHeight = PageStickyBox.$self[0].offsetHeight - PageStickyBox.offsetAdjustment;
                 PageStickyBox.offset = offsetHeight;
-                PageContent.$self.css('padding-top', 'calc(' + (offsetHeight - PageStickyBox.top) + 'px + .25rem)');
+                PageContent.$self.css('padding-top', 'calc(' + (offsetHeight - PageStickyBox.top) + 'px)');
             }
 
         } else if (isActive) {

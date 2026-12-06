@@ -1,3 +1,7 @@
+.component-grid {
+    background-color: rgb(var(--elements-main-bg));
+}
+
 .grid-column {
     display: flex;
     flex-direction: column;
@@ -5,14 +9,13 @@
 
 .grid-column > div {
     flex: auto;
+    background-color: rgb(var(--elements-main-fg));
+    border-radius: var(--bs-border-radius-lg);
+    overflow: hidden;
 }
 
 .grid-column > div > *:last-child {
     margin-bottom: 0 !important;
-}
-
-.grid-column .grid-tag {
-    border-radius: var(--bs-border-radius-xl);
 }
 
 .grid-column.scrollable {

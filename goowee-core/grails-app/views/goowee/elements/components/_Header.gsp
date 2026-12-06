@@ -1,5 +1,5 @@
 <div id="${c.id}"
-     class="component-header ${c.cssClass}"
+     class="component-header ${c.squeeze ? 'squeeze' : ''} ${c.display == false ? 'd-none' : ''} ${c.cssClass}"
      data-21-component="${c.className}"
      data-21-id="${c.id}"
      data-21-properties="${c.propertiesAsJSON}"
@@ -15,12 +15,7 @@
             </div>
 
             <div class="component-header-title navbar-text col text-truncate">
-                <span class="align-middle h-100">
-                    <g:if test="${c.icon}">
-                        <render:icon icon="${c.icon}"/>
-                    </g:if>
-                    <render:message code="${c.text}" args="${c.textArgs}"/>
-                </span>
+                <span class="align-middle h-100"><g:if test="${c.icon}"><render:icon icon="${c.icon}"/></g:if><render:message code="${c.text}" args="${c.textArgs}"/></span>
             </div>
 
             <div class="component-header-next col-auto">

@@ -74,6 +74,7 @@ class CrudController implements ElementsController {
         c.with {
             header.sticky = false
             header.text = "Current tenant: ${tenantService.currentTenantId.toUpperCase()}"
+            header.icon = 'fa-building'
             header.addBackButton().with {
                 addAction(action: 'pippo')
             }
@@ -387,6 +388,7 @@ class CrudController implements ElementsController {
     def edit() {
         def obj = personService.get(params.id)
         def c = buildForm(obj)
+        c.header.icon = 'fa-building'
         display content: c, modal: true, focus: 'address'
     }
 

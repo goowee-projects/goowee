@@ -22,6 +22,10 @@
     margin-right: var(--elements-1px);
 }
 
+.component-filters-search.collapse.show {
+    display: flex;
+}
+
 .component-filters-toggle:not(.btn.collapsed) {
     border-top-right-radius: 0 !important;
     border-bottom-right-radius: 0 !important;

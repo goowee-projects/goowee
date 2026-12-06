@@ -37,6 +37,9 @@ class Header extends Component {
     /** Interpolation arguments for the {@code text} message key. */
     List textArgs
 
+    /** Whether the header collapses its top margin when used as a section title. */
+    Boolean squeeze
+
     /** Optional icon class (e.g. {@code "fa-home"}) displayed alongside the title. */
     String icon
 
@@ -61,6 +64,7 @@ class Header extends Component {
      * {@code text} ({@link String}) — header title (defaults to {@code controller.action.id}),
      * {@code textArgs} ({@link List}),
      * {@code icon} ({@link String}),
+     * {@code squeeze} ({@link Boolean}, default {@code false}),
      *             plus all keys accepted by {@link Component#Component(Map)}
      */
     Header(Map args) {
@@ -70,6 +74,12 @@ class Header extends Component {
         String defaultText = controllerName + '.' + actionName + '.' + getId()
         text = (args.text == null) ? defaultText : args.text
         textArgs = (args.textArgs == null) ? [] : args.textArgs as List
+        squeeze = args.squeeze == null ? false : args.squeeze as Boolean
+
+        // A Header used as a form field is a section heading, not a labelled input.
+        containerSpecs.label = ''
+        containerSpecs.displayLabel = false
+        containerSpecs.help = ''
 
         hasBackButton = false
         hasNextButton = false

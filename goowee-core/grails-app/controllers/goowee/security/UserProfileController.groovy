@@ -16,7 +16,7 @@ package goowee.security
 
 import goowee.application.GooweeApplication
 import goowee.elements.ElementsController
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.contents.ContentForm
 import goowee.elements.controls.*
 import goowee.elements.core.PrettyPrinterDecimalFormat
@@ -83,7 +83,7 @@ class UserProfileController implements ElementsController {
                 cols: 6,
             )
             addField(
-                class: Separator,
+                class: Header,
                 id: 'notifications',
                 icon: 'fa-comment',
             )
@@ -105,7 +105,7 @@ class UserProfileController implements ElementsController {
         if (obj?.canChangePassword) {
             c.form.with {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'change.password',
                     icon: 'fa-key',
                 )
@@ -137,7 +137,7 @@ class UserProfileController implements ElementsController {
     private buildPreferencesForm(ContentForm c) {
         c.form.with {
             addField(
-                class: Separator,
+                class: Header,
                 id: 'preferences',
                 icon: 'fa-earth-americas',
             )
@@ -211,7 +211,7 @@ class UserProfileController implements ElementsController {
             )
 
             addField(
-                class: Separator,
+                class: Header,
                 id: 'appearance',
                 icon: 'fa-circle-half-stroke',
             )

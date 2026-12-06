@@ -13,7 +13,7 @@
 package goowee.printing
 
 import goowee.elements.ElementsController
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.components.Table
 import goowee.elements.components.TableRow
 import goowee.elements.contents.ContentCreate
@@ -225,7 +225,7 @@ class PrintingPrinterController implements ElementsController {
                 cols: 3,
             )
             addField(
-                class: Separator,
+                class: Header,
                 id: 'pageSetup',
                 icon: 'fa-expand',
             )

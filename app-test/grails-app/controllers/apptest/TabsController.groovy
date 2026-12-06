@@ -59,7 +59,7 @@ class TabsController implements ElementsController {
             display = true
             validate = F1
             addField(
-                class: Separator,
+                class: Header,
                 id: 'form.1',
                 squeeze: true,
             )
@@ -97,7 +97,7 @@ class TabsController implements ElementsController {
             display = false
             validate = F2
             addField(
-                class: Separator,
+                class: Header,
                 id: 'form.2',
                 squeeze: true,
             )

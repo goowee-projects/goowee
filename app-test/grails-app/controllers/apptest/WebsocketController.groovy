@@ -18,7 +18,7 @@ import goowee.elements.ElementsController
 import goowee.elements.TransitionService
 import goowee.elements.components.Button
 import goowee.elements.components.Form
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.controls.Checkbox
 import goowee.elements.controls.Select
 import goowee.elements.controls.TextField
@@ -37,7 +37,7 @@ class WebsocketController implements ElementsController {
         def form = c.addComponent(Form)
         form.with {
             addField(
-                class: Separator,
+                class: Header,
                 id: 'info',
                 text: 'websocket.info',
             )

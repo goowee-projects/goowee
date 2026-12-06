@@ -88,8 +88,8 @@ class Table extends Component {
     /** Column names whose values are never included in the rendered output. */
     List<String> excludeValues
 
-    /** Optional title {@link Separator} displayed above the table. */
-    Separator title
+    /** Optional title {@link Header} displayed above the table. */
+    Header title
 
     /** The header row set (column headings). */
     TableRowset header
@@ -222,7 +222,7 @@ class Table extends Component {
         // COMPONENTS
         //
         title = createControl(
-            class: Separator,
+            class: Header,
             id: 'title',
             text: buildLabel(getId()),
             squeeze: true,

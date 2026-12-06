@@ -342,6 +342,21 @@ class BootStrap {
             )
             registerFeature(
                 parent: 'elements',
+                controller: 'components',
+                icon: 'fa-puzzle-piece',
+            )
+            registerFeature(
+                parent: 'elements',
+                controller: 'componentsInForm',
+                icon: 'fa-list-check',
+            )
+            registerFeature(
+                parent: 'elements',
+                controller: 'componentsAlign',
+                icon: 'fa-arrows-left-right',
+            )
+            registerFeature(
+                parent: 'elements',
                 controller: 'tabs',
                 icon: 'fa-ellipsis-h',
             )

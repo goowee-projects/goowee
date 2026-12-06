@@ -16,8 +16,7 @@ package goowee.tenant
 
 import goowee.database.ConnectionSourceService
 import goowee.elements.ElementsController
-import goowee.elements.components.Label
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.components.TableRow
 import goowee.elements.contents.ContentCreate
 import goowee.elements.contents.ContentEdit
@@ -25,9 +24,6 @@ import goowee.elements.contents.ContentTable
 import goowee.elements.controls.PasswordField
 import goowee.elements.controls.Select
 import goowee.elements.controls.TextField
-import goowee.elements.style.Color
-import goowee.elements.style.TextTransform
-import goowee.utils.EnvUtils
 import grails.plugin.springsecurity.annotation.Secured
 
 /**
@@ -110,7 +106,7 @@ class TenantController implements ElementsController {
                 id: 'description',
             )
             addField(
-                class: Separator,
+                class: Header,
                 id: 'connection.info',
                 icon: 'fa-database',
             )

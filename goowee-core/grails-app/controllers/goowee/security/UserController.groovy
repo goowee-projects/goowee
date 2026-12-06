@@ -18,7 +18,7 @@ import goowee.application.ApplicationPropertyService
 import goowee.application.GooweeApplication
 import goowee.commons.utils.LogUtils
 import goowee.elements.ElementsController
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.components.TableRow
 import goowee.elements.contents.ContentCreate
 import goowee.elements.contents.ContentEdit
@@ -216,7 +216,7 @@ class UserController implements ElementsController {
             )
 
             addField(
-                class: Separator,
+                class: Header,
                 id: 'notifications',
                 icon: 'fa-comment',
             )
@@ -232,7 +232,7 @@ class UserController implements ElementsController {
             )
 
             addField(
-                class: Separator,
+                class: Header,
                 id: 'login',
                 icon: 'fa-right-to-bracket',
             )
@@ -304,7 +304,7 @@ class UserController implements ElementsController {
         if (isCreating || isEditingAndIsNotSuperAdmin) {
             c.form.with {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'authorizations',
                     icon: 'fa-shield-halved',
                 )
@@ -328,7 +328,7 @@ class UserController implements ElementsController {
                 )
 
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'integration',
                     icon: 'fa-plug',
                 )
@@ -404,7 +404,7 @@ class UserController implements ElementsController {
     private buildPreferencesForm(ContentForm c) {
         c.form.with {
             addField(
-                class: Separator,
+                class: Header,
                 id: 'preferences',
                 icon: 'fa-earth-americas',
             )
@@ -474,7 +474,7 @@ class UserController implements ElementsController {
             )
 
             addField(
-                class: Separator,
+                class: Header,
                 id: 'appearance',
                 icon: 'fa-circle-half-stroke',
             )

@@ -139,7 +139,7 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds the components arrang
 
 [[header_]]
 === Header
-A `Header` is a bar at the top of the `Content` area. It can stay fixed at the top or scroll with the content. Its main purpose is to hold navigation buttons.
+A `Header` is a bar at the top of the `Content` area. It can stay fixed at the top or scroll with the content. Its main purpose is to hold navigation buttons. When added to a `Form`, it is rendered as a section heading.
 
 A `Header` can have a `backButton` on the left, a `nextButton` on the right, and a `text` in the middle.
 
@@ -152,6 +152,10 @@ A `Header` can have a `backButton` on the left, a `nextButton` on the right, and
 |`Boolean`
 |`null`
 |When set to `true` the header will stick on top. Adding a `backButton` or `nextButton` does not change this property. Set `sticky` explicitly to `true` to keep the header and its buttons visible while scrolling, or to `false` to make the header scroll with the content.
+|`squeeze`
+|`Boolean`
+|`false` (the first field added to a `Form` defaults to `true`)
+|Reduces the top margin when this header is used as a section heading in a `Form`.
 |`text`
 |`String`
 |Current `controller.action.id` message key
@@ -328,9 +332,9 @@ c.table.with {
 }
 ----
 |`title`
-|`Separator`
+|`Header`
 |Hidden by default
-|Optional separator above the table. Set `title.text` and `title.display = true` to show a title.
+|Optional header above the table. Set `title.text` and `title.display = true` to show a title.
 |`stickyHeader`
 |`Boolean`
 |`true`
@@ -1316,21 +1320,6 @@ A `Timer` is a link that triggers an `interval` event at a fixed interval.
 
 |`interval`
 |Triggered when the configured interval elapses.
-|===
-
-[[separator]]
-=== Separator
-Use separators to add space between groups of fields in a form.
-
-==== Properties
-[cols="1,1,1,7a"]
-|===
-|Name|Type|Default|Description
-
-|`squeeze`
-|`Boolean`
-|`false` (the first field added to a `Form` defaults to `true`)
-|Reduces the space the separator will introduce, leaving just the space for the label. The first separator in a form will be squeezed by default.
 |===
 
 [[chart]]

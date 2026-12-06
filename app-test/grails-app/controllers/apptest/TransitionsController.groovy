@@ -18,7 +18,7 @@ import goowee.elements.ElementsController
 import goowee.elements.components.Button
 import goowee.elements.components.Form
 import goowee.elements.components.Label
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.contents.ContentForm
 import goowee.elements.controls.*
 import goowee.elements.core.InvocationDefinition
@@ -299,7 +299,7 @@ class TransitionsController implements ElementsController {
         String formName = formNames.last()
         def formAppend = t.addComponent(Form, formName)
         formAppend.with {
-            addField(class: Separator, id: 'sa1', text: "An appended form '${formName}'", squeeze: true, cols: 12)
+            addField(class: Header, id: 'sa1', text: "An appended form '${formName}'", squeeze: true, cols: 12)
             addField(class: TextField, id: 'fa1', value: 'An appended field...', cols: 4)
             addField(class: TextField, id: 'fa2', value: 'A second appended field...', cols: 4)
             addField(class: TextField, id: 'fa3', value: 'A third appended field...', cols: 4)

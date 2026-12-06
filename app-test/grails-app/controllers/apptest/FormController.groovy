@@ -56,11 +56,9 @@ class FormController implements ElementsController {
                 cols: 6,
             )
             addField(
-                class: Separator,
-                id: 'separator',
+                class: Header,
+                id: 'header',
                 text: 'Options',
-                center: true,
-                underline: true,
                 cols: 12,
             )
             addField(
@@ -434,13 +432,13 @@ class FormController implements ElementsController {
             buttonGroup.addAction(action: 'anotherAction3', backgroundColor: Color.INFO_BACKGROUND, textColor: Color.INFO_TEXT)
             buttonGroup.addAction(action: 'anotherAction4', backgroundColor: mainBackgroundColor, textColor: Color.DISABLED_TEXT)
             addField(
-                class: Separator,
-                id: 'separator',
+                class: Header,
+                id: 'header',
                 icon: 'fa-car',
             )
             addField(
-                class: Separator,
-                id: 'anotherSeparator',
+                class: Header,
+                id: 'anotherHeader',
                 icon: 'fa-truck',
             )
             addField(

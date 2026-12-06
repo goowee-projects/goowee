@@ -124,6 +124,10 @@ class Form extends Component {
      * If {@code args.class} is a {@link Control} subclass, the control is registered
      * in the form's controls map as well as wrapped in a {@code FormField}. Otherwise
      * it is added as a plain component.
+     * A {@link Header} without an explicit {@code text} uses the controller and field id
+     * to build its i18n key, without including the action name.
+     * A {@link Table} cannot be added to a form because its filter form cannot be nested;
+     * add the table directly to the page content instead.
      * </p>
      *
      * @param args field configuration; required keys: {@code id} ({@link String}),
@@ -131,11 +135,22 @@ class Form extends Component {
      * {@code maxSize}, {@code label}, {@code help}, {@code cols}, {@code submit},
      * {@code readonly}, and all keys accepted by the target control/component
      * @return the newly created {@link FormField}
+     * @throws ElementsException if {@code args.class} is a {@link Table} subclass
      */
     @Requires({ args.class && args.id })
     FormField addField(Map args) {
         Class clazz = args.class as Class
         String id = args.id
+
+        if (clazz in Table) {
+            throw new ElementsException(
+                'A Table must be added directly to the Content because its filter form cannot be nested inside another Form.'
+            )
+        }
+
+        if (clazz in Header && args.text == null) {
+            args.text = buildLabel(id)
+        }
 
         Map fieldConstraints = getFieldConstraints(validate, id)
         // Auto assigns 'nullable' flag

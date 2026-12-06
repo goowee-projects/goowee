@@ -15,6 +15,7 @@
  */
 package goowee.elements.components
 
+import goowee.elements.ElementsException
 import goowee.elements.core.Component
 import goowee.elements.core.Control
 import grails.util.GrailsWebMockUtil
@@ -99,15 +100,30 @@ class FormSpec extends Specification {
         !field.displayLabel
     }
 
+    void 'rejects tables because their filters cannot be nested in a form'() {
+        given:
+        Form form = new Form(id: 'form')
+
+        when:
+        form.addField(class: Table, id: 'table')
+
+        then:
+        ElementsException exception = thrown()
+        RequestContextHolder.resetRequestAttributes()
+        exception.message ==
+            'A Table must be added directly to the Content because its filter form cannot be nested inside another Form.'
+        form.getComponent('table') == null
+    }
+
     void preservesExplicitSqueezeSetting() {
         given:
         Form form = new Form(id: 'form')
 
         when:
-        FormField field = form.addField(class: Separator, id: 'separator', squeeze: false)
+        FormField field = form.addField(class: Header, id: 'header', squeeze: false)
 
         then:
-        !(field.component as Separator).squeeze
+        !(field.component as Header).squeeze
     }
 
 }

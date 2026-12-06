@@ -623,7 +623,6 @@ table.CodeRay td.code{padding:0 0 0 .75em}
 <li><a href="#label">Label</a></li>
 <li><a href="#image">Image</a></li>
 <li><a href="#timer">Timer</a></li>
-<li><a href="#separator">Separator</a></li>
 <li><a href="#chart">Chart (abstract)</a></li>
 <li><a href="#bar-chart">BarChart</a></li>
 <li><a href="#pie-chart">PieChart</a></li>
@@ -3051,7 +3050,7 @@ grid.addColumn().addComponent(
 <div class="sect2">
 <h3 id="header_">Header</h3>
 <div class="paragraph">
-<p>A <code>Header</code> is a bar at the top of the <code>Content</code> area. It can stay fixed at the top or scroll with the content. Its main purpose is to hold navigation buttons.</p>
+<p>A <code>Header</code> is a bar at the top of the <code>Content</code> area. It can stay fixed at the top or scroll with the content. Its main purpose is to hold navigation buttons. When added to a <code>Form</code>, it is rendered as a section heading.</p>
 </div>
 <div class="paragraph">
 <p>A <code>Header</code> can have a <code>backButton</code> on the left, a <code>nextButton</code> on the right, and a <code>text</code> in the middle.</p>
@@ -3080,6 +3079,14 @@ grid.addColumn().addComponent(
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>null</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>When set to <code>true</code> the header will stick on top. Adding a <code>backButton</code> or <code>nextButton</code> does not change this property. Set <code>sticky</code> explicitly to <code>true</code> to keep the header and its buttons visible while scrolling, or to <code>false</code> to make the header scroll with the content.</p>
+</div></div></td>
+</tr>
+<tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>squeeze</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code> (the first field added to a <code>Form</code> defaults to <code>true</code>)</p></td>
+<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
+<p>Reduces the top margin when this header is used as a section heading in a <code>Form</code>.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -3379,10 +3386,10 @@ grid.addColumn().addComponent(
 </tr>
 <tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>title</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Separator</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Header</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock">Hidden by default</p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Optional separator above the table. Set <code>title.text</code> and <code>title.display = true</code> to show a title.</p>
+<p>Optional header above the table. Set <code>title.text</code> and <code>title.display = true</code> to show a title.</p>
 </div></div></td>
 </tr>
 <tr>
@@ -5208,41 +5215,6 @@ See <a href="#form-field">FormField</a> and <a href="#controls">Controls</a>.</p
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>interval</code></p></td>
 <td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
 <p>Triggered when the configured interval elapses.</p>
-</div></div></td>
-</tr>
-</tbody>
-</table>
-</div>
-</div>
-<div class="sect2">
-<h3 id="separator">Separator</h3>
-<div class="paragraph">
-<p>Use separators to add space between groups of fields in a form.</p>
-</div>
-<div class="sect3">
-<h4 id="_properties_14">Properties</h4>
-<table class="tableblock frame-all grid-all stretch">
-<colgroup>
-<col style="width: 10%;">
-<col style="width: 10%;">
-<col style="width: 10%;">
-<col style="width: 70%;">
-</colgroup>
-<thead>
-<tr>
-<th class="tableblock halign-left valign-top">Name</th>
-<th class="tableblock halign-left valign-top">Type</th>
-<th class="tableblock halign-left valign-top">Default</th>
-<th class="tableblock halign-left valign-top">Description</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>squeeze</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean</code></p></td>
-<td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code> (the first field added to a <code>Form</code> defaults to <code>true</code>)</p></td>
-<td class="tableblock halign-left valign-top"><div class="content"><div class="paragraph">
-<p>Reduces the space the separator will introduce, leaving just the space for the label. The first separator in a form will be squeezed by default.</p>
 </div></div></td>
 </tr>
 </tbody>

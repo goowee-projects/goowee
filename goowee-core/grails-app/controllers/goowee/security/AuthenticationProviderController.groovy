@@ -16,7 +16,7 @@ package goowee.security
 
 import goowee.elements.ElementsController
 import goowee.elements.components.Label
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.components.TableRow
 import goowee.elements.contents.ContentEdit
 import goowee.elements.contents.ContentTable
@@ -143,7 +143,7 @@ class AuthenticationProviderController implements ElementsController {
 
             if (obj.providerType == AuthenticationProviderType.LOCAL) {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'configuration',
                     icon: 'fa-gear',
                 )
@@ -169,7 +169,7 @@ class AuthenticationProviderController implements ElementsController {
 
             if (obj.providerType == AuthenticationProviderType.REMEMBERME) {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'configuration',
                     icon: 'fa-gear',
                 )
@@ -189,7 +189,7 @@ class AuthenticationProviderController implements ElementsController {
 
             if (obj.providerType == AuthenticationProviderType.LDAP) {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'configuration',
                     icon: 'fa-gear',
                 )
@@ -215,7 +215,7 @@ class AuthenticationProviderController implements ElementsController {
                 )
 
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'ldap',
                     icon: 'fa-plug',
                 )
@@ -263,7 +263,7 @@ class AuthenticationProviderController implements ElementsController {
 
             if (obj.providerType == AuthenticationProviderType.IBM) {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'configuration',
                     icon: 'fa-gear',
                 )
@@ -291,7 +291,7 @@ class AuthenticationProviderController implements ElementsController {
 
             if (obj.providerType.isOidcProvider()) {
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'configuration',
                     icon: 'fa-gear',
                 )
@@ -326,7 +326,7 @@ class AuthenticationProviderController implements ElementsController {
                     help: 'authenticationProvider.redirectUri.help',
                 )
                 addField(
-                    class: Separator,
+                    class: Header,
                     id: 'oidc',
                     icon: 'fa-brands fa-openid',
                 )

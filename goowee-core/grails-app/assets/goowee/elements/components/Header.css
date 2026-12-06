@@ -20,16 +20,19 @@
     margin-right: -.75rem;
 }
 
+#page-content > .component-header .row {
+    align-items: center;
+}
+
 .component-header .component-header-title {
     font-size: 1.1rem;
     font-weight: bold;
-    margin-top: var(--elements-1px);
     margin-left: -.15rem;
     padding: 0;
 }
 
 .component-header .component-header-title i {
-    margin-right: .25rem;
+    margin-right: .5rem;
 }
 
 #page-modal .component-header {
@@ -39,6 +42,7 @@
 }
 
 #page-modal .component-header .component-header-title {
+    margin-top: var(--elements-1px);
     margin-left: -.5rem;
 }
 
@@ -50,4 +54,63 @@
 
 .component-header-back > .component-button {
     padding-right: .15rem;
+}
+
+/* In a form, a Header is used as a section divider, like the previous divider component. */
+.component-form-field:has(> .input-group > .component-header) > .input-group {
+    margin-top: -.25rem !important;
+}
+
+.component-form .component-header,
+#page-modal .component-form .component-header {
+    width: 100%;
+    margin: 2.5rem 0 0;
+    padding: 0 0 .5rem;
+    overflow: hidden;
+    font-weight: 600;
+    border-bottom: var(--bs-border-width) solid rgb(var(--elements-main-bg));
+    background-color: rgb(var(--elements-main-fg));
+}
+
+.component-form .component-header.squeeze,
+#page-modal .component-form .component-header.squeeze {
+    margin: 0;
+    padding: .5rem 0;
+}
+
+.component-form .component-header .component-header-box,
+#page-modal .component-form .component-header .component-header-box {
+    margin-bottom: 0;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.component-form .component-header .row {
+    align-items: center;
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.component-form .component-header-back {
+    padding-left: 0;
+    padding-right: .35rem;
+}
+
+.component-form .component-header-next {
+    padding-left: .5rem;
+    padding-right: 0;
+}
+
+.component-form .component-header .component-header-title,
+#page-modal .component-form .component-header .component-header-title {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.component-form .component-header-back:not(:has(.component-button)),
+.component-form .component-header-next:not(:has(.component-button)) {
+    display: none;
 }

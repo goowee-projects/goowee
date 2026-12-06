@@ -5,7 +5,7 @@ import goowee.elements.ElementsController
 import goowee.elements.components.Button
 import goowee.elements.components.Form
 import goowee.elements.components.Grid
-import goowee.elements.components.Separator
+import goowee.elements.components.Header
 import goowee.elements.components.Timer
 import goowee.elements.contents.ContentForm
 import goowee.elements.controls.NumberField
@@ -59,7 +59,7 @@ class TimerController implements ElementsController {
         def form = c.addComponent(Form, 'fTransition')
         form.with {
             addField(
-                class: Separator,
+                class: Header,
                 id: 'delay',
             )
             addField(

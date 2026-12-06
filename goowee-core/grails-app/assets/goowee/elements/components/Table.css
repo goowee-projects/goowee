@@ -33,20 +33,61 @@
     margin: .6rem;
 }
 
-.component-table > .component-separator {
+.component-table > .component-header {
+    margin-top: 0;
+    margin-bottom: 0;
+    overflow: hidden;
+    font-weight: 600;
+    border-bottom: var(--bs-border-width) solid rgb(var(--elements-main-bg));
+    background-color: rgb(var(--elements-main-fg));
     border-top-left-radius: var(--bs-border-radius-lg);
     border-top-right-radius: var(--bs-border-radius-lg);
-    padding: .75rem;
-    padding-bottom: .5rem;
+    padding: .5rem 0 .5rem .75rem;
 }
 
-.component-table:has(.component-separator:not(.d-none)):has(.component-filters.d-none) .component-table-dataset-wrapper,
-.component-table:has(.component-separator:not(.d-none)):has(.component-filters:not(.d-none)) .component-filters-buttons * {
+.component-table > .component-header .component-header-box {
+    margin-bottom: 0;
+    padding: 0;
+    border-radius: 0;
+    background-color: transparent;
+}
+
+.component-table > .component-header .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
+.component-table > .component-header .component-header-title {
+    margin: 0;
+    padding: 0;
+    font-size: inherit;
+    font-weight: inherit;
+}
+
+.component-table > .component-header .component-header-back:not(:has(.component-button)),
+.component-table > .component-header .component-header-next:not(:has(.component-button)) {
+    display: none;
+}
+
+#page-modal .component-table > .component-header {
+    padding: .5rem .75rem;
+}
+
+#page-modal .component-table > .component-header .component-header-box {
+    background-color: transparent;
+}
+
+#page-modal .component-table > .component-header .component-header-title {
+    margin-left: 0;
+}
+
+.component-table:has(.component-header:not(.d-none)):has(.component-filters.d-none) .component-table-dataset-wrapper,
+.component-table:has(.component-header:not(.d-none)):has(.component-filters:not(.d-none)) .component-filters-buttons * {
     border-top-left-radius: 0 !important;
     border-top-right-radius: 0 !important;
 }
 
-.component-table:has(.component-filters:not(.d-none)) .component-separator {
+.component-table:has(.component-filters:not(.d-none)) > .component-header {
     border-bottom-right-radius: var(--bs-border-radius-lg) !important;
 }
 

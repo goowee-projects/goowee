@@ -91,7 +91,7 @@ class PageModal extends Component {
     }
 
     static renderContent($content, componentEvent) {
-        let $contentHeader = $content.find('[data-21-id="header"]');
+        let $contentHeader = $content.children('[data-21-id="header"]');
         let $contentBody = $content.children().not('[data-21-id="header"]');
 
         let contentProperties = Component.getProperties($content);

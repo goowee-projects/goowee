@@ -566,7 +566,7 @@ Grails application running at http://localhost:9992/test in environment: develop
 //                    cols: 4,
 //            )
 //            addField(
-//                    class: Separator,
+//                    class: Header,
 //                    id: 's1',
 //                    text: 'This is a long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long long text!',
 //                    cols: 12,

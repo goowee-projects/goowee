@@ -115,7 +115,7 @@ private ContentForm buildForm(TPerson obj = null) {
             cols: 6,
         )
         addField(
-            class: Separator,
+            class: Header,
             id: 's1',
             icon: 'fa-earth-americas',
             cols: 12,

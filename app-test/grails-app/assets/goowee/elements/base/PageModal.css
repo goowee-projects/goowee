@@ -104,8 +104,9 @@
     background-color: rgb(var(--elements-main-bg));
 }
 
-#page-modal-header > .component-button {
-    padding-right: .25rem;
+/* Keep the modal close and back buttons separated when both are shown. */
+#page-modal-header > .component-button:not(.d-none) + .component-header [data-21-id="backButton"] {
+    margin-left: .25rem;
 }
 
 #page-modal-header > .component-button i {

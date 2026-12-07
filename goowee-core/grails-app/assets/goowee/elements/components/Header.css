@@ -41,7 +41,8 @@
 
 #page-modal .component-header .component-header-title {
     margin-top: var(--elements-1px);
-    margin-left: -.5rem;
+    /* Keep title spacing consistent with modal headers that include an icon. */
+    margin-left: -.25rem;
 }
 
 #page-modal .component-header .component-header-box {

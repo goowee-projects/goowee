@@ -84,8 +84,8 @@ textarea, input:matches([type="text"], [type="number"], [type="password"], [type
     appearance: none;
 }
 
-/* Raise the Apple OS icon on the User Management Active Sessions page. */
-.component-table .component-table-cell.col-osIcon .fa-apple {
+/* Raise the Apple OS icon */
+.fa-apple {
     position: relative;
     top: -.05rem;
 }

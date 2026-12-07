@@ -43,3 +43,8 @@ target/
 
 ### Application Specific
 /app-test/app-test/
+
+### Asciidoctor generated output
+/goowee-docs/docs/
+/goowee-docs-book/docs/
+/goowee-docs-app/docs/

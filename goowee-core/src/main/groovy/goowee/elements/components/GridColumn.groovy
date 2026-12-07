@@ -26,7 +26,9 @@ import groovy.transform.CompileStatic
  * breakpoints on a per-column basis. When a column-level breakpoint is {@code null},
  * the corresponding value from the parent grid is used instead.
  * {@link #getBreakpoints()} assembles the final Bootstrap column CSS classes that
- * reflect this fallback logic.
+ * reflect this fallback logic. Components added with {@link #addComponent(Map)} are rendered
+ * in insertion order. Configure the column's breakpoint spans and row height with
+ * {@link Grid#addColumn(Map)}.
  * </p>
  *
  * @author Gianluca Sartori
@@ -57,13 +59,17 @@ class GridColumn extends Component {
 
     Boolean scrollable
 
+    /** Number of rows used to set this column's height. */
+    Integer rows
+
     /**
      * Creates a {@code GridColumn} instance configured from the supplied argument map.
      * The {@code grid} argument is required.
      *
      * @param args initialisation arguments; required key: {@code grid} ({@link Grid});
      *             optional keys: {@code xs}, {@code sm}, {@code md}, {@code lg}, {@code xl},
-     * {@code xxl} ({@link Integer}), plus all keys accepted by {@link Component#Component(Map)}
+     *             {@code xxl}, and {@code rows} ({@link Integer}), plus all keys accepted by
+     *             {@link Component#Component(Map)}
      */
     @Requires({ args.grid })
     GridColumn(Map args) {
@@ -81,6 +87,7 @@ class GridColumn extends Component {
         xxl = args.xxl as Integer
 
         scrollable = args.scrollable == null ? false : args.scrollable
+        rows = args.rows as Integer
     }
 
     /**
@@ -102,6 +109,17 @@ class GridColumn extends Component {
         if (xxl) result += "col-xxl-${xxl} " else if (grid.xxl) result += "col-xxl-${grid.xxl} "
 
         return result
+    }
+
+    /**
+     * Returns the inline height style for this column when more than one row is configured.
+     *
+     * @return the CSS height style, or an empty string when row sizing does not apply
+     */
+    String getRowsCssStyle() {
+        if (rows == null || rows <= 1) return ''
+
+        return "height: calc(1rem * 3 * ${rows});"
     }
 
 }

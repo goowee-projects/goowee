@@ -270,9 +270,10 @@ abstract class Component implements WebRequestAware, Serializable {
      * Returns an instance of a specific component Class
      * @return An instance of a Component
      */
-    static <T> T createInstance(Class<T> clazz, String id = null, Map args = [:]) {
+    @Requires({ clazz && id })
+    static <T> T createInstance(Class<T> clazz, String id, Map args = [:]) {
         try {
-            args['id'] = id ?: clazz.simpleName.toLowerCase()
+            args['id'] = id
             Object instance = clazz.newInstance(args)
             return clazz.cast(instance)
 
@@ -289,7 +290,7 @@ abstract class Component implements WebRequestAware, Serializable {
      *
      * @return An instance of the specified component class
      */
-    @Requires({ args.id })
+    @Requires({ args['class'] && args.id })
     public <T> T createComponent(Map args) {
         Class<T> clazz = args.class as Class<T>
         String id = args.id

@@ -16,11 +16,11 @@ class Transition {
         Transition.wsSubscribe(wsClient, "/queue/tenant/" + _21_.app.tenant + "/username/" + username);
 
         $.ajax({cache: false, url: _21_.app.url + "transition/channels"})
-        .done(function(channels) {
-            for (let channel of channels) {
-                Transition.wsSubscribe(wsClient, "/queue/tenant/" + _21_.app.tenant + "/channel/" + channel);
-            }
-        });
+            .done(function(channels) {
+                for (let channel of channels) {
+                    Transition.wsSubscribe(wsClient, "/queue/tenant/" + _21_.app.tenant + "/channel/" + channel);
+                }
+            });
     }
 
     static wsOnError(frame) {

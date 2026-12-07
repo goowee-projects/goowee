@@ -42,4 +42,32 @@ class GridSpec extends Specification {
         column.getEvent('click').submit == ['summary']
     }
 
+    void configuresLayoutOnColumnsAndAddsComponentsInSequence() {
+        given:
+        Grid grid = new Grid(id: 'grid')
+
+        when:
+        GridColumn column = grid.addColumn(
+            onClick: 'onClickNotes',
+            cols: 6,
+            colsSmall: 4,
+            rows: 5,
+        )
+        Label label = column.addComponent(
+            class: Label,
+            id: 'notes',
+            text: 'Notes',
+        ) as Label
+        column.addComponent(class: Label, id: 'title', text: 'Notes')
+
+        then:
+        column.components*.id == ['notes', 'title']
+        column.getComponent('notes').is(label)
+        column.getComponent('title') instanceof Label
+        column.sm == 6
+        column.xs == 4
+        column.rowsCssStyle == 'height: calc(1rem * 3 * 5);'
+        column.getEvent('click').action == 'onClickNotes'
+    }
+
 }

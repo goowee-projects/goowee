@@ -212,7 +212,7 @@ class FormField extends Component {
      *
      * @return the inline {@code height} style string, or an empty string
      */
-    String getRows() {
+    String getRowsCssStyle() {
         if (multiline == false || rows <= 1)
             return ''
 

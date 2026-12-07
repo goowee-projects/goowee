@@ -85,7 +85,7 @@ class PageService implements WebRequestAware, LinkGeneratorAware {
             mobileFontSize = tenantPropertyService.getNumber('MOBILE_FONT_SIZE', true) as Integer
             guiStyle = tenantPropertyService.getString('GUI_STYLE', true)
         }
-        return Component.createInstance(clazz, clazz.simpleName.uncapitalize(), initialize(args))
+        return Component.createInstance(clazz, clazz.simpleName.toLowerCase(), initialize(args))
     }
 
     /**
@@ -180,7 +180,7 @@ class PageService implements WebRequestAware, LinkGeneratorAware {
             initializedArgs.secondaryBackgroundColor = page.secondaryBackgroundColor
             initializedArgs.indicatorColor = page.indicatorColor
         }
-        return Component.createInstance(clazz, null, initializedArgs)
+        return Component.createInstance(clazz, clazz.simpleName.toLowerCase(), initializedArgs)
     }
 
     /**

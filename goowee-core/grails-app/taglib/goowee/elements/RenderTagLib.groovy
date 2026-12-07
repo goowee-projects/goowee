@@ -55,6 +55,7 @@ class RenderTagLib implements WebRequestAware {
      */
     def componentList(Map attrs) {
         List<Component> components = attrs.instance.components
+        Boolean wrapMultiline = attrs.wrapMultiline == true || attrs.wrapMultiline == 'true'
         for (component in components) {
 
             def excludedComponentTypes = [FormField, HiddenField, Control]
@@ -67,7 +68,11 @@ class RenderTagLib implements WebRequestAware {
             }
 
             String componentView = renderComponentView(component)
-            out << componentView
+            if (wrapMultiline && component.containerSpecs.multiline == true) {
+                out << '<div class="multiline-component">' + componentView + '</div>'
+            } else {
+                out << componentView
+            }
         }
     }
 

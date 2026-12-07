@@ -13,10 +13,10 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
-class Image extends Component {
+class GooweeImage extends Component {
 
     static finalize($element) {
-        $element.off('click.image').on('click.image', Image.onClick);
+        $element.off('click.image').on('click.image', GooweeImage.onClick);
     }
 
     static onClick(event) {
@@ -30,4 +30,4 @@ class Image extends Component {
 
 }
 
-Component.register(Image);
+Component.register(GooweeImage, 'Image');

@@ -8,8 +8,10 @@ class Grid extends Component {
         let $column = $(event.currentTarget);
         let $owningGrid = $column.closest('.component-grid');
         let $clickedGrid = $(event.target).closest('.component-grid');
+        let columnClickEvent = Component.getEvent($column, 'click');
 
-        if ($owningGrid[0] !== $clickedGrid[0] || Component.getProperties($column).readonly) {
+        if (($owningGrid[0] !== $clickedGrid[0] && !columnClickEvent)
+            || Component.getProperties($column).readonly) {
             return;
         }
 

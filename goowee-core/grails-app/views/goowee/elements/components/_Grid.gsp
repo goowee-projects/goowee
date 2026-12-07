@@ -8,6 +8,7 @@
     <div class="row g-${c.spacing} ${c.tag ? 'my-0' : ''}">
         <g:each var="column" in="${c.components}">
             <div class="grid-column ${column.breakpoints} ${column.scrollable ? 'scrollable' : ''} ${column.hasEvent('click') ? 'clickable' : ''}"
+                 style="${column.rowsCssStyle}"
                  data-21-id="${column.id}"
                  data-21-component="${column.className}"
                  data-21-properties="${column.propertiesAsJSON}"
@@ -16,14 +17,14 @@
                 <div class="grid-tag shadow ${c.cssClass}"
                      ${c.cssStyleColors ? raw('style="' + c.cssStyleColors + '"') : ''}>
                     <div class="grid-tag overflow-hidden">
-                        <render:componentList instance="${column}"/>
+                        <render:componentList instance="${column}" wrapMultiline="true"/>
                     </div>
                 </div>
             </g:if>
             <g:else>
                 <div class="${c.cssClass}"
                      ${c.cssStyleColors ? raw('style="' + c.cssStyleColors + '"') : ''}>
-                    <render:componentList instance="${column}"/>
+                    <render:componentList instance="${column}" wrapMultiline="true"/>
                 </div>
             </g:else>
         </div>

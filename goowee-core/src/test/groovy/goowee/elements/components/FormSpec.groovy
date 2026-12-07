@@ -46,6 +46,15 @@ class FormSpec extends Specification {
 
     }
 
+    static class TestMultilineComponent extends Component {
+
+        TestMultilineComponent(Map args) {
+            super(args)
+            containerSpecs.multiline = true
+        }
+
+    }
+
     def setup() {
         GrailsWebMockUtil.bindMockWebRequest()
     }
@@ -124,6 +133,17 @@ class FormSpec extends Specification {
 
         then:
         !(field.component as Header).squeeze
+    }
+
+    void exposesMultilineRowSizingAsCssStyle() {
+        given:
+        Form form = new Form(id: 'form')
+
+        when:
+        FormField field = form.addField(class: TestMultilineComponent, id: 'notes', rows: 5)
+
+        then:
+        field.rowsCssStyle == ' height: calc(1rem * 3 * 5);'
     }
 
 }

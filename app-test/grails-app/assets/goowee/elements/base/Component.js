@@ -2,8 +2,8 @@
 
 class Component {
 
-    static register(clazz) {
-        let clazzName = clazz.name;
+    static register(clazz, name = clazz.name) {
+        let clazzName = name;
         log.trace("REGISTERING COMPONENT '" + clazzName + "'");
         Elements.components.set(
             clazzName,

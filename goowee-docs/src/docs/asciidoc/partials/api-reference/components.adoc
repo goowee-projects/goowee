@@ -71,7 +71,7 @@ Each component extends the base class `Component`, so all components share the f
 
 [[grid]]
 === Grid
-A `Grid` lays out components in responsive columns using the Bootstrap grid system. Add columns with `addColumn(Map)` and add components or controls to each returned `GridColumn`.
+A `Grid` lays out components in responsive columns using the Bootstrap grid system. Create each column with `addColumn(Map)`, then add components to it in sequence with `GridColumn.addComponent(Map)`. Configure column breakpoints and row height in `addColumn(Map)`.
 
 [source,groovy]
 ----
@@ -81,17 +81,74 @@ def grid = c.addComponent(
 )
 grid.setBreakpoints(12, 6, 4, 4, 3, 2)
 
-grid.addColumn(
-    id: 'statusColumn',
+def imageColumn = grid.addColumn(
+    cols: 6,
+    colsSmall: 12,
+    rows: 3,
     onClick: 'onClickStatus',
-).addComponent(
+)
+imageColumn.addComponent(
+    class: Image,
+    id: 'preview',
+    image: linkPublicResource('images/preview.png'),
+    fitWidth: false,
+    keepAspectRatio: true,
+)
+imageColumn.addComponent(
     class: Label,
-    id: 'status',
-    text: 'Ready',
+    id: 'caption',
+    text: 'Preview',
+)
+
+grid.addColumn(md: 4).addComponent(
+    class: Label,
+    id: 'details',
+    text: 'Details',
 )
 ----
 
-Configure `onClick` on a `GridColumn` to handle clicks anywhere in that cell. The event submits the column by default.
+Configure `onClick` when adding a `GridColumn` to handle clicks anywhere in that column. The event submits the column by default.
+
+To create a layout inside a column, add another `Grid` as a component of that column. The outer grid controls the placement of its columns; the nested grid controls the layout of its own columns. For example, put an image and a label in separate columns of a nested grid, and set `rows` on the image column:
+
+[source,groovy]
+----
+def cardsGrid = c.addComponent(
+    class: Grid,
+    id: 'cards',
+)
+cardsGrid.setBreakpoints()
+
+def cardColumn = cardsGrid.addColumn(onClick: 'onClickCard')
+def cardGrid = cardColumn.addComponent(
+    class: Grid,
+    id: 'card1',
+    spacing: 2,
+)
+
+cardGrid.addColumn(
+    cols: 12,
+    colsSmall: 12,
+    rows: 3,
+).addComponent(
+    class: Image,
+    id: 'cardImage',
+    image: linkPublicResource('images/preview.png'),
+    fitWidth: false,
+    keepAspectRatio: true,
+)
+
+cardGrid.addColumn(
+    cols: 12,
+    colsSmall: 12,
+).addComponent(
+    class: Label,
+    id: 'cardLabel',
+    text: 'Preview',
+)
+----
+
+Here, the click event belongs to the outer `cardColumn`, so clicks on either component inside `cardGrid` trigger it. Add more outer columns to create more cards, each with its own nested grid.
 
 ==== Properties
 [cols="1,1,1,7a"]
@@ -118,14 +175,14 @@ Configure `onClick` on a `GridColumn` to handle clicks anywhere in that cell. Th
 |Method|Description
 
 |`addColumn(Map)`
-|Adds a `GridColumn` and returns it. The map accepts component properties and breakpoint values.
+|Adds a `GridColumn` and returns it. The map sets its ID, breakpoint spans, click event, and scroll behavior. `cols` is an alias for `sm`, `colsSmall` for `xs`, and `rows` sets the column's height using the configured row count.
 |`setBreakpoints(Integer xs, Integer sm, Integer md, Integer lg, Integer xl, Integer xxl)`
 |Sets all default column spans. With no arguments, the values are `12`, `6`, `4`, `4`, `3`, and `2` respectively.
 |===
 
 [[grid-column]]
 === GridColumn
-A `GridColumn` is returned by `Grid.addColumn()` and holds the components arranged in that column. Its breakpoint values override the corresponding values set on the parent `Grid`; unset values inherit from the grid.
+A `GridColumn` is returned by `Grid.addColumn()` and holds its child components in insertion order. It has no child layout logic; set its breakpoint spans and row height when calling `Grid.addColumn()`. Its breakpoint values override the corresponding values set on the parent `Grid`; unset values inherit from the grid.
 
 ==== Properties
 [cols="1,1,1,7a"]
@@ -140,6 +197,10 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds the components arrang
 |`Boolean`
 |`false`
 |Whether the column content can scroll independently.
+|`rows`
+|`Integer`
+|`null`
+|Sets the height of the column using the configured number of rows.
 |===
 
 ==== Events
@@ -153,9 +214,26 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds the components arrang
 
 [[header_]]
 === Header
-A `Header` is a bar at the top of the `Content` area. It can stay fixed at the top or scroll with the content. Its main purpose is to hold navigation buttons. When added to a `Form`, it is rendered as a section heading.
+A `Header` can be used in two places. Add it directly to a `Content` to display a page-level title and optional navigation buttons. Add it to a `Form` with `addField(Map)` to display a section heading. `ContentHeader` and its subclasses, such as `ContentForm`, add the page-level header automatically.
 
-A `Header` can have a `backButton` on the left, a `nextButton` on the right, and a `text` in the middle.
+In a `Content`, a `Header` can stay fixed at the top or scroll with the content. In both contexts, it can have a `backButton` on the left, a `nextButton` on the right, and a `text` in the middle.
+
+[source,groovy]
+----
+def pageContent = createContent(ContentBlank)
+pageContent.addComponent(
+    class: Header,
+    id: 'ordersHeader',
+    text: 'Orders',
+)
+
+def formContent = createContent(ContentForm)
+formContent.form.addField(
+    class: Header,
+    id: 'shippingSection',
+    text: 'Shipping details',
+)
+----
 
 ==== Properties
 [cols="1,1,1,7a"]

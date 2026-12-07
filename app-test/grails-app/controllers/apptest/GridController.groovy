@@ -67,24 +67,35 @@ class GridController implements ElementsController {
             'grapes_small.jpg',
         ]
 
-        for (i in 1..10) {
-            def col = grid2.addColumn(onClick: 'onClickGridColumn')
-            if (i % 2 == 1) {
-                col.addComponent(
-                    class: Image,
-                    id: "image${i}",
-                    image: linkPublicResource("images/${imageNames[(i - 1).intdiv(2)]}"),
-                    fitWidth: true,
-                )
-            } else {
-                col.addComponent(
-                    class: Label,
-                    id: "label${i}",
-                    text: "Label ${i}",
-                    textAlign: TextAlign.CENTER,
-                    cssClass: 'd-block',
-                )
-            }
+        for (i in 1..imageNames.size()) {
+            def itemGrid = grid2.addColumn(onClick: 'onClickGridColumn').addComponent(
+                class: Grid,
+                id: "itemGrid${i}",
+                spacing: 2,
+            )
+
+            itemGrid.addColumn(
+                cols: 12,
+                colsSmall: 12,
+                rows: 5,
+            ).addComponent(
+                class: Image,
+                id: "image${i}",
+                image: linkPublicResource("images/${imageNames[i - 1]}"),
+                fitWidth: false,
+                keepAspectRatio: true,
+            )
+
+            itemGrid.addColumn(
+                cols: 12,
+                colsSmall: 12,
+            ).addComponent(
+                class: Label,
+                id: "label${i}",
+                text: "Label ${i}",
+                textAlign: TextAlign.CENTER,
+                cssClass: 'd-block',
+            )
         }
 
         display content: c

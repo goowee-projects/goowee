@@ -18,8 +18,8 @@
         </label>
     </g:if>
 
-    <div class="control-focus-group ${c.highlight ? 'field-highlight' : ''} ${c.displayLabel ? '' : 'mt-2'}"
-         ${c.rows ? raw('style="' + c.rows + '"') : ''}
+    <div class="control-focus-group ${c.multiline ? 'multiline' : ''} ${c.highlight ? 'field-highlight' : ''} ${c.displayLabel ? '' : 'mt-2'}"
+         ${c.rowsCssStyle ? raw('style="' + c.rowsCssStyle + '"') : ''}
     >
         <render:component id="${c.component.getId()}" instance="${c.component}" properties="[:]" />
         <g:if test="${c.help}">

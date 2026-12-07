@@ -31,7 +31,7 @@ Each component extends the base `Component` class and shares the following prope
 
 ## Grid and GridColumn
 
-`Grid` arranges child components in responsive Bootstrap columns. Values set on a `GridColumn` override the matching breakpoint on the parent grid; unset column values inherit from the grid.
+`Grid` arranges content in responsive Bootstrap columns. Always create a column with `Grid.addColumn(Map)`, then add its components with `GridColumn.addComponent(Map)`. Components in a column render in insertion order; the column does not arrange its children. Add another `Grid` inside the column when its contents need their own layout.
 
 | Component | Property | Type | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -40,8 +40,38 @@ Each component extends the base `Component` class and shares the following prope
 | `Grid` | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` | `Integer` | `null` each | Default column span at each breakpoint. |
 | `GridColumn` | `xs`, `sm`, `md`, `lg`, `xl`, `xxl` | `Integer` | `null` each | Column span at each breakpoint; unset values inherit from the grid. |
 | `GridColumn` | `scrollable` | `Boolean` | `false` | Whether the column content scrolls independently. |
+| `GridColumn` | `rows` | `Integer` | `null` | Sets the column height using the configured row count. |
 
 Calling `setBreakpoints()` without arguments sets the grid's spans to `12`, `6`, `4`, `4`, `3`, and `2` from `xs` through `xxl`.
+
+`Grid.addColumn(Map)` accepts the column breakpoint values, `onClick`, and other `GridColumn` properties. `cols` is an alias for `sm`, and `colsSmall` is an alias for `xs`. Set `rows` on this call to size the column vertically. A column's explicit breakpoint value overrides the matching grid default; an unset value inherits from the grid.
+
+```groovy
+def cards = c.addComponent(class: Grid, id: 'cards')
+cards.setBreakpoints()
+
+def cardColumn = cards.addColumn(onClick: 'onClickCard')
+def cardGrid = cardColumn.addComponent(
+    class: Grid,
+    id: 'cardLayout',
+    spacing: 2,
+)
+
+cardGrid.addColumn(cols: 12, colsSmall: 12, rows: 3).addComponent(
+    class: Image,
+    id: 'cardImage',
+    image: linkPublicResource('images/preview.png'),
+    fitWidth: false,
+    keepAspectRatio: true,
+)
+cardGrid.addColumn(cols: 12, colsSmall: 12).addComponent(
+    class: Label,
+    id: 'cardLabel',
+    text: 'Preview',
+)
+```
+
+Here the outer grid controls the card columns, and `cardGrid` controls the image and label layout inside one card. `rows` applies to the inner image column. The `onClick` belongs on the outer column, so clicks inside the nested grid trigger the card's event.
 
 ## Header
 

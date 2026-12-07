@@ -11,6 +11,8 @@ Write code that is easy to read and understand for developers that are new to th
 - Inline `if` statements only when you have multiple semantically similar statements.
 - Add a blank line before the `} else {` or `} else if () {` blocks when the body is made of multiple lines.
 - Prefer the `for` construct whenever possible.
+- Prefer the `for` construct whenever possible.
+- When iterating collections use the `for (item in collection) { }` syntax and avoid using the `each` method.
 - Always use `return` in methods returning a value. Leave a blank line before `return` when the method body is longer than a couple of lines or when you think it's more visible this way. You can avoid blank lines if the previous statement is already isolated and resolves in the `return` statement.
 - Prefer object types instead of primitive types whenever possible (eg: Boolean, Integer, Long, etc)
 - Prefer multiple lines of code with variable assignments and meaningful variable names instead of inlining multiple operations in a single line. Do not split lines for trivial operations.

@@ -7,6 +7,10 @@
     flex-direction: column;
 }
 
+.grid-column.clickable {
+    cursor: pointer;
+}
+
 .grid-column > div {
     flex: auto;
     background-color: rgb(var(--elements-main-fg));

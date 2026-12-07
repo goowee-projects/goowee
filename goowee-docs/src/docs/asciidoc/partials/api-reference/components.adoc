@@ -81,12 +81,17 @@ def grid = c.addComponent(
 )
 grid.setBreakpoints(12, 6, 4, 4, 3, 2)
 
-grid.addColumn().addComponent(
+grid.addColumn(
+    id: 'statusColumn',
+    onClick: 'onClickStatus',
+).addComponent(
     class: Label,
     id: 'status',
     text: 'Ready',
 )
 ----
+
+Configure `onClick` on a `GridColumn` to handle clicks anywhere in that cell. The event submits the column by default.
 
 ==== Properties
 [cols="1,1,1,7a"]
@@ -135,6 +140,15 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds the components arrang
 |`Boolean`
 |`false`
 |Whether the column content can scroll independently.
+|===
+
+==== Events
+[cols="1,7a"]
+|===
+|Event|Description
+
+|`click`
+|Triggered by a mouse click or finger tap. Configure it with `onClick` when adding the column.
 |===
 
 [[header_]]
@@ -1258,6 +1272,7 @@ c.form.with {
         class: Image,
         id: 'loginBackground',
         image: linkPublicResource('brand/login-background.jpg', false),
+        onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
         fitWidth: false,
         padding: 1,
@@ -1288,6 +1303,15 @@ c.form.with {
 |`Double`
 |`0`
 |Inner spacing between the image and its edge, in `rem`. For example, `padding: 1` adds `1rem` on each side. Negative values are treated as `0`.
+|===
+
+==== Events
+[cols="1,7a"]
+|===
+|Event|Description
+
+|`click`
+|Triggered by a mouse click or finger tap. Configure it with `onClick` when creating the image.
 |===
 
 [[timer]]

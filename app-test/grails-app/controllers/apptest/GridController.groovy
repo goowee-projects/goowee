@@ -17,6 +17,7 @@ package apptest
 import goowee.elements.ElementsController
 import goowee.elements.components.Form
 import goowee.elements.components.Grid
+import goowee.elements.components.Image
 import goowee.elements.components.Label
 import goowee.elements.controls.NumberField
 import goowee.elements.controls.TextField
@@ -58,17 +59,39 @@ class GridController implements ElementsController {
         grid2.spacing = 4
         grid2.tag = true
 
+        List<String> imageNames = [
+            'apple_small.png',
+            'banana_small.png',
+            'kiwi_small.gif',
+            'lime_small.jpg',
+            'grapes_small.jpg',
+        ]
+
         for (i in 1..10) {
-            def col = grid2.addColumn()
-            col.addComponent(
-                class: Label,
-                id: "label${i}",
-                text: "Label ${i}",
-                textAlign: TextAlign.CENTER,
-                cssClass: 'd-block',
-            )
+            def col = grid2.addColumn(onClick: 'onClickGridColumn')
+            if (i % 2 == 1) {
+                col.addComponent(
+                    class: Image,
+                    id: "image${i}",
+                    image: linkPublicResource("images/${imageNames[(i - 1).intdiv(2)]}"),
+                    fitWidth: true,
+                )
+            } else {
+                col.addComponent(
+                    class: Label,
+                    id: "label${i}",
+                    text: "Label ${i}",
+                    textAlign: TextAlign.CENTER,
+                    cssClass: 'd-block',
+                )
+            }
         }
 
         display content: c
+    }
+
+    def onClickGridColumn() {
+        def c = createContent()
+        display content: c, modal: true
     }
 }

@@ -2,6 +2,10 @@
     border-radius: var(--bs-border-radius);
 }
 
+.component-image.clickable {
+    cursor: pointer;
+}
+
 .component-form-field .component-image {
     height: 100%;
     object-fit: contain;

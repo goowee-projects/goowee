@@ -1,5 +1,21 @@
 class Grid extends Component {
 
+    static finalize($element) {
+        $element.off('click.grid').on('click.grid', '.grid-column', Grid.onColumnClick);
+    }
+
+    static onColumnClick(event) {
+        let $column = $(event.currentTarget);
+        let $owningGrid = $column.closest('.component-grid');
+        let $clickedGrid = $(event.target).closest('.component-grid');
+
+        if ($owningGrid[0] !== $clickedGrid[0] || Component.getProperties($column).readonly) {
+            return;
+        }
+
+        Transition.triggerEvent($column, 'click');
+    }
+
     static increment($element, value, $component) {
         let $columns = $element.find('[data-21-component="GridColumn"]');
         let $newColumns = $component.find('[data-21-component="GridColumn"]');

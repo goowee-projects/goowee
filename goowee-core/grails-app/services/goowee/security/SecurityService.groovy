@@ -1139,7 +1139,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      */
     @Transactional
     @CompileDynamic
-    @Requires({ args.id })
+    @Requires({ args.id || (args.tenantId && args.username) })
     TUser updateUser(Map args) {
         if (args.failOnError == null) args.failOnError = false
 
@@ -1151,7 +1151,9 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
 
         validateFontSizes(args)
 
-        TUser user = getUser(args.id)
+        TUser user = args.id
+            ? getUser(args.id)
+            : getUserByTenantIdAndUsername(args.tenantId, args.username)
         user.properties = args
         user.save(flush: true, failOnError: args.failOnError)
 

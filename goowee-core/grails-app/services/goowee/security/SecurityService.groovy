@@ -1251,6 +1251,20 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
     }
 
     /**
+     * Finds a role group by tenant ID and name.
+     *
+     * @param tenantId tenant identifier
+     * @param name group name
+     * @return matching group, or {@code null} if none exists
+     */
+    TRoleGroup getGroupByTenantIdAndName(String tenantId, String name) {
+        String tenantIdFilter = tenantId
+        String nameFilter = name
+        def query = TRoleGroup.where { tenant.tenantId == tenantIdFilter && name == nameFilter }
+        return query.get(fetch: fetchAll) as TRoleGroup
+    }
+
+    /**
      * Lists deletable groups matching the supplied filters.
      *
      * @param filterParams group filters
@@ -1387,10 +1401,9 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         if (authorities in String) authorities = [authorities]
 
         String groupName = (args.name as String).toUpperCase()
-        TTenant tenant = tenantService.getByTenantId(args.tenantId)
-        TRoleGroup roleGroup = args.tenantId
-            ? TRoleGroup.findByTenantAndName(tenant, groupName)
-            : TRoleGroup.get(args.id)
+        TRoleGroup roleGroup = args.id
+            ? getGroup(args.id)
+            : getGroupByTenantIdAndName(args.tenantId, groupName)
         if (!roleGroup) {
             throw new ElementsException("Group '${args.id}' not found!")
         }

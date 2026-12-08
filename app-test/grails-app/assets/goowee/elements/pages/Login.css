@@ -29,6 +29,15 @@ body, html {
     font-weight: normal;
 }
 
+.page-login .component-form form {
+    row-gap: 0;
+}
+
+.page-login .control-focus-group:has(> .input-group#username),
+.page-login .control-focus-group:has(> .input-group#password) {
+    margin-top: 0 !important;
+}
+
 .page-login-box {
     border-radius: var(--bs-border-radius-xl);
     box-shadow: 0 .25rem .75rem rgba(var(--bs-body-color-rgb), .15);
@@ -86,25 +95,25 @@ body, html {
     font-size: .875rem;
 }
 
-.page-login .input-group:has(#username),
-.page-login .input-group:has(#username) > * {
+.page-login .input-group#username,
+.page-login .input-group#username > * {
     border-top-left-radius: var(--bs-border-radius);
     border-top-right-radius: var(--bs-border-radius);
     border-bottom-right-radius: 0;
     border-bottom-left-radius: 0;
 }
 
-.page-login .input-group:has(#password) {
+.page-login .input-group#password {
     border-radius: 0 0 var(--bs-border-radius) var(--bs-border-radius);
     margin-top: .25rem !important;
 }
 
-.page-login .input-group:has(#password) > input {
+.page-login .input-group#password > input {
     border-bottom-left-radius: var(--bs-border-radius);
     border-top-left-radius: 0;
 }
 
-.page-login .input-group:has(#password) > button {
+.page-login .input-group#password > button {
     border-bottom-right-radius: var(--bs-border-radius);
     border-top-right-radius: 0;
 }

@@ -18,3 +18,75 @@
     height: auto;
     align-self: flex-start;
 }
+
+.component-image-tag-wrapper {
+    display: inline-block;
+    position: relative;
+    max-width: 100%;
+}
+
+.component-image-tag-wrapper > .component-image {
+    display: block;
+}
+
+.component-image-tag-wrapper > .component-image-tag {
+    position: absolute;
+    z-index: 1;
+    color: rgb(var(--elements-secondary-text));
+    background-color: rgb(var(--elements-primary-bg));
+    font-size: .75rem;
+    line-height: 1;
+    white-space: nowrap;
+    padding: .25rem .75rem;
+    border: 2px solid white;
+}
+
+.image-tag-bottom-left > .component-image-tag {
+    left: 0;
+    bottom: 0;
+}
+
+.image-tag-bottom-center > .component-image-tag {
+    left: 50%;
+    bottom: 0;
+    transform: translate(-50%, -100%);
+}
+
+.image-tag-bottom-right > .component-image-tag {
+    right: 0;
+    bottom: 0;
+}
+
+.image-tag-top-left > .component-image-tag {
+    top: 0;
+    left: 0;
+}
+
+.image-tag-top-center > .component-image-tag {
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+}
+
+.image-tag-top-right > .component-image-tag {
+    top: 0;
+    right: 0;
+}
+
+.image-tag-middle-left > .component-image-tag {
+    top: 50%;
+    left: 0;
+    transform: translateY(-50%);
+}
+
+.image-tag-middle-center > .component-image-tag {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.image-tag-middle-right > .component-image-tag {
+    top: 50%;
+    right: 0;
+    transform: translateY(-50%);
+}

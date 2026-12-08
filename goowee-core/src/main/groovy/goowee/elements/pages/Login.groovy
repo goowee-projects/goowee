@@ -16,6 +16,8 @@ package goowee.elements.pages
 
 import goowee.elements.components.Button
 import goowee.elements.components.Form
+import goowee.elements.components.Image
+import goowee.elements.components.ImageTagPlacement
 import goowee.elements.components.Label
 import goowee.elements.components.Link
 import goowee.elements.controls.PasswordField
@@ -41,8 +43,6 @@ class Login extends Page {
     String tenantId
 
     String backgroundImage
-    String logoImage
-    String logoTag
 
     Boolean rememberMeEnabled
     Boolean phisicalIdEnabled
@@ -64,12 +64,19 @@ class Login extends Page {
         oidcProviders = (args.oidcProviders ?: []) as List<Map>
         tenantId = args.tenantId as String
 
-        logoImage = args.logoImage
-        logoTag = args.logoTag
         backgroundImage = args.backgroundImage
 
         form = createComponent(Form, 'loginForm')
         form.with {
+            addField(
+                class: Image,
+                id: 'logo',
+                image: args.logoImage,
+                tag: args.logoTag,
+                tagPlacement: ImageTagPlacement.BOTTOM_CENTER,
+                fitWidth: true,
+                displayLabel: false,
+            )
             addField(
                 class: TextField,
                 id: 'username',

@@ -67,19 +67,10 @@
     transform: translateX(-50%);
 }
 
-#shell-navbar-logo-tag {
-    position: absolute;
-    left: 50%;
+#shell-navbar-logo .image-tag-bottom-center > .component-image-tag {
     top: 100%;
-    z-index: 1;
-    color: rgb(var(--elements-secondary-text));
-    background-color: rgb(var(--elements-primary-bg));
-    font-size: .75rem;
-    line-height: 1;
-    white-space: nowrap;
-    padding: .25rem .75rem;
+    bottom: auto;
     transform: translate(-50%, -50%);
-    border: 2px solid white;
 }
 
 #shell-navbar-notifications-toggle button:hover,

@@ -16,6 +16,7 @@ package goowee.elements.pages
 
 import goowee.elements.components.Button
 import goowee.elements.components.Image
+import goowee.elements.components.ImageTagPlacement
 import goowee.elements.components.Link
 import goowee.elements.core.Component
 import groovy.contracts.Requires
@@ -58,6 +59,8 @@ class ShellNavbar extends Component {
             class: Image,
             id: 'logoImg',
             image: shell.config.display.logo,
+            tag: shell.config.display.logoTag,
+            tagPlacement: ImageTagPlacement.BOTTOM_CENTER,
         )
     }
 }

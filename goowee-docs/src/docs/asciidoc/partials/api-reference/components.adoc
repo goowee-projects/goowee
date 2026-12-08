@@ -1341,7 +1341,7 @@ c.form.with {
 
 [[image]]
 === Image
-An `Image` displays an image from a browser-readable URL or path. Inside a form, `rows` sets the field height unless both `keepAspectRatio` and `fitWidth` are `true`. In that case, the image fills the available width, keeps its aspect ratio, and determines its own height. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio and `fitWidth` is `false`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
+An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTagPlacement` value to choose one of its nine positions. Inside a form, `rows` sets the field height unless both `keepAspectRatio` and `fitWidth` are `true`. In that case, the image fills the available width, keeps its aspect ratio, and determines its own height. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio and `fitWidth` is `false`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
 
 [source,groovy]
 ----
@@ -1350,6 +1350,8 @@ c.form.with {
         class: Image,
         id: 'loginBackground',
         image: linkPublicResource('brand/login-background.jpg', false),
+        tag: 'Tenant preview',
+        tagPlacement: ImageTagPlacement.TOP_CENTER,
         onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
         fitWidth: false,
@@ -1369,6 +1371,14 @@ c.form.with {
 |`String`
 |`null`
 |The browser-readable URL or path of the image to display. For a tenant public resource, use `linkPublicResource(...)`.
+|`tag`
+|`String`
+|`null`
+|Optional label displayed over the image at the position specified by `tagPlacement`.
+|`tagPlacement`
+|`ImageTagPlacement`
+|`ImageTagPlacement.BOTTOM_CENTER`
+|Position of the tag. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`.
 |`keepAspectRatio`
 |`Boolean`
 |`true`

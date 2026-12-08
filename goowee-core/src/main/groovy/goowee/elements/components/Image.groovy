@@ -28,6 +28,9 @@ import groovy.transform.CompileStatic
  * {@code fitWidth} is {@code false}, unused space is transparent unless a
  * {@code backgroundColor} is specified.
  * </p>
+ * <p>
+ * An optional {@code tag} can be positioned with {@link ImageTagPlacement}.
+ * </p>
  *
  * @author Gianluca Sartori
  */
@@ -37,6 +40,12 @@ class Image extends Component {
 
     /** Browser-readable URL or path of the image to display. */
     String image
+
+    /** Optional label displayed over the image. */
+    String tag
+
+    /** Position of the tag relative to the image. Defaults to {@link ImageTagPlacement#BOTTOM_CENTER}. */
+    ImageTagPlacement tagPlacement
 
     /** Whether the image preserves its aspect ratio. Defaults to {@code true}. */
     Boolean keepAspectRatio
@@ -54,12 +63,16 @@ class Image extends Component {
      * Creates an image component from the given arguments.
      *
      * @param args component arguments, including {@code image}, {@code keepAspectRatio},
-     *             {@code fitWidth}, and {@code padding}
+     *             {@code fitWidth}, {@code padding}, {@code tag}, and {@code tagPlacement} ({@link ImageTagPlacement})
      */
     Image(Map args) {
         super(args)
 
         image = args.image
+        tag = args.tag
+        tagPlacement = args.tagPlacement == null
+            ? ImageTagPlacement.BOTTOM_CENTER
+            : (args.tagPlacement as ImageTagPlacement)
 
         Double argsPadding = args.padding as Double
         padding = (argsPadding == null || argsPadding < 0) ? 0d : argsPadding

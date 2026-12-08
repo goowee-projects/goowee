@@ -339,6 +339,12 @@ class Select extends Control {
     }
 
     static setValue($element, valueMap, trigger = true) {
+        // Keep server updates from changing the selection while the user is choosing an option.
+        let wrapper = $element[0]?.virtualSelect?.$wrapper;
+        if (wrapper && !wrapper.classList.contains('closed')) {
+            return;
+        }
+
         valueMap = TypedValue.require(valueMap);
 
         let searchEvent = Component.getEvent($element, 'search');

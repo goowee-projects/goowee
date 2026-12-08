@@ -1,10 +1,7 @@
 <!doctype html>
 <html lang="${c.locale}">
 <head>
-    <%-- Header --%>
     <page:header component="${c}" />
-
-    <%-- Colors --%>
     <page:colors component="${c}"/>
 </head>
 
@@ -12,19 +9,14 @@
       data-21-id="${c.id}"
       data-21-events="${c.eventsAsJSON}"
 >
-
     <page:loading />
 
-    <div class="p-3">
+    <div class="ps-3 pe-3">
         <render:component instance="${c.content}" />
     </div>
 
-    <%-- Footer --%>
     <page:footer component="${c}" />
-
-    <%-- Page Init --%>
     <page:initialize />
-
 </body>
 </html>
 

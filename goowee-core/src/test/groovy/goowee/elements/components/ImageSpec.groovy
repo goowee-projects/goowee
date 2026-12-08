@@ -62,4 +62,32 @@ class ImageSpec extends Specification {
         ]
     }
 
+    void 'applies tag colors and uses text color for the border'() {
+        when:
+        Image image = new Image(
+            id: 'logo',
+            image: 'logo.png',
+            tag: 'Tenant',
+            tagBackgroundColor: '#112233',
+            tagTextColor: '#ffffff',
+        )
+
+        then:
+        image.tagCssStyle == ' background-color: #112233; color: #ffffff; border-color: #ffffff;'
+    }
+
+    void 'uses provided tag colors without changing their values'() {
+        when:
+        Image image = new Image(
+            id: 'logo',
+            image: 'logo.png',
+            tag: 'Tenant',
+            tagBackgroundColor: 'var(--tenant-tag-bg)',
+            tagTextColor: 'var(--tenant-tag-text)',
+        )
+
+        then:
+        image.tagCssStyle == ' background-color: var(--tenant-tag-bg); color: var(--tenant-tag-text); border-color: var(--tenant-tag-text);'
+    }
+
 }

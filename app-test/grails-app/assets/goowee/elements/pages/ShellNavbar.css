@@ -68,7 +68,7 @@
 }
 
 #shell-navbar-logo .image-tag-bottom-center > .component-image-tag {
-    top: 100%;
+    top: calc(100% - .25rem);
     bottom: auto;
     transform: translate(-50%, -50%);
 }

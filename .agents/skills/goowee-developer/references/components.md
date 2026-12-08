@@ -771,6 +771,8 @@ Use separators to add space between groups of fields in a form.
 | --- | --- | --- | --- |
 | `image` | `String` | `null` | Browser-readable URL or path of the image. |
 | `tag` | `String` | `null` | Optional label displayed over the image. |
+| `tagBackgroundColor` | `String` | `null` | CSS background color string for the tag. When unset, the theme primary background color is used. |
+| `tagTextColor` | `String` | `null` | CSS text color string for the tag; also sets its border color. |
 | `tagPlacement` | `ImageTagPlacement` | `BOTTOM_CENTER` | Position of the tag: `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, or `MIDDLE_RIGHT`. |
 | `keepAspectRatio` | `Boolean` | `true` | Whether to preserve the image's aspect ratio. |
 | `fitWidth` | `Boolean` | `false` | When preserving aspect ratio, whether the image fills the field width. |

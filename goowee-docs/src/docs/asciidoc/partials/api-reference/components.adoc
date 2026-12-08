@@ -1351,6 +1351,8 @@ c.form.with {
         id: 'loginBackground',
         image: linkPublicResource('brand/login-background.jpg', false),
         tag: 'Tenant preview',
+        tagBackgroundColor: '#112233',
+        tagTextColor: '#ffffff',
         tagPlacement: ImageTagPlacement.TOP_CENTER,
         onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
@@ -1375,6 +1377,14 @@ c.form.with {
 |`String`
 |`null`
 |Optional label displayed over the image at the position specified by `tagPlacement`.
+|`tagBackgroundColor`
+|`String`
+|`null`
+|CSS background color string for the tag. When unset, the theme primary background color is used.
+|`tagTextColor`
+|`String`
+|`null`
+|CSS text color string for the tag. Also sets its border color.
 |`tagPlacement`
 |`ImageTagPlacement`
 |`ImageTagPlacement.BOTTOM_CENTER`

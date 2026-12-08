@@ -44,6 +44,12 @@ class Image extends Component {
     /** Optional label displayed over the image. */
     String tag
 
+    /** Background color of the optional image tag. */
+    String tagBackgroundColor
+
+    /** Text and border color of the optional image tag. */
+    String tagTextColor
+
     /** Position of the tag relative to the image. Defaults to {@link ImageTagPlacement#BOTTOM_CENTER}. */
     ImageTagPlacement tagPlacement
 
@@ -63,13 +69,16 @@ class Image extends Component {
      * Creates an image component from the given arguments.
      *
      * @param args component arguments, including {@code image}, {@code keepAspectRatio},
-     *             {@code fitWidth}, {@code padding}, {@code tag}, and {@code tagPlacement} ({@link ImageTagPlacement})
+     *             {@code fitWidth}, {@code padding}, {@code tag}, {@code tagBackgroundColor},
+     *             {@code tagTextColor}, and {@code tagPlacement} ({@link ImageTagPlacement})
      */
     Image(Map args) {
         super(args)
 
         image = args.image
         tag = args.tag
+        tagBackgroundColor = args.tagBackgroundColor
+        tagTextColor = args.tagTextColor
         tagPlacement = args.tagPlacement == null
             ? ImageTagPlacement.BOTTOM_CENTER
             : (args.tagPlacement as ImageTagPlacement)
@@ -85,6 +94,14 @@ class Image extends Component {
     String getCssStyle() {
         String result = cssStyleColors
         if (padding > 0) result += " padding: ${padding}rem;"
+        return result
+    }
+
+    String getTagCssStyle() {
+        String result = ''
+
+        if (tagBackgroundColor) result += " background-color: ${tagBackgroundColor};"
+        if (tagTextColor) result += " color: ${tagTextColor}; border-color: ${tagTextColor};"
         return result
     }
 

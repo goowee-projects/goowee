@@ -141,3 +141,72 @@ for (const moduleName of ['goowee-core', 'app-test']) {
         }
     }
 }
+
+for (const moduleName of ['goowee-core', 'app-test']) {
+    for (const { name, scrollTop, expectedUp, expectedDown } of [
+        { name: 'top', scrollTop: 0, expectedUp: false, expectedDown: true },
+        { name: 'middle', scrollTop: 150, expectedUp: true, expectedDown: true },
+        { name: 'bottom', scrollTop: 300, expectedUp: true, expectedDown: false },
+        { name: 'no overflow', scrollTop: 0, expectedUp: false, expectedDown: false, scrollHeight: 200 },
+    ]) {
+        test(`${moduleName}: mobile Select scroll indicators at ${name}`, () => {
+            const wrapperClasses = new Set(['show-as-popup']);
+            const createIndicator = () => ({
+                classes: new Set(),
+                classList: {
+                    toggle(className, visible) {
+                        if (visible) this.owner.classes.add(className);
+                        else this.owner.classes.delete(className);
+                    },
+                },
+                style: {},
+                offsetHeight: 32,
+            });
+            const up = createIndicator();
+            const down = createIndicator();
+            up.classList.owner = up;
+            down.classList.owner = down;
+            const virtualSelect = {
+                $wrapper: {
+                    classList: {
+                        contains(className) {
+                            return wrapperClasses.has(className);
+                        },
+                    },
+                },
+                $optionsContainer: {
+                    scrollHeight: scrollHeight ?? 500,
+                    clientHeight: 200,
+                    scrollTop,
+                },
+                $dropboxContainer: {
+                    getBoundingClientRect: () => ({left: 0, top: 0}),
+                },
+                $dropbox: {
+                    getBoundingClientRect: () => ({left: 50, top: 100, bottom: 300, width: 200}),
+                },
+                mobileScrollIndicators: {up, down},
+            };
+            const context = vm.createContext({
+                Control: class { static register() {} },
+                document: {documentElement: {}},
+                getComputedStyle: () => ({fontSize: '16px'}),
+            });
+            const source = path.resolve(__dirname, '../../../..', moduleName,
+                'grails-app/assets/goowee/elements/controls/Select.js');
+            vm.runInContext(fs.readFileSync(source, 'utf8'), context);
+            const Select = vm.runInContext('Select', context);
+
+            Select.updateMobileScrollIndicators(virtualSelect);
+
+            assert.equal(up.classes.has('visible'), expectedUp);
+            assert.equal(down.classes.has('visible'), expectedDown);
+            if (expectedUp || expectedDown) {
+                assert.equal(up.style.left, '9.375rem');
+                assert.equal(up.style.top, '6.25rem');
+                assert.equal(down.style.left, '9.375rem');
+                assert.equal(down.style.top, '18.75rem');
+            }
+        });
+    }
+}

@@ -177,9 +177,44 @@
 }
 
 .control-select .vscomp-wrapper.show-as-popup .vscomp-dropbox-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    width: 100dvw;
+    height: 100vh;
+    height: 100dvh;
+    margin: 0;
+    border-radius: 0;
     background-color: rgba(100, 100, 100, .5);
     backdrop-filter: blur(1.5rem) grayscale(100%);
     -webkit-backdrop-filter: blur(1.5rem) grayscale(100%);
+}
+
+.control-select .vscomp-wrapper.show-as-popup .control-select-scroll-indicator {
+    position: absolute;
+    z-index: 3;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    color: #fff;
+    font-size: 1.5rem;
+    text-shadow: 0 1px 5px rgba(0, 0, 0, .9);
+    pointer-events: none;
+}
+
+.control-select .vscomp-wrapper.show-as-popup .control-select-scroll-indicator-up {
+    transform: translate(-50%, calc(-100% + .5rem));
+}
+
+.control-select .vscomp-wrapper.show-as-popup .control-select-scroll-indicator-down {
+    transform: translate(-50%, -.5rem);
+}
+
+.control-select .vscomp-wrapper.show-as-popup .control-select-scroll-indicator.visible {
+    display: flex;
 }
 
 .control-select .vscomp-options-container {

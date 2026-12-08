@@ -67,7 +67,12 @@ class Select extends Control {
         $element.closest('.component-form-field').find('.component-help').off('keydown.select').on('keydown.select', Select.onHelpKeyDown);
         $element.closest('form').off('keydown.selectNavigation').on('keydown.selectNavigation', Select.onFormKeyDown);
         $element.off('beforeOpen').on('beforeOpen', Select.onOpen);
+        $element.off('beforeClose').on('beforeClose', Select.onClose);
         $element.off('change').on('change', Select.onChange);
+
+        if (Elements.isMobileDevice) {
+            Select.initializeMobileScrollIndicators(virtualSelect);
+        }
     }
 
     static getDropboxPortal(element) {
@@ -92,9 +97,99 @@ class Select extends Control {
         let $element = $(event.currentTarget);
         let searchEvent = Component.getEvent($element, 'search');
 
+        if (Elements.isMobileDevice) {
+            Select.observeMobileScrollContent($element[0].virtualSelect);
+        }
+
         if (searchEvent) {
             Select.loadServerOptions($element, searchEvent);
         }
+
+        if (Elements.isMobileDevice) {
+            requestAnimationFrame(() => Select.updateMobileScrollIndicators($element[0].virtualSelect));
+        }
+    }
+
+    static onClose(event) {
+        if (!Elements.isMobileDevice) return;
+
+        let virtualSelect = event.currentTarget.virtualSelect;
+        virtualSelect.mobileScrollMutationObserver.disconnect();
+        virtualSelect.mobileScrollResizeObserver.disconnect();
+    }
+
+    static initializeMobileScrollIndicators(virtualSelect) {
+        if (virtualSelect.mobileScrollIndicators) return;
+
+        let dropboxContainer = virtualSelect.$dropboxContainer;
+        let optionsContainer = virtualSelect.$optionsContainer;
+        let upIndicator = document.createElement('i');
+        let downIndicator = document.createElement('i');
+
+        upIndicator.className = 'control-select-scroll-indicator control-select-scroll-indicator-up fa-solid fa-sort-up';
+        downIndicator.className = 'control-select-scroll-indicator control-select-scroll-indicator-down fa-solid fa-sort-down';
+        upIndicator.setAttribute('aria-hidden', 'true');
+        downIndicator.setAttribute('aria-hidden', 'true');
+        dropboxContainer.append(upIndicator, downIndicator);
+
+        virtualSelect.mobileScrollIndicators = {up: upIndicator, down: downIndicator};
+
+        let updateScheduled = false;
+        let scheduleUpdate = () => {
+            if (updateScheduled) return;
+
+            updateScheduled = true;
+            requestAnimationFrame(() => {
+                updateScheduled = false;
+                Select.updateMobileScrollIndicators(virtualSelect);
+            });
+        };
+
+        optionsContainer.addEventListener('scroll', scheduleUpdate, {passive: true});
+
+        virtualSelect.mobileScrollMutationObserver = new MutationObserver(scheduleUpdate);
+        virtualSelect.mobileScrollResizeObserver = new ResizeObserver(scheduleUpdate);
+    }
+
+    static observeMobileScrollContent(virtualSelect) {
+        virtualSelect.mobileScrollMutationObserver.observe(virtualSelect.$optionsContainer, {
+            attributes: true,
+            childList: true,
+            characterData: true,
+            subtree: true,
+        });
+
+        virtualSelect.mobileScrollResizeObserver.observe(virtualSelect.$dropboxContainer);
+        virtualSelect.mobileScrollResizeObserver.observe(virtualSelect.$dropbox);
+        virtualSelect.mobileScrollResizeObserver.observe(virtualSelect.$optionsContainer);
+    }
+
+    static updateMobileScrollIndicators(virtualSelect) {
+        let indicators = virtualSelect.mobileScrollIndicators;
+        if (!indicators) return;
+
+        let optionsContainer = virtualSelect.$optionsContainer;
+        let dropboxContainer = virtualSelect.$dropboxContainer;
+        let dropbox = virtualSelect.$dropbox;
+        let wrapper = virtualSelect.$wrapper;
+        let maxScrollTop = Math.max(optionsContainer.scrollHeight - optionsContainer.clientHeight, 0);
+        let isOpen = wrapper.classList.contains('show-as-popup') && !wrapper.classList.contains('closed');
+        let canScroll = maxScrollTop > 1;
+
+        indicators.up.classList.toggle('visible', isOpen && canScroll && optionsContainer.scrollTop > 1);
+        indicators.down.classList.toggle('visible', isOpen && canScroll && optionsContainer.scrollTop < maxScrollTop - 1);
+
+        if (!isOpen || !canScroll) return;
+
+        let containerRect = dropboxContainer.getBoundingClientRect();
+        let dropboxRect = dropbox.getBoundingClientRect();
+        let remSize = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        let center = dropboxRect.left + dropboxRect.width / 2 - containerRect.left;
+
+        indicators.up.style.left = `${center / remSize}rem`;
+        indicators.up.style.top = `${(dropboxRect.top - containerRect.top) / remSize}rem`;
+        indicators.down.style.left = `${center / remSize}rem`;
+        indicators.down.style.top = `${(dropboxRect.bottom - containerRect.top) / remSize}rem`;
     }
 
     static onClearKeyDown(event) {

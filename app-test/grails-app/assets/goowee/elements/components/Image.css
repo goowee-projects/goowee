@@ -1,5 +1,5 @@
-.component-image {
-    border-radius: var(--bs-border-radius);
+.component-form .component-image {
+    border-radius: inherit;
 }
 
 .component-image.clickable {
@@ -28,26 +28,24 @@
     align-self: flex-end;
 }
 
-.component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full) {
+.component-image-wrapper.image-fit-width:not(.image-fit-width-full) {
     display: flex;
     flex-direction: column;
     overflow: hidden;
     height: 100%;
-    border-radius: var(--bs-border-radius);
 }
 
-.component-image-tag-wrapper.image-fit-width-middle {
+.component-image-wrapper.image-fit-width-middle {
     justify-content: center;
 }
 
-.component-image-tag-wrapper.image-fit-width-bottom {
+.component-image-wrapper.image-fit-width-bottom {
     justify-content: flex-end;
 }
 
 .control-focus-group:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
-.control-focus-group:has(> .component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full)) {
+.control-focus-group:has(> .component-image-wrapper.image-fit-width:not(.image-fit-width-full)) {
     overflow: hidden;
-    border-radius: var(--bs-border-radius);
 }
 
 .control-focus-group.multiline > .component-image.image-fit-width:not(.image-fit-width-full) {
@@ -56,18 +54,17 @@
 }
 
 .grid-column .multiline-component:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
-.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full)) {
+.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width:not(.image-fit-width-full)) {
     overflow: hidden;
-    border-radius: var(--bs-border-radius);
 }
 
 .grid-column .multiline-component:has(> .component-image.image-fit-width-middle),
-.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width-middle) {
+.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width-middle) {
     justify-content: center;
 }
 
 .grid-column .multiline-component:has(> .component-image.image-fit-width-bottom),
-.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width-bottom) {
+.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width-bottom) {
     justify-content: flex-end;
 }
 
@@ -76,21 +73,25 @@
     height: auto;
 }
 
-.component-image-tag-wrapper {
+.component-image-wrapper {
     display: block;
     position: relative;
     max-width: 100%;
 }
 
-.component-image-tag-wrapper > .component-image {
+.component-form .component-image-wrapper {
+    border-radius: var(--bs-border-radius);
+}
+
+.component-image-wrapper > .component-image {
     display: block;
 }
 
-.component-image-tag-wrapper > .component-image:not(.image-fit-width) {
+.component-image-wrapper > .component-image:not(.image-fit-width) {
     height: 100%;
 }
 
-.component-image-tag-wrapper > .component-image-tag {
+.component-image-wrapper > .component-image-tag {
     position: absolute;
     z-index: 1;
     color: rgb(var(--elements-secondary-text));

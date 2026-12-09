@@ -41,8 +41,9 @@
     font-size: .75rem;
     line-height: 1;
     white-space: nowrap;
-    padding: .25rem .75rem;
+    padding: var(--elements-spacing-y) var(--elements-spacing-x);
     border: 2px solid white;
+    border-radius: var(--bs-border-radius-sm);
 }
 
 .image-tag-bottom-left > .component-image-tag {

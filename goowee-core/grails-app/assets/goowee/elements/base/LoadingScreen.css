@@ -30,6 +30,11 @@
     display: none;
 }
 
+#loading-screen-page {
+    height: 100vh;
+    height: 100dvh;
+}
+
 #loading-screen-page div,
 #loading-screen-modal div {
     margin: 0;

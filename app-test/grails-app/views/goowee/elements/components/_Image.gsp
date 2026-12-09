@@ -10,6 +10,6 @@
      ${c.cssStyle ? raw('style="' + c.cssStyle + '"') : ''}
 />
 <g:if test="${c.tag}">
-        <span class="component-image-tag badge rounded-pill" style="${c.tagCssStyle.encodeAsHTML()}">${c.tag}</span>
+        <span class="component-image-tag badge" style="${c.tagCssStyle.encodeAsHTML()}">${c.tag}</span>
     </span>
 </g:if>

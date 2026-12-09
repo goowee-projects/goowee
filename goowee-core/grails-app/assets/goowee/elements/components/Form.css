@@ -1,5 +1,6 @@
 .component-form {
     background-color: rgb(var(--elements-main-fg));
+    border-radius: var(--bs-border-radius-lg);
 }
 
 .component-form form {

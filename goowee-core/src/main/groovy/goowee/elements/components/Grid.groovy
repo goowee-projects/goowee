@@ -89,6 +89,8 @@ class Grid extends Component {
      * own ID and the current column count.
      * {@code cols} and {@code colsSmall} are aliases for the {@code sm} and {@code xs}
      * breakpoints. {@code rows} sets the column's rendered height using the configured row count.
+     * For tag grids, the column background defaults to this grid's {@code mainForegroundColor}
+     * and can be overridden with {@code backgroundColor}. Columns in normal grids are transparent.
      *
      * @param args column configuration; {@code id} is optional; supports {@code cols}
      *             ({@link Integer}, alias for {@code sm}), {@code colsSmall} ({@link Integer},
@@ -100,6 +102,11 @@ class Grid extends Component {
         Map columnArgs = new LinkedHashMap(args ?: [:])
         if (columnArgs.containsKey('colsSmall')) columnArgs['xs'] = columnArgs.remove('colsSmall')
         if (columnArgs.containsKey('cols')) columnArgs['sm'] = columnArgs.remove('cols')
+        if (tag) {
+            if (!columnArgs.containsKey('backgroundColor')) columnArgs['backgroundColor'] = mainForegroundColor
+        } else {
+            columnArgs['backgroundColor'] = null
+        }
         columnArgs['class'] = GridColumn
         if (!columnArgs['id']) columnArgs['id'] = "${id}-${components.size()}"
         columnArgs['grid'] = this

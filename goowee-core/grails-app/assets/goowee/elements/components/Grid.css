@@ -1,5 +1,5 @@
 .component-grid {
-    background-color: rgb(var(--elements-main-bg));
+    background-color: transparent !important;
 }
 
 .grid-column {
@@ -13,9 +13,21 @@
 
 .grid-column > div {
     flex: auto;
-    background-color: rgb(var(--elements-main-fg));
-    border-radius: var(--bs-border-radius-lg);
     overflow: hidden;
+}
+
+.grid-column-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+}
+
+.component-grid-tag > .row {
+    margin-bottom: 0 !important;
+}
+
+.component-grid-tag > .row > .grid-column > .grid-column-content {
+    box-shadow: var(--bs-box-shadow);
+    border-radius: var(--bs-border-radius-lg);
 }
 
 .grid-column > div:has(.multiline-component),

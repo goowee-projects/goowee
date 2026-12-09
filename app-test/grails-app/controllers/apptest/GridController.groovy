@@ -68,13 +68,17 @@ class GridController implements ElementsController {
         ]
 
         for (i in 1..imageNames.size()) {
-            def itemGrid = grid2.addColumn(onClick: 'onClickGridColumn').addComponent(
+            def itemGrid = grid2.addColumn(
+                onClick: 'onClickGridColumn',
+                backgroundColor: c.secondaryBackgroundColor,
+            ).addComponent(
                 class: Grid,
                 id: "itemGrid${i}",
                 spacing: 2,
             )
 
             itemGrid.addColumn(
+                backgroundColor: c.secondaryBackgroundColor,
                 cols: 12,
                 colsSmall: 12,
                 rows: 5,
@@ -87,6 +91,8 @@ class GridController implements ElementsController {
             )
 
             itemGrid.addColumn(
+                backgroundColor: c.secondaryBackgroundColor,
+                textColor: c.secondaryTextColor,
                 cols: 12,
                 colsSmall: 12,
             ).addComponent(

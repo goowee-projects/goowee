@@ -91,6 +91,27 @@ class GridColumn extends Component {
     }
 
     /**
+     * Creates a child component, keeping a nested non-tag grid independent from its parent tag's colors.
+     * Explicit colors on the nested grid are preserved, and a nested grid with {@code tag: true}
+     * continues to use tag styling.
+     *
+     * @param args child component configuration
+     * @return the newly created child component
+     */
+    @Override
+    public <T> T createComponent(Map args) {
+        if (grid.tag && args['class'] == Grid && args['tag'] != true) {
+            args = new LinkedHashMap(args)
+            if (!args.textColor) args.textColor = mainTextColor
+            if (!args.containsKey('backgroundColor')) {
+                args.backgroundColor = backgroundColor && backgroundColor != grid.backgroundColor ? backgroundColor : null
+            }
+        }
+
+        return super.createComponent(args)
+    }
+
+    /**
      * Builds the Bootstrap column CSS class string for this column, resolving each breakpoint
      * by preferring the column-level value and falling back to the parent {@link Grid}'s value.
      * Only breakpoints with a non-{@code null} value (either on the column or the grid) emit a

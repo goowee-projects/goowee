@@ -17,6 +17,7 @@ package apptest
 import goowee.elements.components.*
 import goowee.elements.controls.*
 import goowee.elements.core.Component
+import goowee.elements.style.TextAlign
 
 class ComponentsShowcase {
 
@@ -62,6 +63,12 @@ class ComponentsShowcase {
         COMPONENTS.each { Map example ->
             Component component = content.addComponent(example['class'] as Class, example.id as String, new LinkedHashMap(example.args as Map)) as Component
             configure(component, example, imageUrl)
+
+            if (example.id == 'grid') {
+                addGridWithForms(content)
+                addGridWithNestedGrids(content, imageUrl)
+                addGridWithImages(content, imageUrl)
+            }
         }
 
         CONTROLS.each { Map example ->
@@ -92,12 +99,45 @@ class ComponentsShowcase {
         } else if (component in Image) {
             (component as Image).image = imageUrl
         } else if (component in Grid) {
-            (component as Grid).addColumn().addComponent(Label, 'gridLabel', [text: 'Grid column'])
+            Grid grid = component as Grid
+            for (i in 1..8) {
+                grid.addColumn(cols: 3).addComponent(Label, "gridLabel${i}", [text: "Grid column ${i}"])
+            }
         } else if (component in Table) {
             (component as Table).with {
                 columns = ['name', 'value']
                 body = [[name: 'First row', value: '12'], [name: 'Second row', value: '24']]
             }
+        }
+    }
+
+    private static void addGridWithForms(Component content) {
+        Grid grid = content.addComponent(Grid, 'gridWithForms') as Grid
+
+        for (i in 1..8) {
+            Form form = grid.addColumn(cols: 3).addComponent(Form, "gridForm${i}") as Form
+            form.addField(class: TextField, id: "gridTextField${i}", label: "Text field ${i}", value: "Text field ${i}")
+        }
+    }
+
+    private static void addGridWithImages(Component content, String imageUrl) {
+        Grid grid = content.addComponent(Grid, 'gridWithImages', [tag: true]) as Grid
+
+        for (i in 1..8) {
+            Image image = grid.addColumn(cols: 3).addComponent(Image, "gridImage${i}", [fitWidth: true]) as Image
+            image.image = imageUrl
+        }
+    }
+
+    private static void addGridWithNestedGrids(Component content, String imageUrl) {
+        Grid grid = content.addComponent(Grid, 'gridWithNestedGrids', [tag: true, spacing: 3]) as Grid
+
+        for (i in 1..8) {
+            Grid nestedGrid = grid.addColumn(cols: 3).addComponent(Grid, "nestedGrid${i}") as Grid
+
+            Image image = nestedGrid.addColumn(cols: 12).addComponent(Image, "nestedGridImage${i}", [fitWidth: true]) as Image
+            image.image = imageUrl
+            nestedGrid.addColumn(cols: 12).addComponent(Label, "nestedGridLabel${i}", [text: "Grid label ${i}", textAlign: TextAlign.CENTER])
         }
     }
 }

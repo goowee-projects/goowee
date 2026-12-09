@@ -2,6 +2,12 @@
     background-color: transparent !important;
 }
 
+#page-content > .component-grid,
+#page-modal-body .simplebar-content > .component-grid {
+    margin-top: var(--bs-gutter-y) !important;
+    margin-bottom: var(--bs-gutter-y) !important;
+}
+
 .grid-column {
     display: flex;
     flex-direction: column;

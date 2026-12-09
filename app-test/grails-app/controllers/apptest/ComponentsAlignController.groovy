@@ -28,6 +28,16 @@ class ComponentsAlignController implements ElementsController {
 
     def index() {
         def c = createContent(ContentBlank)
+        Header modalHeader = c.addComponent(Header, 'modalHeader', [
+            text: 'Open this page in a modal',
+        ])
+        modalHeader.addNextButton(
+            action: 'index',
+            modal: true,
+            text: 'Open in modal',
+            icon: 'fa-window-maximize',
+        )
+
         Grid grid = c.addComponent(Grid)
         grid.setBreakpoints(12, 6, 6, 6, 6, 6)
 

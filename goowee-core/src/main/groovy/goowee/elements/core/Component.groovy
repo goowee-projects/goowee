@@ -73,8 +73,8 @@ abstract class Component implements WebRequestAware, Serializable {
     Boolean sticky
 
     /**
-     * Contains instructions for the container. The container component may or may not respect them,
-     * see the documentation for the specific container component.
+     * Contains layout instructions for the container. Shared sizing hints include
+     * {@code multiline}, {@code ignoreRows}, and {@code respectSingleRow}.
      * */
     Map containerSpecs
 

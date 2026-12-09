@@ -16,7 +16,64 @@
 
 .component-image.image-fit-width {
     height: auto;
+    flex: none;
     align-self: flex-start;
+}
+
+.component-image.image-fit-width-middle {
+    align-self: center;
+}
+
+.component-image.image-fit-width-bottom {
+    align-self: flex-end;
+}
+
+.component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full) {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    height: 100%;
+    border-radius: var(--bs-border-radius);
+}
+
+.component-image-tag-wrapper.image-fit-width-middle {
+    justify-content: center;
+}
+
+.component-image-tag-wrapper.image-fit-width-bottom {
+    justify-content: flex-end;
+}
+
+.control-focus-group:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
+.control-focus-group:has(> .component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full)) {
+    overflow: hidden;
+    border-radius: var(--bs-border-radius);
+}
+
+.control-focus-group.multiline > .component-image.image-fit-width:not(.image-fit-width-full) {
+    flex: none;
+    height: auto;
+}
+
+.grid-column .multiline-component:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
+.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width:not(.image-fit-width-full)) {
+    overflow: hidden;
+    border-radius: var(--bs-border-radius);
+}
+
+.grid-column .multiline-component:has(> .component-image.image-fit-width-middle),
+.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width-middle) {
+    justify-content: center;
+}
+
+.grid-column .multiline-component:has(> .component-image.image-fit-width-bottom),
+.grid-column .multiline-component:has(> .component-image-tag-wrapper.image-fit-width-bottom) {
+    justify-content: flex-end;
+}
+
+.grid-column .multiline-component > .component-image.image-fit-width {
+    flex: none;
+    height: auto;
 }
 
 .component-image-tag-wrapper {
@@ -54,7 +111,7 @@
 .image-tag-bottom-center > .component-image-tag {
     left: 50%;
     bottom: .25rem;
-    transform: translate(-50%, -100%);
+    transform: translateX(-50%);
 }
 
 .image-tag-bottom-right > .component-image-tag {

@@ -15,6 +15,7 @@
 package apptest
 
 import goowee.elements.ElementsController
+import goowee.elements.components.ImageFitWidth
 import goowee.elements.components.Form
 import goowee.elements.components.Grid
 import goowee.elements.components.Image
@@ -27,7 +28,12 @@ class GridController implements ElementsController {
 
     def index() {
         def c = createContent()
-        c.header.removeNextButton()
+        c.header.addNextButton(
+            action: 'index',
+            modal: true,
+            text: 'Open in modal',
+            icon: 'fa-window-maximize',
+        )
 
         Grid grid = c.addComponent(Grid)
         grid.xs = 12
@@ -81,12 +87,12 @@ class GridController implements ElementsController {
                 backgroundColor: c.secondaryBackgroundColor,
                 cols: 12,
                 colsSmall: 12,
-                rows: 5,
+                rows: 3,
             ).addComponent(
                 class: Image,
                 id: "image${i}",
                 image: linkPublicResource("images/${imageNames[i - 1]}"),
-                fitWidth: false,
+                fitWidth: ImageFitWidth.MIDDLE,
                 keepAspectRatio: true,
             )
 

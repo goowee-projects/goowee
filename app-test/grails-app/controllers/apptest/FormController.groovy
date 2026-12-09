@@ -365,7 +365,8 @@ class FormController implements ElementsController {
                 class: Image,
                 id: 'loginBackground',
                 image: linkPublicResource('brand/login-background.jpg'),
-                fitWidth: false,
+                tag: 'PRESERVE ASPECT RATIO',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
                 backgroundColor: 'black',
                 displayLabel: false,
                 cols: 6,
@@ -375,7 +376,8 @@ class FormController implements ElementsController {
                 class: Image,
                 id: 'logo',
                 image: linkPublicResource('brand/logo.png'),
-                fitWidth: false,
+                tag: 'WITH PADDING',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
                 padding: 1,
                 backgroundColor: 'black',
                 displayLabel: false,
@@ -386,6 +388,8 @@ class FormController implements ElementsController {
                 class: Image,
                 id: 'loginBackground2',
                 image: linkPublicResource('brand/login-background.jpg'),
+                tag: 'STRETCH TO FILL',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
                 keepAspectRatio: false,
                 displayLabel: false,
                 cols: 12,
@@ -395,11 +399,67 @@ class FormController implements ElementsController {
                 class: Image,
                 id: 'loginBackground3',
                 image: linkPublicResource('brand/login-background.jpg'),
-                fitWidth: true,
+                fitWidth: ImageFitWidth.FULL,
+                tag: 'FULL',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
                 displayLabel: false,
-                cols: 12,
-                rows: 6,
+                cols: 3,
+                rows: 2,
             )
+            addField(
+                class: Image,
+                id: 'loginBackgroundTop',
+                image: linkPublicResource('brand/login-background.jpg'),
+                fitWidth: ImageFitWidth.TOP,
+                tag: 'TOP',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
+                displayLabel: false,
+                cols: 3,
+                rows: 2,
+            )
+            addField(
+                class: Image,
+                id: 'loginBackgroundMiddle',
+                image: linkPublicResource('brand/login-background.jpg'),
+                fitWidth: ImageFitWidth.MIDDLE,
+                tag: 'MIDDLE',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
+                displayLabel: false,
+                cols: 3,
+                rows: 2,
+            )
+            addField(
+                class: Image,
+                id: 'loginBackgroundBottom',
+                image: linkPublicResource('brand/login-background.jpg'),
+                fitWidth: ImageFitWidth.BOTTOM,
+                tag: 'BOTTOM',
+                tagPlacement: ImageTagPlacement.BOTTOM_RIGHT,
+                displayLabel: false,
+                cols: 3,
+                rows: 2,
+            )
+            List<List<ImageTagPlacement>> tagPlacementRows = [
+                [ImageTagPlacement.TOP_LEFT, ImageTagPlacement.TOP_CENTER, ImageTagPlacement.TOP_RIGHT],
+                [ImageTagPlacement.MIDDLE_LEFT, ImageTagPlacement.MIDDLE_CENTER, ImageTagPlacement.MIDDLE_RIGHT],
+                [ImageTagPlacement.BOTTOM_LEFT, ImageTagPlacement.BOTTOM_CENTER, ImageTagPlacement.BOTTOM_RIGHT],
+            ]
+            for (List<ImageTagPlacement> placements in tagPlacementRows) {
+                for (ImageTagPlacement placement in placements) {
+                    addField(
+                        class: Image,
+                        id: "tagPlacement${placement.name()}",
+                        image: linkPublicResource('brand/login-background.jpg'),
+                        fitWidth: ImageFitWidth.MIDDLE,
+                        tag: placement.name().replace('_', ' '),
+                        tagPlacement: placement,
+                        displayLabel: false,
+                        cols: 4,
+                        colsSmall: 4,
+                        rows: 3,
+                    )
+                }
+            }
             addField(
                 class: Upload,
                 id: 'upload1',

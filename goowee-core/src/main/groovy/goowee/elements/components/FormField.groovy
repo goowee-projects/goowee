@@ -207,14 +207,16 @@ class FormField extends Component {
     }
 
     /**
-     * Returns an inline CSS {@code height} style for multiline fields with more than one row.
-     * Returns an empty string for single-line fields or when {@code rows} is {@code ≤ 1}.
+     * Returns an inline CSS {@code height} style for multiline fields when row sizing applies.
+     * A child can request sizing for a single row through its container specifications.
      *
      * @return the inline {@code height} style string, or an empty string
      */
     String getRowsCssStyle() {
-        if (multiline == false || rows <= 1)
+        if (multiline == false || component.containerSpecs.ignoreRows == true || rows <= 0)
             return ''
+
+        if (rows == 1 && component.containerSpecs.respectSingleRow != true) return ''
 
         return " height: calc(1rem * 3 * ${rows});"
     }

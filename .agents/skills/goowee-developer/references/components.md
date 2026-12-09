@@ -61,7 +61,7 @@ cardGrid.addColumn(cols: 12, colsSmall: 12, rows: 3).addComponent(
     class: Image,
     id: 'cardImage',
     image: linkPublicResource('images/preview.png'),
-    fitWidth: false,
+    fitWidth: ImageFitWidth.MIDDLE,
     keepAspectRatio: true,
 )
 cardGrid.addColumn(cols: 12, colsSmall: 12).addComponent(
@@ -775,8 +775,10 @@ Use separators to add space between groups of fields in a form.
 | `tagTextColor` | `String` | `null` | CSS text color string for the tag; also sets its border color. |
 | `tagPlacement` | `ImageTagPlacement` | `BOTTOM_CENTER` | Position of the tag: `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, or `MIDDLE_RIGHT`. |
 | `keepAspectRatio` | `Boolean` | `true` | Whether to preserve the image's aspect ratio. |
-| `fitWidth` | `Boolean` | `false` | When preserving aspect ratio, whether the image fills the field width. |
+| `fitWidth` | `ImageFitWidth` | `null` | When preserving aspect ratio, controls how the image fills the field width: `FULL` ignores `rows` and uses the image's natural height; `TOP`, `MIDDLE`, and `BOTTOM` keep the field height and crop at that vertical alignment. When unset, the image fits within the field height. |
 | `padding` | `Double` | `0` | Inner spacing in `rem`; negative values are treated as `0`. |
+
+`ImageFitWidth` has four values: `FULL`, `TOP`, `MIDDLE`, and `BOTTOM`. Inside a `FormField` or `GridColumn`, `FULL` lets the image determine its height regardless of `rows`. The other values retain the height set by `rows`, including `rows: 1`, and align the width-fitted image at the top, center, or bottom. `fitWidth` has no effect when `keepAspectRatio` is `false`.
 
 ## Timer
 

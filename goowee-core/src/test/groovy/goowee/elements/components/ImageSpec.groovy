@@ -53,6 +53,28 @@ class ImageSpec extends Specification {
         new Image(id: 'logo', image: 'logo.png').tagPlacement == ImageTagPlacement.BOTTOM_CENTER
     }
 
+    void 'defaults fitWidth to unset and respects rows'() {
+        when:
+        Image image = new Image(id: 'logo', image: 'logo.png')
+
+        then:
+        image.fitWidth == null
+        image.containerSpecs.multiline
+    }
+
+    void 'uses rows for fitWidth alignment modes and ignores them for FULL'() {
+        expect:
+        new Image(id: 'logo', image: 'logo.png', fitWidth: fitWidth).containerSpecs.multiline == (fitWidth != ImageFitWidth.FULL)
+
+        where:
+        fitWidth << [ImageFitWidth.FULL, ImageFitWidth.TOP, ImageFitWidth.MIDDLE, ImageFitWidth.BOTTOM]
+    }
+
+    void 'fitWidth has no effect when the aspect ratio is not preserved'() {
+        expect:
+        new Image(id: 'logo', image: 'logo.png', keepAspectRatio: false, fitWidth: ImageFitWidth.FULL).containerSpecs.multiline
+    }
+
     void 'supports all tag placements'() {
         expect:
         ImageTagPlacement.values()*.name() == [

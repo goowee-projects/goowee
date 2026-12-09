@@ -22,7 +22,12 @@ class ComponentsInFormController implements ElementsController {
 
     def index() {
         def c = createContent(ContentForm)
-        c.header.removeNextButton()
+        c.header.addNextButton(
+            action: 'index',
+            modal: true,
+            text: 'Open in modal',
+            icon: 'fa-window-maximize',
+        )
 
         Header nextHeader = c.form.addField(
             class: Header,

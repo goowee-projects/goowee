@@ -133,12 +133,20 @@ class GridColumn extends Component {
     }
 
     /**
-     * Returns the inline height style for this column when more than one row is configured.
+     * Returns the inline height style for this column when row sizing applies.
      *
      * @return the CSS height style, or an empty string when row sizing does not apply
      */
     String getRowsCssStyle() {
-        if (rows == null || rows <= 1) return ''
+        Boolean ignoreRows = false
+        Boolean respectSingleRow = false
+        for (Component component in getComponents()) {
+            if (component.containerSpecs.ignoreRows == true) ignoreRows = true
+            if (component.containerSpecs.respectSingleRow == true) respectSingleRow = true
+        }
+
+        if (ignoreRows || rows == null || rows <= 0) return ''
+        if (rows == 1 && !respectSingleRow) return ''
 
         return "height: calc(1rem * 3 * ${rows});"
     }

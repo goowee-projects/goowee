@@ -20,12 +20,15 @@ import groovy.transform.CompileStatic
 /**
  * Displays an image from a browser-readable URL or path.
  * <p>
+ * When {@code keepAspectRatio} is {@code true}, {@link ImageFitWidth#FULL} makes the image
+ * use the full field width and determine its own height. The other {@link ImageFitWidth}
+ * values keep the configured field height and crop the image using the selected
+ * vertical alignment. If {@code fitWidth} is unset, the image fits within the field.
  * When added to a form, the field's {@code rows} setting controls its height unless
- * both {@code keepAspectRatio} and {@code fitWidth} are {@code true}; in that case,
- * the image uses the full field width and its natural aspect ratio determines its height.
+ * {@code fitWidth} is {@link ImageFitWidth#FULL}.
  * The {@code keepAspectRatio} property defaults to {@code true}; set it to {@code false}
  * to stretch the image to fill the field. When the aspect ratio is preserved and
- * {@code fitWidth} is {@code false}, unused space is transparent unless a
+ * {@code fitWidth} is unset, unused space is transparent unless a
  * {@code backgroundColor} is specified.
  * </p>
  * <p>
@@ -56,11 +59,8 @@ class Image extends Component {
     /** Whether the image preserves its aspect ratio. Defaults to {@code true}. */
     Boolean keepAspectRatio
 
-    /**
-     * Whether to size the image to the full field width, even if it exceeds the field height.
-     * Defaults to {@code false}.
-     */
-    Boolean fitWidth
+    /** How the image fits the field width while preserving its aspect ratio. */
+    ImageFitWidth fitWidth
 
     /** Inner spacing between the image and its edge, in rem. Defaults to {@code 0}. */
     Double padding
@@ -85,10 +85,12 @@ class Image extends Component {
 
         Double argsPadding = args.padding as Double
         padding = (argsPadding == null || argsPadding < 0) ? 0d : argsPadding
-        fitWidth = args.fitWidth == null ? false : args.fitWidth as Boolean
+        fitWidth = args.fitWidth as ImageFitWidth
 
         keepAspectRatio = args.keepAspectRatio == null ? true : args.keepAspectRatio as Boolean
-        containerSpecs.multiline = !(keepAspectRatio && fitWidth)
+        containerSpecs.multiline = !(keepAspectRatio && fitWidth == ImageFitWidth.FULL)
+        containerSpecs.ignoreRows = keepAspectRatio && fitWidth == ImageFitWidth.FULL
+        containerSpecs.respectSingleRow = keepAspectRatio && fitWidth != null && fitWidth != ImageFitWidth.FULL
     }
 
     String getCssStyle() {

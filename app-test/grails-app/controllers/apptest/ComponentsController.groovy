@@ -23,6 +23,16 @@ class ComponentsController implements ElementsController {
     def index() {
         def c = createContent(ContentBlank)
 
+        Header modalHeader = c.addComponent(Header, 'modalHeader', [
+            text: 'Open this page in a modal',
+        ])
+        modalHeader.addNextButton(
+            action: 'index',
+            modal: true,
+            text: 'Open in modal',
+            icon: 'fa-window-maximize',
+        )
+
         Header nextHeader = c.addComponent(Header, 'headerWithNextButton', [
             text: 'Header with nextButton',
             icon: 'fa-circle-info',

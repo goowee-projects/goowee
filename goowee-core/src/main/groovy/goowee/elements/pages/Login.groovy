@@ -15,6 +15,7 @@
 package goowee.elements.pages
 
 import goowee.elements.components.Button
+import goowee.elements.components.ImageFitWidth
 import goowee.elements.components.Form
 import goowee.elements.components.Image
 import goowee.elements.components.ImageTagPlacement
@@ -74,7 +75,7 @@ class Login extends Page {
                 image: args.logoImage,
                 tag: args.logoTag,
                 tagPlacement: ImageTagPlacement.BOTTOM_CENTER,
-                fitWidth: true,
+                fitWidth: ImageFitWidth.FULL,
                 displayLabel: false,
             )
             addField(

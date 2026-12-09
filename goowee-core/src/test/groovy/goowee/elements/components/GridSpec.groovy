@@ -70,4 +70,28 @@ class GridSpec extends Specification {
         column.getEvent('click').action == 'onClickNotes'
     }
 
+    void 'ignores column rows for a full width image'() {
+        given:
+        Grid grid = new Grid(id: 'grid')
+
+        when:
+        GridColumn column = grid.addColumn(rows: 5)
+        column.addComponent(class: Image, id: 'image', fitWidth: ImageFitWidth.FULL)
+
+        then:
+        column.rowsCssStyle == ''
+    }
+
+    void 'applies a one row height for aligned fit width images'() {
+        given:
+        Grid grid = new Grid(id: 'grid')
+
+        when:
+        GridColumn column = grid.addColumn(rows: 1)
+        column.addComponent(class: Image, id: 'image', fitWidth: ImageFitWidth.MIDDLE)
+
+        then:
+        column.rowsCssStyle == 'height: calc(1rem * 3 * 1);'
+    }
+
 }

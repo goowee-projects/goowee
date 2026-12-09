@@ -146,4 +146,15 @@ class FormSpec extends Specification {
         field.rowsCssStyle == ' height: calc(1rem * 3 * 5);'
     }
 
+    void 'applies a one row height for aligned fit width images'() {
+        given:
+        Form form = new Form(id: 'form')
+
+        when:
+        FormField field = form.addField(class: Image, id: 'image', fitWidth: ImageFitWidth.BOTTOM, rows: 1)
+
+        then:
+        field.rowsCssStyle == ' height: calc(1rem * 3 * 1);'
+    }
+
 }

@@ -87,6 +87,11 @@
     padding: 0;
 }
 
+#page-modal-body .component-header .row {
+    margin-left: 0;
+    margin-right: 0;
+}
+
 #page-modal-header .btn-group a.btn,
 #page-modal-header .btn-group a.btn:hover,
 #page-modal-header .btn-group a.btn:focus,

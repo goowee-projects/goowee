@@ -27,7 +27,7 @@ publishing {
             pom {
                 name = project.name
                 description = project.name
-                url = "https://goowee.com"
+                url = "https://goowee.org"
                 licenses {
                     license {
                         name = "The Apache License, Version 2.0"

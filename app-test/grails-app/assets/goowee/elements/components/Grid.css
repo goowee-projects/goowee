@@ -17,6 +17,17 @@
     cursor: pointer;
 }
 
+.grid-column.component-keyboard-selectable:focus-visible {
+    box-shadow: none !important;
+}
+
+.grid-column.component-keyboard-selectable:focus-visible > .grid-column-content {
+    position: relative;
+    z-index: 5;
+    border-radius: var(--bs-border-radius-lg);
+    box-shadow: var(--elements-focus-ring), var(--bs-box-shadow) !important;
+}
+
 .grid-column > div {
     flex: auto;
     overflow: hidden;

@@ -150,6 +150,68 @@ class Component {
                 element.setAttribute('tabindex', '-1');
             }
         }
+
+        for (let element of $element) {
+            Component.setKeyboardSelection($(element));
+        }
+    }
+
+    static finalizeKeyboardSelection($root) {
+        let selector = '[data-21-component], [data-21-control]';
+        let $elements = $root.find(selector).add($root.filter(selector));
+
+        for (let element of $elements.get().reverse()) {
+            Component.setKeyboardSelection($(element));
+        }
+        Page.$self.off('keydown.componentKeyboardSelection', '.component-keyboard-selectable')
+            .on('keydown.componentKeyboardSelection', '.component-keyboard-selectable', Component.onKeyboardSelection);
+    }
+
+    static setKeyboardSelection($element) {
+        let isManaged = $element.attr('data-21-selection-managed') != null;
+
+        if (isManaged) {
+            $element.removeClass('component-keyboard-selectable');
+            if ($element.attr('tabindex') === '0') $element.removeAttr('tabindex');
+            if ($element.attr('data-21-selection-role') != null) $element.removeAttr('role');
+            $element.removeAttr('data-21-selection-managed data-21-selection-role');
+        }
+
+        let properties = Component.getProperties($element);
+        let clickEvent = Component.getEvent($element, 'click');
+        let isReadonly = properties.readonly || $element.is('[disabled]');
+        let isNativelyFocusable = $element.is('a[href], button, input, select, textarea, summary, [contenteditable="true"]');
+
+        if (!clickEvent || isReadonly || properties.skipFocus || isNativelyFocusable || $element.is('[tabindex="-1"]')) {
+            return;
+        }
+
+        let focusableDescendants = $element.find(
+            'a[href], button:not(:disabled), input:not([type="hidden"]):not(:disabled), select:not(:disabled), textarea:not(:disabled), [tabindex]:not([tabindex="-1"])'
+        ).filter(':visible');
+        if (focusableDescendants.length) return;
+
+        if (!$element.is('[tabindex]')) {
+            $element.attr('tabindex', '0').attr('data-21-selection-managed', '');
+        }
+        if (!$element.attr('role')) {
+            $element.attr('role', 'button').attr('data-21-selection-role', '');
+        }
+
+        $element.addClass('component-keyboard-selectable');
+    }
+
+    static onKeyboardSelection(event) {
+        if (event.target !== event.currentTarget || !['Enter', ' '].includes(event.key)) return;
+
+        event.preventDefault();
+        if (event.repeat) return;
+
+        let $element = $(event.currentTarget);
+        if (Component.getReadonly($element) || $element.is('[disabled]')) return;
+        if (!Component.getEvent($element, 'click')) return;
+
+        Transition.triggerEvent($element, 'click');
     }
 
     static setBackgroundColor($element, value) {

@@ -105,13 +105,13 @@
 .control-select .vscomp-wrapper.focused .vscomp-toggle-button,
 .control-select .vscomp-wrapper:focus .vscomp-toggle-button {
     border: none;
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+    box-shadow: var(--elements-focus-ring);
 }
 
 /* Virtual Select retains focus while its dropdown is rendered in a portal. */
 .input-group:has(> .control-select:not([disabled]) .vscomp-wrapper.focused):not(:has(a:focus, button:focus)) {
     border-radius: var(--bs-border-radius-sm);
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 .input-group:has(> .control-select[disabled]):focus-within {
@@ -255,7 +255,7 @@
     bottom: calc(.75rem - (var(--elements-spacing-y) / 2));
     left: calc(.75rem - var(--elements-spacing-y));
     border-radius: var(--bs-border-radius-sm);
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+    box-shadow: var(--elements-focus-ring);
     content: "";
     pointer-events: none;
 }

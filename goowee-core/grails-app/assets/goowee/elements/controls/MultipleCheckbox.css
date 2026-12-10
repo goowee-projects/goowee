@@ -15,5 +15,5 @@
 }
 
 .control-multiple-checkbox .control-checkbox:focus-within {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }

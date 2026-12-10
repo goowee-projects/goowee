@@ -15,7 +15,10 @@
  */
 package goowee.elements.components
 
+import grails.converters.JSON
 import grails.util.GrailsWebMockUtil
+import groovy.json.JsonSlurper
+import org.grails.web.converters.marshaller.json.MapMarshaller
 import org.springframework.web.context.request.RequestContextHolder
 import spock.lang.Specification
 
@@ -40,6 +43,23 @@ class GridSpec extends Specification {
         column.hasEvent('click')
         column.getEvent('click').action == 'onClickSummary'
         column.getEvent('click').submit == ['summary']
+    }
+
+    void 'serializes skip focus for a grid column'() {
+        given:
+        Grid grid = new Grid(id: 'grid')
+        GridColumn column = grid.addColumn(id: 'summary', skipFocus: true)
+        JSON.createNamedConfig('grid-spec', { config ->
+            config.registerObjectMarshaller(new MapMarshaller())
+        })
+
+        when:
+        Map properties = JSON.use('grid-spec', {
+            new JsonSlurper().parseText(column.propertiesAsJSON)
+        }) as Map
+
+        then:
+        properties.skipFocus == true
     }
 
     void configuresLayoutOnColumnsAndAddsComponentsInSequence() {

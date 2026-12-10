@@ -113,12 +113,12 @@
 */
 .btn.btn-secondary:focus-visible,
 .btn.dropdown-toggle:focus-visible {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 .control-focus-group.field-highlight {
     border-radius: var(--elements-focus-border-radius, var(--bs-border-radius-sm));
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 .control-focus-group.field-highlight:has(> .component-button) {

@@ -51,7 +51,7 @@ body.hotkeys-visible .component-link[data-21-hotkey-active]:not([disabled])::aft
 .btn:focus-visible,
 button:focus-visible,
 .nav-link:focus-visible {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+    box-shadow: var(--elements-focus-ring);
 }
 
 .component-link:has([data-21-component]) {

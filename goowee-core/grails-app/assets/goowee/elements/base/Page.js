@@ -59,6 +59,7 @@ class Page {
         PageTooltips.finalize();
         Page.finalizeControls($root, reinitialize);
         Page.finalizeComponents($root, reinitialize);
+        Component.finalizeKeyboardSelection($root);
         PageContent.finalize();
         PageKeyboardEvent.initializeKeyboardEvents();
     }

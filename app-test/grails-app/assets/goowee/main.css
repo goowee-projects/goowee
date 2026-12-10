@@ -13,6 +13,7 @@
     --elements-primary-bg: 204, 0, 0;
     --elements-primary-bg-alpha: .15;
     --elements-primary-bg-shaded: 204, 0, 0, .15;
+    --elements-focus-ring: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
     --elements-primary-text: 255, 255, 255;
     --elements-secondary-bg: 82, 71, 71;
     --elements-secondary-text: 255, 255, 255;
@@ -34,6 +35,12 @@ body {
 
 :focus-visible {
     outline: none;
+}
+
+.component-keyboard-selectable:focus-visible {
+    position: relative;
+    z-index: 5;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 ::selection {

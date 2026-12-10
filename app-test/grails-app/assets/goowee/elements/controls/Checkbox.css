@@ -25,7 +25,7 @@
 }
 
 .input-group > .control-checkbox-simple .form-check-input:focus {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 .control-checkbox-simple input.form-check-input[type="checkbox"]:checked {
@@ -100,7 +100,7 @@
 }
 
 .control-checkbox .form-switch .form-check-input:focus-visible {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+    box-shadow: var(--elements-focus-ring);
     background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba(132,132,132,1)'/></svg>");
 }
 .control-checkbox .form-switch .form-check-input:checked {

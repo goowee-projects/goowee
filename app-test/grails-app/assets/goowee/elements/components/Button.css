@@ -12,7 +12,7 @@ button,
 .component-button > button:focus-visible {
     position: relative;
     z-index: 5;
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded)) !important;
+    box-shadow: var(--elements-focus-ring) !important;
 }
 
 .component-button button {
@@ -101,7 +101,7 @@ button:active {
 */
 .btn.dropdown-toggle:focus-visible,
 .form-control:focus-visible {
-    box-shadow: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+    box-shadow: var(--elements-focus-ring);
 }
 
 .dropdown-menu a {

@@ -758,6 +758,7 @@ abstract class Component implements WebRequestAware, Serializable {
         if (visible != null) thisProperties.visible = visible
         if (display != null) thisProperties.display = display
         if (readonly != null) thisProperties.readonly = readonly
+        if (skipFocus != null) thisProperties.skipFocus = skipFocus
         if (sticky != null) thisProperties.sticky = sticky
 
         Map cleanedupProperties = cleanupProperties(thisProperties + properties)

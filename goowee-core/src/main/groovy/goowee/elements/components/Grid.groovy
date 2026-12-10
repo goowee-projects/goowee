@@ -104,8 +104,6 @@ class Grid extends Component {
         if (columnArgs.containsKey('cols')) columnArgs['sm'] = columnArgs.remove('cols')
         if (tag) {
             if (!columnArgs.containsKey('backgroundColor')) columnArgs['backgroundColor'] = mainForegroundColor
-        } else {
-            columnArgs['backgroundColor'] = null
         }
         columnArgs['class'] = GridColumn
         if (!columnArgs['id']) columnArgs['id'] = "${id}-${components.size()}"

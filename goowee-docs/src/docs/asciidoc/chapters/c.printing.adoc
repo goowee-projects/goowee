@@ -182,19 +182,21 @@ and barcode methods.
 [[goowee-print-agent]]
 === Goowee Print Agent
 
-The Goowee Print Agent runs on premises, on a Windows computer where the
-printers and their drivers are installed. It connects to the Goowee application,
-sends the list of printers available to that computer, and polls for print jobs.
-You can then manage those printers in Goowee, including their settings, enabled
+The Goowee Print Agent runs on premises on a Windows or Linux computer where
+the printers and their drivers are installed. On Linux, the supplied service
+installer supports systemd. The agent connects to the Goowee application, sends
+the list of printers available to that computer, and polls for print jobs. You
+can then manage those printers in Goowee, including their settings, enabled
 status, test prints, and print queues. The agent initiates the connection, so
 the computer must be able to reach the Goowee application URL.
 
 ==== Install
 
-. Generate the Windows distribution package from the
+. Generate the installation package from the
 https://github.com/goowee-projects/goowee-print-agent[Goowee Print Agent project].
 . Install Java 21 or later on the computer that will host the agent.
-. Extract the package on that computer, for example to `C:/goowee-print-agent`.
+. Extract the package on that computer, for example to `C:/goowee-print-agent`
+  on Windows or `/opt/goowee-print-agent` on Linux.
 . In Goowee, open *Printing* and then *Printers*. Open *Print Agents*, create an
   agent with a descriptive name, and copy its API key. Keep this key secret.
 
@@ -226,8 +228,8 @@ The agent also supports `enable-delete` (default: `true`) to remove downloaded
 print files after processing, `spool-directory` to choose their local storage
 directory, and `use-threads` (default: `false`) to process printers in parallel.
 
-From Command Prompt, start the agent with the package's Windows script and the
-configuration file path (adjust the path if you extracted the package
+On Windows, start the agent from Command Prompt with the package's script and
+the configuration file path (adjust the path if you extracted the package
 elsewhere):
 
 [source,batch]
@@ -236,10 +238,28 @@ set JAVA_OPTS=-Dspring.config.location=C:/goowee-print-agent/config.yml
 C:/goowee-print-agent/bin/run.bat
 ----
 
-For a persistent Windows service, follow the package's
-`install/install.bat.example` instructions: update the paths in that file and
-`bin/service.bat.example`, remove the `.example` suffixes, and run
-`install/install.bat`.
+For a persistent Windows service, open Command Prompt as Administrator and run
+`install/windows/install.bat` from the extracted package directory. To remove
+the service, run `install/windows/uninstall.bat` as Administrator.
+
+On Linux, start the agent from the extracted package directory with:
+
+[source,shell]
+----
+JAVA_OPTS="-Dspring.config.location=/opt/goowee-print-agent/config.yml" /opt/goowee-print-agent/bin/run
+----
+
+To install it as a persistent systemd service, run the installer as root from
+the package directory:
+
+[source,shell]
+----
+sudo ./install/linux/install.sh
+----
+
+The installer registers and enables the service to start at boot. The service
+runs as the `goowee-print-agent` system user and uses the `lp` group for printer
+access. Check its status with `sudo systemctl status goowee-print-agent.service`.
 
 After the agent connects, open *Printing* > *Printers* in Goowee to view and
 configure the synchronized printers. Use the synchronization action in *Print

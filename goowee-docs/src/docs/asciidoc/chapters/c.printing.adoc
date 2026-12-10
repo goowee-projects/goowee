@@ -182,13 +182,33 @@ and barcode methods.
 [[goowee-print-agent]]
 === Goowee Print Agent
 
-The Goowee Print Agent runs on premises on a Windows or Linux computer where
-the printers and their drivers are installed. On Linux, the supplied service
-installer supports systemd. The agent connects to the Goowee application, sends
-the list of printers available to that computer, and polls for print jobs. You
-can then manage those printers in Goowee, including their settings, enabled
-status, test prints, and print queues. The agent initiates the connection, so
-the computer must be able to reach the Goowee application URL.
+The Goowee Print Agent runs on premises, on either a Windows or Linux computer
+where the printers and their drivers are installed. On Linux, the supplied
+service installer supports systemd. The agent connects to the Goowee
+application, sends the list of printers available to that computer, and polls
+for print jobs. You can then manage those printers in Goowee, including their
+settings, enabled status, test prints, and print queues. The agent initiates
+the connection, so the computer must be able to reach the Goowee application
+URL.
+
+==== Supported Platforms
+
+The Goowee Print Agent can run on Windows or Linux. Both platforms require
+Java 21 or later. From the extracted package directory, use the platform's
+launcher for a manual run or its installer to register a persistent service:
+
+[cols="1,2,3"]
+|===
+|Platform |Manual launch |Persistent service
+
+|Windows
+|`bin/run.bat`
+|`install/windows/install.bat` (run Command Prompt as Administrator)
+
+|Linux
+|`bin/run`
+|`sudo ./install/linux/install.sh` (systemd)
+|===
 
 ==== Install
 

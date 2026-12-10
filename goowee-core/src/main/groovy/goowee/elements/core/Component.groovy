@@ -32,7 +32,6 @@ import groovy.util.logging.Slf4j
  * See {@link Control Control}
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @Slf4j

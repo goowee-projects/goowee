@@ -37,7 +37,6 @@ import groovy.transform.CompileStatic
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class MultipleCheckbox extends Control {

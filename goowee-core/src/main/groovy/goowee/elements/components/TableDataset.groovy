@@ -23,7 +23,6 @@ import groovy.transform.CompileStatic
  * the rendering context for the table's dataset section.
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class TableDataset extends Component {

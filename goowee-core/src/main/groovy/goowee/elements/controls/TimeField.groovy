@@ -27,7 +27,6 @@ import groovy.transform.CompileStatic
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class TimeField extends DateTimeField {

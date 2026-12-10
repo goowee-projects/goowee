@@ -65,8 +65,8 @@ class GooweeGrailsPlugin extends Plugin {
     ]
 
     def title = 'Goowee' // Headline display name of the plugin
-    def author = 'Gianluca Sartori, Francesco Piceghello'
-    def authorEmail = 'g.sartori@gmail.com, f.piceghello@gmail.com'
+    def author = 'Gianluca Sartori'
+    def authorEmail = 'g.sartori@gmail.com'
     def description = 'Goowee Core'
     def profiles = ['web']
     def loadAfter = ['springSecurityCore']

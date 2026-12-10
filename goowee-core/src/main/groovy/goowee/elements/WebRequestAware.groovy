@@ -35,7 +35,6 @@ import org.springframework.web.servlet.i18n.SessionLocaleResolver
  * Helper trait to access request bound properties and methods from any class
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

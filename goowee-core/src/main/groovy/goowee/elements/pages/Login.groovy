@@ -30,7 +30,6 @@ import groovy.transform.CompileStatic
 
 /**
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

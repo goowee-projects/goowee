@@ -29,7 +29,6 @@ import java.awt.image.BufferedImage
 
 /**
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @Slf4j
 @Deprecated

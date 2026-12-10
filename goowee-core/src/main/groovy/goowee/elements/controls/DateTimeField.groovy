@@ -35,7 +35,6 @@ import java.time.LocalTime
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class DateTimeField extends Control {

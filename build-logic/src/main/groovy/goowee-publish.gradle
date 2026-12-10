@@ -40,11 +40,6 @@ publishing {
                         name = "Gianluca Sartori"
                         email = "g.sartori@gmail.com"
                     }
-                    developer {
-                        id = "francesco.piceghello"
-                        name = "Francesco Piceghello"
-                        email = "f.piceghello@gmail.com"
-                    }
                 }
                 scm {
                     connection = 'scm:https://github.com/goowee-projects/goowee-elements.git'

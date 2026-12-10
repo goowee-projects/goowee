@@ -50,7 +50,6 @@ import java.time.temporal.Temporal
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class TableRow extends Component {

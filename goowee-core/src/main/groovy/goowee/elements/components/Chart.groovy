@@ -25,7 +25,6 @@ import groovy.transform.CompileStatic
  * Base component for charts that serialize values, labels, and colors for rendering.
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

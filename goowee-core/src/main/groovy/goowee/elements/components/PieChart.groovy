@@ -25,7 +25,6 @@ import groovy.transform.CompileStatic
  * Chart component configured to render data as a pie chart.
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

@@ -21,7 +21,6 @@ import grails.plugin.springsecurity.annotation.Secured
  * Renders an i18n message
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @Secured(['permitAll'])
 class GetMessageController implements ElementsController {

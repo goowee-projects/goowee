@@ -61,7 +61,6 @@ import java.time.format.DateTimeFormatter
  * </ul>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @Slf4j

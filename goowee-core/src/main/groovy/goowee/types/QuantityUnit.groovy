@@ -40,7 +40,6 @@ import groovy.transform.CompileStatic
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  * @author Alessandro Stecca
  * @see <a href="https://en.wikipedia.org/wiki/International_System_of_Quantities">International System of Quantities</a>
  */

@@ -22,7 +22,6 @@ import groovy.transform.CompileStatic
  * Table multiple selection handling
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

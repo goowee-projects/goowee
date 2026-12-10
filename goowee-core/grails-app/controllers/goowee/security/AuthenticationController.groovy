@@ -30,7 +30,6 @@ import grails.plugin.springsecurity.annotation.Secured
  * Goowee Security
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @Secured(['permitAll'])
 class AuthenticationController implements ElementsController {

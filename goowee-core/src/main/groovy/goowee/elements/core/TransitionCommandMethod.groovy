@@ -21,7 +21,6 @@ import groovy.transform.CompileStatic
  * to the Elements frontend after a server-side action completes.
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

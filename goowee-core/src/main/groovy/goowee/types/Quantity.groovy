@@ -38,7 +38,6 @@ import org.grails.datastore.gorm.GormEntity
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  * @author Alessandro Stecca
  */
 

@@ -41,7 +41,6 @@ import org.grails.orm.hibernate.cfg.GrailsHibernateUtil
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class Select extends Control {

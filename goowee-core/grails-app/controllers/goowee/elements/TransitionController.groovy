@@ -22,7 +22,6 @@ import grails.plugin.springsecurity.annotation.Secured
  * Renders a transition to the client
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @Secured(['permitAll'])
 class TransitionController implements ElementsController {

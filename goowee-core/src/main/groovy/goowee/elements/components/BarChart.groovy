@@ -24,7 +24,6 @@ import groovy.transform.CompileStatic
  * Chart component configured to render data as a bar chart.
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

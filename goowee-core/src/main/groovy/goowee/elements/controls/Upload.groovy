@@ -34,7 +34,6 @@ import java.nio.file.Paths
  * </p>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class Upload extends Control {

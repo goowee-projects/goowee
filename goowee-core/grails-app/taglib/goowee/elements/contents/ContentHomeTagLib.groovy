@@ -23,7 +23,6 @@ import goowee.elements.pages.ShellService
  * INTERNAL USE ONLY
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 class ContentHomeTagLib implements WebRequestAware {
 

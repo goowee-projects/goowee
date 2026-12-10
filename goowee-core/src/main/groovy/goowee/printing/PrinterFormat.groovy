@@ -19,7 +19,6 @@ import java.awt.print.PageFormat
 
 /**
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class PrinterFormat {

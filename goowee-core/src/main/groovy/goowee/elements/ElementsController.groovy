@@ -51,7 +51,6 @@ import org.springframework.validation.Errors
  * </ul>
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 
 @CompileStatic

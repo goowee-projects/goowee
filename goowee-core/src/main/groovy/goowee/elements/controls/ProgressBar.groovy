@@ -20,7 +20,6 @@ import goowee.types.Type
 import groovy.transform.CompileStatic
 
 /**
- * @author Francesco Piceghello
  */
 
 @CompileStatic

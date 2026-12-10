@@ -27,7 +27,6 @@ import grails.plugin.springsecurity.annotation.Secured
  * The Shell
  *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @Secured(['isAuthenticated()'])
 class ShellController implements ElementsController {

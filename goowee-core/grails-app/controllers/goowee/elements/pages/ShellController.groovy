@@ -96,8 +96,20 @@ class ShellController implements ElementsController {
 
     @Secured(['permitAll'])
     def switchLanguage() {
-        currentLanguage = (String) params.id
-        securityService.saveCurrentUserLanguage()
-        display controller: securityService.userLandingPage ?: 'shell', direct: true
+        String language = params.language?.toString() ?: params.id?.toString()
+        if (!(language in gooweeApplication.languages)) {
+            language = currentLanguage
+        }
+
+        currentLanguage = language
+
+        if (securityService.isLoggedIn()) {
+            securityService.saveCurrentUserLanguage()
+            display controller: securityService.userLandingPage ?: 'shell', direct: true
+        } else {
+            String returnController = params.returnController?.toString() ?: 'shell'
+            String returnAction = params.returnAction?.toString() ?: 'index'
+            display controller: returnController, action: returnAction, direct: true
+        }
     }
 }

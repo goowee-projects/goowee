@@ -99,7 +99,7 @@ trait ElementsController implements Controller, RestResponder, WebRequestAware, 
      *     <li>{@code errorMessage} / {@code messageArgs} — show an error message</li>
      *     <li>{@code exception} — log and display the exception message as an error</li>
      *     <li>{@code errors} — display field-level or global validation errors on a submitted component</li>
-     *     <li>{@code controller} / {@code action} — redirect the browser</li>
+     *     <li>{@code controller} / {@code action} / {@code url} — redirect the browser</li>
      *     <li>{@code loading} — show or hide the loading indicator</li>
      *     <li>{@code transition} — use an explicit {@link goowee.elements.core.Transition} instance instead of creating a new one</li>
      * </ul>
@@ -383,7 +383,7 @@ trait ElementsController implements Controller, RestResponder, WebRequestAware, 
                 t.errorMessage("Cannot display errors, please refer to the user guide.")
             }
 
-        } else if (args.controller || args.action) {
+        } else if (args.controller || args.action || args.url) {
             t.redirect(args)
         }
 

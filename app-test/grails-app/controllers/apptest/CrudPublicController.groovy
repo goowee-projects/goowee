@@ -14,12 +14,16 @@
  */
 package apptest
 
+import goowee.application.GooweeApplication
 import goowee.elements.ElementsController
+import goowee.elements.components.Button
 import goowee.elements.components.Label
+import goowee.elements.contents.ContentBlank
 import goowee.elements.contents.ContentCreate
 import goowee.elements.contents.ContentEdit
 import goowee.elements.contents.ContentTable
 import goowee.elements.controls.TextField
+import goowee.utils.LocaleUtils
 import grails.plugin.springsecurity.annotation.Secured
 import groovy.util.logging.Slf4j
 
@@ -28,9 +32,17 @@ import groovy.util.logging.Slf4j
 class CrudPublicController implements ElementsController {
 
     CompanyService companyService
+    GooweeApplication gooweeApplication
 
     def index() {
         def c = createContent(ContentTable)
+        c.header.addBackButton(
+            action: 'languages',
+            text: message('default.language.' + applicationLanguage(currentLanguage)),
+            image: languageFlag(currentLanguage),
+            modal: true,
+        )
+
         c.addComponentBefore(
             'table',
             Label,
@@ -62,6 +74,41 @@ class CrudPublicController implements ElementsController {
         c.table.paginate = companyService.count(filters)
 
         display content: c
+    }
+
+    def languages() {
+        def c = createContent(ContentBlank)
+
+        gooweeApplication.languages.eachWithIndex { String language, int index ->
+            c.addComponent(Button, "language${index}", [
+                text: message('default.language.' + language),
+                image: languageFlag(language),
+                action: 'setLanguage',
+                params: [language: language],
+            ])
+        }
+
+        display content: c, modal: true
+    }
+
+    def setLanguage() {
+        String language = params.language?.toString()
+        if (!(language in gooweeApplication.languages)) {
+            language = currentLanguage
+        }
+
+        currentLanguage = language
+        display controller: 'crudPublic', action: 'index', direct: true
+    }
+
+    private String languageFlag(String language) {
+        return 'libs/flags/' + LocaleUtils.getFlagCode(language) + '.svg'
+    }
+
+    private String applicationLanguage(String language) {
+        return gooweeApplication.languages.find { String availableLanguage ->
+            availableLanguage.equalsIgnoreCase(language)
+        } ?: language
     }
 
     private buildForm(TCompany obj = null) {

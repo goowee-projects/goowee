@@ -23,11 +23,11 @@ class ApplicationUrlMappings {
 
     static mappings = {
 
-        // DEFAULT
-        "/$controller/$action?/$id?"()
-
         // PWA
         "/pwa/manifest.json"(controller: "pwaManifest", action: "index")
+
+        // DEFAULT
+        "/$controller/$action?/$id?"()
 
     }
 }

@@ -605,6 +605,10 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      */
     @CompileDynamic
     String getUserLandingPage() {
+        if (!isLoggedIn()) {
+            return ''
+        }
+
         if (isSuperAdmin())
             return ''
 
@@ -765,6 +769,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param username username to find
      * @return matching user, or {@code null} if none exists
      */
+    @CompileDynamic
     TUser getUserByTenantIdAndUsername(String tenantId, String username) {
         String tenantIdFilter = tenantId
         String usernameFilter = username

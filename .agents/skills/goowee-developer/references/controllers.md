@@ -13,6 +13,7 @@ Controllers are written using a scripting style. Being the highest layer of the 
 - [ ] The controller name is not prefixed with `T`.
 - [ ] Use `createContent(...)`.
 - [ ] Define all required actions.
+- [ ] Name actions that build and display a GUI after a verb or noun (for example, `index`, `create`, or `edit`); prefix actions that execute business logic with `on` (for example, `onCreate`, `onUpdate`, or `onDelete`).
 - [ ] Use `display` for responses.
 - [ ] Define forms in `buildForm`.
 - [ ] For a domain property typed `Money` or `Quantity` that appears in a form, explicitly use `MoneyField` or `QuantityField`, respectively. Setting `form.validate` to the domain class supplies constraints; it does not select the control type. See the [controls reference](controls.md#quantityfield).

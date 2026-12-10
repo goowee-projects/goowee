@@ -33,7 +33,7 @@ import groovy.transform.CompileStatic
  * {@code backgroundColor} is specified.
  * </p>
  * <p>
- * An optional {@code tag} can be positioned with {@link ImageTagPlacement}.
+ * An optional {@code tag} can be positioned with {@link ImageTag}.
  * </p>
  *
  * @author Gianluca Sartori
@@ -54,8 +54,8 @@ class Image extends Component {
     /** Text and border color of the optional image tag. */
     String tagTextColor
 
-    /** Position of the tag relative to the image. Defaults to {@link ImageTagPlacement#BOTTOM_CENTER}. */
-    ImageTagPlacement tagPlacement
+    /** Position of the tag relative to the image. Defaults to {@link ImageTag#BOTTOM_CENTER}. */
+    ImageTag tagPlacement
 
     /** Whether the image preserves its aspect ratio. Defaults to {@code true}. */
     Boolean keepAspectRatio
@@ -71,7 +71,7 @@ class Image extends Component {
      *
      * @param args component arguments, including {@code image}, {@code keepAspectRatio},
      *             {@code fit}, {@code padding}, {@code tag}, {@code tagBackgroundColor},
-     *             {@code tagTextColor}, and {@code tagPlacement} ({@link ImageTagPlacement})
+     *             {@code tagTextColor}, and {@code tagPlacement} ({@link ImageTag})
      */
     Image(Map args) {
         super(args)
@@ -81,8 +81,8 @@ class Image extends Component {
         tagBackgroundColor = args.tagBackgroundColor
         tagTextColor = args.tagTextColor
         tagPlacement = args.tagPlacement == null
-            ? ImageTagPlacement.BOTTOM_CENTER
-            : (args.tagPlacement as ImageTagPlacement)
+            ? ImageTag.BOTTOM_CENTER
+            : (args.tagPlacement as ImageTag)
 
         Double argsPadding = args.padding as Double
         padding = (argsPadding == null || argsPadding < 0) ? 0d : argsPadding

@@ -1341,7 +1341,7 @@ c.form.with {
 
 [[image]]
 === Image
-An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTagPlacement` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.WIDTH_FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
+An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTag` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.WIDTH_FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
 
 [source,groovy]
 ----
@@ -1353,7 +1353,7 @@ c.form.with {
         tag: 'Tenant preview',
         tagBackgroundColor: '#112233',
         tagTextColor: '#ffffff',
-        tagPlacement: ImageTagPlacement.TOP_CENTER,
+        tagPlacement: ImageTag.TOP_CENTER,
         onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
         fit: ImageFit.WIDTH_TOP,
@@ -1413,8 +1413,8 @@ c.form.with {
 |`null`
 |CSS text color string for the tag. Also sets its border color.
 |`tagPlacement`
-|`ImageTagPlacement`
-|`ImageTagPlacement.BOTTOM_CENTER`
+|`ImageTag`
+|`ImageTag.BOTTOM_CENTER`
 |Position of the tag. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`.
 |`keepAspectRatio`
 |`Boolean`

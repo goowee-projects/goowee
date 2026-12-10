@@ -41,16 +41,16 @@ class ImageSpec extends Specification {
 
     void 'configures an optional tag and its placement'() {
         when:
-        Image image = new Image(id: 'logo', image: 'logo.png', tag: 'Tenant', tagPlacement: ImageTagPlacement.TOP_RIGHT)
+        Image image = new Image(id: 'logo', image: 'logo.png', tag: 'Tenant', tagPlacement: ImageTag.TOP_RIGHT)
 
         then:
         image.tag == 'Tenant'
-        image.tagPlacement == ImageTagPlacement.TOP_RIGHT
+        image.tagPlacement == ImageTag.TOP_RIGHT
     }
 
     void 'defaults the tag placement to the bottom center'() {
         expect:
-        new Image(id: 'logo', image: 'logo.png').tagPlacement == ImageTagPlacement.BOTTOM_CENTER
+        new Image(id: 'logo', image: 'logo.png').tagPlacement == ImageTag.BOTTOM_CENTER
     }
 
     void 'defaults fit to unset and respects rows'() {
@@ -89,7 +89,7 @@ class ImageSpec extends Specification {
 
     void 'supports all tag placements'() {
         expect:
-        ImageTagPlacement.values()*.name() == [
+        ImageTag.values()*.name() == [
             'BOTTOM_LEFT', 'BOTTOM_CENTER', 'BOTTOM_RIGHT',
             'TOP_LEFT', 'TOP_CENTER', 'TOP_RIGHT',
             'MIDDLE_LEFT', 'MIDDLE_CENTER', 'MIDDLE_RIGHT',

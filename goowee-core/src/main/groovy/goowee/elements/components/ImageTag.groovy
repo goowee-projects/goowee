@@ -25,7 +25,7 @@ import groovy.transform.CompileStatic
  * @author Gianluca Sartori
  */
 @CompileStatic
-enum ImageTagPlacement {
+enum ImageTag {
 
     BOTTOM_LEFT,
     BOTTOM_CENTER,

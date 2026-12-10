@@ -18,7 +18,7 @@ import goowee.elements.components.Button
 import goowee.elements.components.ImageFit
 import goowee.elements.components.Form
 import goowee.elements.components.Image
-import goowee.elements.components.ImageTagPlacement
+import goowee.elements.components.ImageTag
 import goowee.elements.components.Label
 import goowee.elements.components.Link
 import goowee.elements.controls.PasswordField
@@ -73,7 +73,7 @@ class Login extends Page {
                 id: 'logo',
                 image: args.logoImage,
                 tag: args.logoTag,
-                tagPlacement: ImageTagPlacement.BOTTOM_CENTER,
+                tagPlacement: ImageTag.BOTTOM_CENTER,
                 fit: ImageFit.WIDTH_FULL,
                 displayLabel: false,
             )

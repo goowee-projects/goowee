@@ -767,7 +767,7 @@ Use separators to add space between groups of fields in a form.
 
 ## Image
 
-An `Image` displays an image from a browser-readable URL or path. Set `tag` to show a label over the image, and choose one of the nine `ImageTagPlacement` positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `WIDTH_FULL` fills the field width and lets the image determine its height, ignoring `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. Crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. With aspect ratio preserved and no `fit`, unused space is transparent by default; set the inherited `backgroundColor` to fill it. Set `keepAspectRatio` to `false` to stretch the image to fill the field.
+An `Image` displays an image from a browser-readable URL or path. Set `tag` to show a label over the image, and choose one of the nine `ImageTag` positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `WIDTH_FULL` fills the field width and lets the image determine its height, ignoring `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. Crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. With aspect ratio preserved and no `fit`, unused space is transparent by default; set the inherited `backgroundColor` to fill it. Set `keepAspectRatio` to `false` to stretch the image to fill the field.
 
 ```groovy
 def imageGrid = c.addComponent(class: Grid, id: 'previewGrid')
@@ -777,7 +777,7 @@ imageColumn.addComponent(
     id: 'preview',
     image: linkPublicResource('images/preview.png'),
     tag: 'Preview',
-    tagPlacement: ImageTagPlacement.TOP_RIGHT,
+    tagPlacement: ImageTag.TOP_RIGHT,
     keepAspectRatio: true,
     fit: ImageFit.WIDTH_MIDDLE,
     padding: 1,
@@ -791,7 +791,7 @@ imageColumn.addComponent(
 | `tag` | `String` | `null` | Optional label displayed over the image at the position specified by `tagPlacement`. |
 | `tagBackgroundColor` | `String` | `null` | CSS background color string for the tag. When unset, the theme primary background color is used. |
 | `tagTextColor` | `String` | `null` | CSS text color string for the tag; also sets its border color. |
-| `tagPlacement` | `ImageTagPlacement` | `ImageTagPlacement.BOTTOM_CENTER` | Position of the tag: `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, or `MIDDLE_RIGHT`. |
+| `tagPlacement` | `ImageTag` | `ImageTag.BOTTOM_CENTER` | Position of the tag: `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, or `MIDDLE_RIGHT`. |
 | `keepAspectRatio` | `Boolean` | `true` | Whether to preserve the image's aspect ratio. When `false`, stretches the image to fill the field's width and height, including the height set by `rows`. |
 | `fit` | `ImageFit` | `null` | When `keepAspectRatio` is `true`, selects how the image fills the field. `WIDTH_FULL` ignores `rows` and uses the image's natural height. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. Crop modes use the field height set by `rows`. When unset, the image fits within the field and unused space is transparent by default. Has no effect when `keepAspectRatio` is `false`. |
 | `padding` | `Double` | `0` | Inner spacing between the image and its edge, in `rem`. Negative values are treated as `0`. |

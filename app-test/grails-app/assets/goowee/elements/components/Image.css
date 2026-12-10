@@ -14,25 +14,39 @@
     object-fit: fill;
 }
 
-.component-image.image-fit-width {
+.component-image.image-fit-width-full,
+.component-image.image-fit-width-top,
+.component-image.image-fit-width-middle,
+.component-image.image-fit-width-bottom {
     height: auto;
     flex: none;
     align-self: flex-start;
 }
 
-.component-image.image-fit-width-middle {
-    align-self: center;
-}
-
-.component-image.image-fit-width-bottom {
-    align-self: flex-end;
-}
-
-.component-image-wrapper.image-fit-width:not(.image-fit-width-full) {
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
+.component-image.image-fit-height-left,
+.component-image.image-fit-height-center,
+.component-image.image-fit-height-right {
+    width: auto !important;
     height: 100%;
+    max-width: none;
+    flex: none;
+}
+
+.component-image-wrapper.image-fit:not(.image-fit-width-full) {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    height: 100%;
+}
+
+.component-image-wrapper.image-fit-width-top,
+.component-image-wrapper.image-fit-width-middle,
+.component-image-wrapper.image-fit-width-bottom {
+    flex-direction: column;
+}
+
+.component-image-wrapper.image-fit-width-top {
+    justify-content: flex-start;
 }
 
 .component-image-wrapper.image-fit-width-middle {
@@ -43,34 +57,22 @@
     justify-content: flex-end;
 }
 
-.control-focus-group:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
-.control-focus-group:has(> .component-image-wrapper.image-fit-width:not(.image-fit-width-full)) {
-    overflow: hidden;
+.component-image-wrapper.image-fit-height-left,
+.component-image-wrapper.image-fit-height-center,
+.component-image-wrapper.image-fit-height-right {
+    flex-direction: row;
 }
 
-.control-focus-group.multiline > .component-image.image-fit-width:not(.image-fit-width-full) {
-    flex: none;
-    height: auto;
+.component-image-wrapper.image-fit-height-left {
+    justify-content: flex-start;
 }
 
-.grid-column .multiline-component:has(> .component-image.image-fit-width:not(.image-fit-width-full)),
-.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width:not(.image-fit-width-full)) {
-    overflow: hidden;
-}
-
-.grid-column .multiline-component:has(> .component-image.image-fit-width-middle),
-.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width-middle) {
+.component-image-wrapper.image-fit-height-center {
     justify-content: center;
 }
 
-.grid-column .multiline-component:has(> .component-image.image-fit-width-bottom),
-.grid-column .multiline-component:has(> .component-image-wrapper.image-fit-width-bottom) {
+.component-image-wrapper.image-fit-height-right {
     justify-content: flex-end;
-}
-
-.grid-column .multiline-component > .component-image.image-fit-width {
-    flex: none;
-    height: auto;
 }
 
 .component-image-wrapper {
@@ -87,7 +89,7 @@
     display: block;
 }
 
-.component-image-wrapper > .component-image:not(.image-fit-width) {
+.component-image-wrapper > .component-image:not(.image-fit) {
     height: 100%;
 }
 

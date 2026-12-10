@@ -91,7 +91,7 @@ imageColumn.addComponent(
     class: Image,
     id: 'preview',
     image: linkPublicResource('images/preview.png'),
-    fitWidth: ImageFitWidth.MIDDLE,
+    fit: ImageFit.WIDTH_MIDDLE,
     keepAspectRatio: true,
 )
 imageColumn.addComponent(
@@ -134,7 +134,7 @@ cardGrid.addColumn(
     class: Image,
     id: 'cardImage',
     image: linkPublicResource('images/preview.png'),
-    fitWidth: ImageFitWidth.MIDDLE,
+    fit: ImageFit.HEIGHT_CENTER,
     keepAspectRatio: true,
 )
 
@@ -1341,7 +1341,7 @@ c.form.with {
 
 [[image]]
 === Image
-An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTagPlacement` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fitWidth` can fill the field width while preserving the image's aspect ratio. `ImageFitWidth.FULL` lets the image determine its height and ignores `rows`; `ImageFitWidth.TOP`, `MIDDLE`, and `BOTTOM` keep the field height set by `rows` and crop the image at the corresponding vertical alignment. Leave `fitWidth` unset to fit the image within the field height. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fitWidth`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
+An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTagPlacement` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.WIDTH_FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
 
 [source,groovy]
 ----
@@ -1356,13 +1356,40 @@ c.form.with {
         tagPlacement: ImageTagPlacement.TOP_CENTER,
         onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
-        fitWidth: ImageFitWidth.TOP,
+        fit: ImageFit.WIDTH_TOP,
         padding: 1,
         cols: 12,
         rows: 3,
     )
 }
 ----
+
+==== ImageFit options
+[cols="1,5a"]
+|===
+|Option|Description
+
+|`WIDTH_FULL`
+|Fills the field width and lets the image determine its height. The field's `rows` setting is ignored.
+
+|`WIDTH_TOP`
+|Fills the field width and aligns the image to the top when excess height is cropped.
+
+|`WIDTH_MIDDLE`
+|Fills the field width and centers the image when excess height is cropped.
+
+|`WIDTH_BOTTOM`
+|Fills the field width and aligns the image to the bottom when excess height is cropped.
+
+|`HEIGHT_LEFT`
+|Fills the field height and aligns the image to the left when excess width is cropped.
+
+|`HEIGHT_CENTER`
+|Fills the field height and centers the image when excess width is cropped.
+
+|`HEIGHT_RIGHT`
+|Fills the field height and aligns the image to the right when excess width is cropped.
+|===
 
 ==== Properties
 [cols="1,1,1,7a"]
@@ -1393,10 +1420,10 @@ c.form.with {
 |`Boolean`
 |`true`
 |When `true`, preserves the image's aspect ratio within the form field. When `false`, stretches the image to fill the field's width and height, including the height set by `rows`.
-|`fitWidth`
-|`ImageFitWidth`
+|`fit`
+|`ImageFit`
 |`null`
-|When `keepAspectRatio` is `true`, selects how the image fills the field width while preserving its aspect ratio. `FULL` ignores `rows` and uses the image's natural height. `TOP`, `MIDDLE`, and `BOTTOM` keep the field height and crop the image at that vertical alignment. When unset, the image fits within the field height and any unused space is transparent by default. This property has no effect when `keepAspectRatio` is `false`.
+|When `keepAspectRatio` is `true`, selects how the image fills the field while preserving its aspect ratio. `WIDTH_FULL` ignores `rows` and uses the image's natural height. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. The crop modes use the field height set by `rows`. When unset, the image fits within the field and any unused space is transparent by default. This property has no effect when `keepAspectRatio` is `false`.
 |`padding`
 |`Double`
 |`0`

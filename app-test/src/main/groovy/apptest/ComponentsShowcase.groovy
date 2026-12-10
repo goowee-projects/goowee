@@ -30,7 +30,7 @@ class ComponentsShowcase {
         [class: DoughnutChart, id: 'doughnutChart', label: 'Doughnut chart', args: [labels: ['A', 'B', 'C'], values: [12, 19, 8], colors: ['#0d6efd', '#198754', '#ffc107']]],
         [class: LineChart, id: 'lineChart', label: 'Line chart', args: [labels: ['A', 'B', 'C'], values: [12, 19, 8], colors: ['#0d6efd']]],
         [class: PieChart, id: 'pieChart', label: 'Pie chart', args: [labels: ['A', 'B', 'C'], values: [12, 19, 8], colors: ['#0d6efd', '#198754', '#ffc107']]],
-        [class: Image, id: 'image', label: 'Image', args: [fitWidth: ImageFitWidth.FULL]],
+        [class: Image, id: 'image', label: 'Image', args: [fit: ImageFit.WIDTH_FULL]],
         [class: Label, id: 'label', label: 'Label', args: [text: 'Label']],
         [class: Link, id: 'link', label: 'Link', args: [text: 'Link', path: '/']],
         [class: Table, id: 'table', label: 'Table', args: [rowActions: false]],
@@ -124,7 +124,7 @@ class ComponentsShowcase {
         Grid grid = addGrid(content, 'gridWithImages', 'Grid with images', [tag: true])
 
         for (i in 1..8) {
-            Image image = grid.addColumn(cols: 3).addComponent(Image, "gridImage${i}", [fitWidth: ImageFitWidth.FULL]) as Image
+            Image image = grid.addColumn(cols: 3).addComponent(Image, "gridImage${i}", [fit: ImageFit.WIDTH_FULL]) as Image
             image.image = imageUrl
         }
     }
@@ -135,7 +135,7 @@ class ComponentsShowcase {
         for (i in 1..8) {
             Grid nestedGrid = grid.addColumn(cols: 3).addComponent(Grid, "nestedGrid${i}") as Grid
 
-            Image image = nestedGrid.addColumn(cols: 12).addComponent(Image, "nestedGridImage${i}", [fitWidth: ImageFitWidth.FULL]) as Image
+            Image image = nestedGrid.addColumn(cols: 12).addComponent(Image, "nestedGridImage${i}", [fit: ImageFit.WIDTH_FULL]) as Image
             image.image = imageUrl
             nestedGrid.addColumn(cols: 12).addComponent(Label, "nestedGridLabel${i}", [text: "Grid label ${i}", textAlign: TextAlign.CENTER])
         }

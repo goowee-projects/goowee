@@ -151,7 +151,18 @@ class FormSpec extends Specification {
         Form form = new Form(id: 'form')
 
         when:
-        FormField field = form.addField(class: Image, id: 'image', fitWidth: ImageFitWidth.BOTTOM, rows: 1)
+        FormField field = form.addField(class: Image, id: 'image', fit: ImageFit.WIDTH_BOTTOM, rows: 1)
+
+        then:
+        field.rowsCssStyle == ' height: calc(1rem * 3 * 1);'
+    }
+
+    void 'applies a one row height for fit height images'() {
+        given:
+        Form form = new Form(id: 'form')
+
+        when:
+        FormField field = form.addField(class: Image, id: 'image', fit: ImageFit.HEIGHT_CENTER, rows: 1)
 
         then:
         field.rowsCssStyle == ' height: calc(1rem * 3 * 1);'

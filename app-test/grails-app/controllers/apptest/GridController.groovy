@@ -15,7 +15,7 @@
 package apptest
 
 import goowee.elements.ElementsController
-import goowee.elements.components.ImageFitWidth
+import goowee.elements.components.ImageFit
 import goowee.elements.components.Form
 import goowee.elements.components.Grid
 import goowee.elements.components.Image
@@ -92,7 +92,7 @@ class GridController implements ElementsController {
                 class: Image,
                 id: "image${i}",
                 image: linkPublicResource("images/${imageNames[i - 1]}"),
-                fitWidth: ImageFitWidth.MIDDLE,
+                fit: ImageFit.WIDTH_MIDDLE,
                 keepAspectRatio: true,
             )
 

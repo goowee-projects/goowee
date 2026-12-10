@@ -76,7 +76,7 @@ class GridSpec extends Specification {
 
         when:
         GridColumn column = grid.addColumn(rows: 5)
-        column.addComponent(class: Image, id: 'image', fitWidth: ImageFitWidth.FULL)
+        column.addComponent(class: Image, id: 'image', fit: ImageFit.WIDTH_FULL)
 
         then:
         column.rowsCssStyle == ''
@@ -88,7 +88,19 @@ class GridSpec extends Specification {
 
         when:
         GridColumn column = grid.addColumn(rows: 1)
-        column.addComponent(class: Image, id: 'image', fitWidth: ImageFitWidth.MIDDLE)
+        column.addComponent(class: Image, id: 'image', fit: ImageFit.WIDTH_MIDDLE)
+
+        then:
+        column.rowsCssStyle == 'height: calc(1rem * 3 * 1);'
+    }
+
+    void 'applies a one row height for fit height images'() {
+        given:
+        Grid grid = new Grid(id: 'grid')
+
+        when:
+        GridColumn column = grid.addColumn(rows: 1)
+        column.addComponent(class: Image, id: 'image', fit: ImageFit.HEIGHT_CENTER)
 
         then:
         column.rowsCssStyle == 'height: calc(1rem * 3 * 1);'

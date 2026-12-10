@@ -53,26 +53,38 @@ class ImageSpec extends Specification {
         new Image(id: 'logo', image: 'logo.png').tagPlacement == ImageTagPlacement.BOTTOM_CENTER
     }
 
-    void 'defaults fitWidth to unset and respects rows'() {
+    void 'defaults fit to unset and respects rows'() {
         when:
         Image image = new Image(id: 'logo', image: 'logo.png')
 
         then:
-        image.fitWidth == null
+        image.fit == null
         image.containerSpecs.multiline
     }
 
-    void 'uses rows for fitWidth alignment modes and ignores them for FULL'() {
+    void 'uses rows for crop alignment modes and ignores them for full width'() {
         expect:
-        new Image(id: 'logo', image: 'logo.png', fitWidth: fitWidth).containerSpecs.multiline == (fitWidth != ImageFitWidth.FULL)
+        new Image(id: 'logo', image: 'logo.png', fit: fit).containerSpecs.multiline == (fit != ImageFit.WIDTH_FULL)
 
         where:
-        fitWidth << [ImageFitWidth.FULL, ImageFitWidth.TOP, ImageFitWidth.MIDDLE, ImageFitWidth.BOTTOM]
+        fit << [
+            ImageFit.WIDTH_FULL,
+            ImageFit.WIDTH_TOP, ImageFit.WIDTH_MIDDLE, ImageFit.WIDTH_BOTTOM,
+            ImageFit.HEIGHT_LEFT, ImageFit.HEIGHT_CENTER, ImageFit.HEIGHT_RIGHT,
+        ]
     }
 
-    void 'fitWidth has no effect when the aspect ratio is not preserved'() {
+    void 'exposes the width and height fit modes'() {
         expect:
-        new Image(id: 'logo', image: 'logo.png', keepAspectRatio: false, fitWidth: ImageFitWidth.FULL).containerSpecs.multiline
+        ImageFit.values()*.name() == [
+            'WIDTH_FULL', 'WIDTH_TOP', 'WIDTH_MIDDLE', 'WIDTH_BOTTOM',
+            'HEIGHT_LEFT', 'HEIGHT_CENTER', 'HEIGHT_RIGHT',
+        ]
+    }
+
+    void 'fit has no effect when the aspect ratio is not preserved'() {
+        expect:
+        new Image(id: 'logo', image: 'logo.png', keepAspectRatio: false, fit: ImageFit.WIDTH_FULL).containerSpecs.multiline
     }
 
     void 'supports all tag placements'() {

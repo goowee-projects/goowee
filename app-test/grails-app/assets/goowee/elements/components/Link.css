@@ -10,6 +10,10 @@
     cursor: pointer;
 }
 
+.component-link .image-icon[src$=".svg"] {
+    height: 1.3rem;
+}
+
 .component-link[data-21-hotkey] {
     position: relative;
 }

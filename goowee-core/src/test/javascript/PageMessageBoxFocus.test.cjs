@@ -20,6 +20,24 @@ const vm = require('node:vm');
 const { test } = require('node:test');
 
 for (const moduleName of ['goowee-core', 'app-test']) {
+    test(`${moduleName}: scopes hotkeys to the page or active modal`, () => {
+        const body = { name: 'body' };
+        const modal = { name: 'modal' };
+        const context = vm.createContext({
+            Component: class { static register() {} },
+            PageModal: { isActive: false, $self: modal },
+            $: selector => selector == 'body' ? body : null,
+        });
+        const source = path.resolve(__dirname, '../../../..', moduleName,
+            'grails-app/assets/goowee/elements/base/PageKeyboardEvent.js');
+        vm.runInContext(fs.readFileSync(source, 'utf8'), context);
+        const PageKeyboardEvent = vm.runInContext('PageKeyboardEvent', context);
+
+        assert.equal(PageKeyboardEvent.getActiveContent(), body);
+        context.PageModal.isActive = true;
+        assert.equal(PageKeyboardEvent.getActiveContent(), modal);
+    });
+
     test(`${moduleName}: keeps initial focus on the dialog and hides page hotkeys`, () => {
         const root = {};
         let tabindex;

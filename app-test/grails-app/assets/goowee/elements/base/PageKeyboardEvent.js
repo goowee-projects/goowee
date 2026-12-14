@@ -17,7 +17,7 @@ class PageKeyboardEvent extends Component {
     static get $self() { return $('#page-keyboard-event') }
 
     static getActiveContent() {
-        return PageModal.isActive ? PageModal.$self : PageContent.$self;
+        return PageModal.isActive ? PageModal.$self : Page.$self;
     }
 
     static finalize($element, $root) {

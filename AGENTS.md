@@ -56,6 +56,7 @@ Follow what's already in the tree. Specifically:
 - Do not introduce new runtime dependencies without discussion — every new
   dependency needs a license review and potentially a `NOTICE` / `LICENSE` update.
 - Remove unused imports and dead code you introduce.
+- Keep assets like GSP, CSS and JavaScript files aligned in goowee-core and app-test.
 
 For API/behaviour changes, add or update tests alongside the code change.
 

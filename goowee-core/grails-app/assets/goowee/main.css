@@ -13,13 +13,15 @@
     --elements-primary-bg: 204, 0, 0;
     --elements-primary-bg-alpha: .15;
     --elements-primary-bg-shaded: 204, 0, 0, .15;
-    --elements-focus-ring: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
     --elements-primary-text: 255, 255, 255;
     --elements-secondary-bg: 82, 71, 71;
     --elements-secondary-text: 255, 255, 255;
     --elements-indicator-color: 204, 0, 0;
 
-    /* Bootstrap */
+    /* Keyboard navigation */
+    --elements-focus-ring: 0 0 0 .27rem rgb(var(--elements-primary-bg-shaded));
+
+    /* Bootstrap overrides */
     --bs-body-color: rgb(var(--elements-main-text));
 }
 

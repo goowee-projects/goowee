@@ -459,11 +459,11 @@ c.table.with {
 |`includeValues`
 |`List<String>`
 |`[]`
-|For GORM recordsets, adds the named properties to each row's values map, including properties not listed among the domain's persistent properties. This option does not affect map or list recordsets.
+|For Grails Data (GORM) recordsets, adds the named properties to each row's values map, including properties not listed among the domain's persistent properties. This option does not affect map or list recordsets.
 |`excludeValues`
 |`List<String>`
 |`[]`
-|Omits the named properties from each row's values map for GORM and POJO recordsets. Map and list recordsets are not filtered.
+|Omits the named properties from each row's values map for Grails Data (GORM) and POJO recordsets. Map and list recordsets are not filtered.
 |`stickyHeaderOffset`
 |`Double`
 |`null`
@@ -691,8 +691,8 @@ c.table.body = [
 ]
 ----
 
-===== GORM Recordsets
-You can also populate a table from a https://gorm.grails.org/latest/hibernate/manual/[GORM recordset,window=_blank]. See how to build a xref:{quick-start-xref}[CRUD].
+===== Grails Data (GORM) Recordsets
+You can also populate a table from a https://gorm.grails.org/latest/hibernate/manual/[Grails Data (GORM) recordset,window=_blank]. See how to build a xref:{quick-start-xref}[CRUD].
 
 [source,groovy]
 ----
@@ -911,7 +911,7 @@ properties before assigning `optionsFromRecordset`, `optionsFromList`, or
 |`validate`
 |`Class`
 |`null`
-|A `grails.validation.Validateable` class or a GORM domain class used to automatically render the field as required. A red `*` will be displayed next to the field label if appropriate.
+|A `grails.validation.Validateable` class or a Grails Data (GORM) domain class used to automatically render the field as required. A red `*` will be displayed next to the field label if appropriate.
 |`readonly`
 |`Boolean`
 |`false`

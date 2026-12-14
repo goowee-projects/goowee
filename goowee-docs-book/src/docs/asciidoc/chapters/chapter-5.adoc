@@ -103,9 +103,11 @@ $ ./gradlew bootRun
 
 Log in as the superuser (`super/super`).
 
-Click on “*Connection Sources*” in the Main Menu _(on the left)_ and copy the connection URL:
+Click on “*Connection Sources*” in the Main Menu _(on the left)_. This screen lists all connections available to the application and their URLs. Copy the URL for the H2 connection to use in H2 Console:
 
 image::images/chapter-5/image-1.webp[align="center"]
+
+The H2 Console is a development-only tool. It is available only when the application runs in the development environment and the signed-in user has the `DEVELOPER` authority (`ROLE_DEVELOPER`).
 
 Click on the User Menu (top-right) and select "*[DEV] H2 Console*":
 

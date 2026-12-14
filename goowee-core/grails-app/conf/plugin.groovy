@@ -1,4 +1,4 @@
-// H2 Console enabled by default (protected by Spring Security, only "superadmin" can access it)
+// H2 Console enabled by default (protected by Spring Security, only "developers" can access it)
 spring.h2.console.enabled = true
 
 // Uses custom table naming
@@ -38,8 +38,8 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
         [pattern: '/**/login', access: ['permitAll']],
         [pattern: '/**/authentication/logout', access: ['permitAll']],
         [pattern: '/**/logout', access: ['permitAll']],
-        [pattern: '/**', access: ['IS_AUTHENTICATED_REMEMBERED']],
         [pattern: '/**/h2-console/**', access: ['ROLE_DEVELOPER']],
+        [pattern: '/**', access: ['IS_AUTHENTICATED_REMEMBERED']],
 
         // Websocket
         [pattern: '/queue/**', access: ['permitAll']],
@@ -56,6 +56,9 @@ grails.plugin.springsecurity.controllerAnnotations.staticRules = [
         [pattern: '/**/pwa/register.js', access: ['permitAll']],
         [pattern: '/**/pwa/service-worker.js', access: ['permitAll']],
 ]
+
+// H2 Console renders pages in frames.
+grails.plugin.springsecurity.headers.frameOptions = 'SAMEORIGIN'
 
 grails.plugin.springsecurity.filterChain.chainMap = [
         [pattern: '/assets/**', filters: 'none'],

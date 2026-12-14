@@ -19,16 +19,37 @@ import goowee.elements.core.Elements
 import goowee.tenant.TenantService
 import goowee.types.CustomType
 import goowee.types.Types
+import grails.core.GrailsApplication
 import grails.gorm.DetachedCriteria
+import grails.gorm.MultiTenant
 
 /**
  * Provides tenant-aware inspection and CRUD operations for GORM domain classes,
  * along with SQL execution against configured data sources.
  */
-class GormExplorerService {
+class DataExplorerService {
 
+    GrailsApplication grailsApplication
     TenantService tenantService
     ConnectionSourceService connectionSourceService
+
+    /**
+     * Returns domain classes enabled for the selected tenant.
+     * The default tenant exposes every registered domain class.
+     *
+     * @param tenantId tenant whose database should be inspected
+     * @return fully qualified domain class names available to the tenant
+     */
+    List<String> getAvailableDomainClassNames(String tenantId) {
+        List<String> domainClassNames = grailsApplication.domainClasses*.fullName
+        if (tenantId == tenantService.defaultTenantId) {
+            return domainClassNames
+        }
+
+        return grailsApplication.domainClasses.findAll { domainClass ->
+            MultiTenant.isAssignableFrom(domainClass.clazz)
+        }*.fullName
+    }
 
     /**
      * Returns the constrained properties of a domain class, excluding properties whose type is a set.

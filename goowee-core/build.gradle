@@ -29,6 +29,7 @@ dependencies {
     runtimeOnly "org.webjars.npm:bootstrap"
 
 // Database drivers
+    runtimeOnly "org.springframework.boot:spring-boot-h2console"
     runtimeOnly "com.h2database:h2:2.5.252"
     runtimeOnly "com.mysql:mysql-connector-j:26.10.0"
     runtimeOnly "org.postgresql:postgresql:42.7.14"

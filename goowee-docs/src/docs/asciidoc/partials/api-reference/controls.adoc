@@ -195,7 +195,7 @@ Displays a list of options to choose from.
 |Name|Type|Default|Description
 
 |`optionsFromRecordset`
-|`List<Map>` or `List<Object>` or `GORM Recordset`
+|`List<Map>` or `List<Object>` or `Grails Data (GORM) Recordset`
 |`null`
 |Options will be set from the recordset
 |`optionsFromList`
@@ -428,7 +428,7 @@ Use this control to manage multiple checkboxes like a `Select` control with mult
 |Name|Type|Default|Description
 
 |`optionsFromRecordset`
-|`List<Map>` or `List<Object>` or `GORM Recordset`
+|`List<Map>` or `List<Object>` or `Grails Data (GORM) Recordset`
 |`null`
 |Options will be set from the recordset.
 |`optionsFromList`

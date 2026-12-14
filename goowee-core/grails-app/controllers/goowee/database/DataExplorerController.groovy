@@ -24,6 +24,7 @@ import goowee.elements.contents.ContentEdit
 import goowee.elements.contents.ContentForm
 import goowee.elements.controls.*
 import goowee.elements.core.Elements
+import goowee.elements.core.Hotkey
 import goowee.elements.style.TextDefault
 import goowee.security.SecurityService
 import goowee.tenant.TenantService
@@ -35,26 +36,38 @@ import java.time.LocalDateTime
 import java.time.LocalTime
 
 @Secured(['ROLE_DEVELOPER'])
-class GormExplorerController implements ElementsController {
+class DataExplorerController implements ElementsController {
 
     SecurityService securityService
     TenantService tenantService
     ConnectionSourceService connectionSourceService
-    GormExplorerService gormExplorerService
+    DataExplorerService dataExplorerService
 
     def index() {
         def c = createContent()
 
-        c.header.nextButton.text = 'gormExplorer.sqlConsole'
+        c.header.nextButton.text = 'dataExplorer.sqlConsole'
         c.header.nextButton.icon = 'fa-pen-to-square'
         c.header.nextButton.action = 'sqlConsole'
+        c.header.nextButton.primary = false
+        c.header.nextButton.hotkey = Hotkey.F12
 
         def resetPagination = false
         String tenantId = params.tenantId ?: controllerSession['tenantId'] ?: securityService.currentUser.tenant.tenantId
-        if (params.tenantId && params.tenantId != controllerSession['tenantId']) resetPagination = true
+        def tenantChanged = params.tenantId && params.tenantId != controllerSession['tenantId']
+        if (tenantChanged) {
+            resetPagination = true
+            controllerSession.remove('domainClass')
+            controllerSession.remove('domainClassName')
+        }
         controllerSession['tenantId'] = tenantId
 
-        String domainClassName = params.domainClassName ?: controllerSession['domainClassName']
+        List<String> availableDomainClassNames = dataExplorerService.getAvailableDomainClassNames(tenantId)
+        String domainClassName = tenantChanged ? null : params.domainClassName ?: controllerSession['domainClassName']
+        if (domainClassName && domainClassName !in availableDomainClassNames) {
+            domainClassName = null
+            controllerSession.remove('domainClass')
+        }
         if (params.domainClassName && params.domainClassName != controllerSession['domainClassName']) resetPagination = true
         controllerSession['domainClassName'] = domainClassName
         Class domainClass
@@ -74,7 +87,7 @@ class GormExplorerController implements ElementsController {
                     keys: ['tenantId'],
                     allowClear: false,
                     defaultValue: tenantId,
-                    onChange: 'index',
+                    onChange: 'onChangeTenant',
                     submit: 'form',
                     cols: 3,
                 )
@@ -91,9 +104,10 @@ class GormExplorerController implements ElementsController {
             addField(
                 class: Select,
                 id: 'domainClassName',
-                optionsFromList: grailsApplication.domainClasses*.fullName,
+                optionsFromList: availableDomainClassNames,
                 defaultValue: domainClassName,
                 renderTextPrefix: false,
+                allowClear: true,
                 search: true,
                 onChange: 'index',
                 submit: 'form',
@@ -105,6 +119,8 @@ class GormExplorerController implements ElementsController {
                 action: 'create',
                 text: TextDefault.CREATE,
                 icon: 'fa-plus',
+                primary: true,
+                hotkey: Hotkey.ENTER,
                 readonly: !domainClassName,
                 cols: 2,
             )
@@ -130,20 +146,33 @@ class GormExplorerController implements ElementsController {
                     )
                 }
 
-                columns = gormExplorerService.getDomainColumns(domainClass)
-                labels = gormExplorerService.getDomainFieldNames(domainClass)
+                columns = dataExplorerService.getDomainColumns(domainClass)
+                labels = dataExplorerService.getDomainFieldNames(domainClass)
                 sortable = [id: 'desc']
 
                 body.eachRow { TableRow row, Map values ->
                 }
             }
 
-            Map records = gormExplorerService.listRecords(tenantId, domainClass, table.filterParams, table.fetchParams)
+            Map records = dataExplorerService.listRecords(tenantId, domainClass, table.filterParams, table.fetchParams)
             table.body = records.records
             table.paginate = records.count
         }
 
         display content: c
+    }
+
+    def onChangeTenant() {
+        String tenantId = params.tenantId
+        List options = Select.optionsFromList(
+            list: dataExplorerService.getAvailableDomainClassNames(tenantId),
+            renderTextPrefix: false,
+        )
+
+        def t = createTransition()
+        t.set('domainClassName', 'options', options)
+        t.setValue('domainClassName', null)
+        display transition: t
     }
 
     private buildForm(String tenantId, Class domainClass, Object obj = null) {
@@ -163,7 +192,7 @@ class GormExplorerController implements ElementsController {
                 readonly: true,
             )
 
-            for (property in gormExplorerService.getDomainProperties(domainClass)) {
+            for (property in dataExplorerService.getDomainProperties(domainClass)) {
                 Class propertyClass = property.value.property.propertyType
                 String propertyName = property.key
 
@@ -238,7 +267,7 @@ class GormExplorerController implements ElementsController {
         Class domainClass = controllerSession['domainClass']
 
         if (!domainClass) {
-            display message: 'gormExplorer.select.table.first'
+            display message: 'dataExplorer.select.table.first'
             return
         }
 
@@ -250,7 +279,7 @@ class GormExplorerController implements ElementsController {
         String tenantId = controllerSession['tenantId']
         Class domainClass = controllerSession['domainClass']
 
-        def obj = gormExplorerService.createRecord(tenantId, domainClass, params)
+        def obj = dataExplorerService.createRecord(tenantId, domainClass, params)
         if (obj.hasErrors()) {
             display errors: obj
             return
@@ -263,7 +292,7 @@ class GormExplorerController implements ElementsController {
         String tenantId = controllerSession['tenantId']
         Class domainClass = controllerSession['domainClass']
 
-        def obj = gormExplorerService.getRecord(tenantId, domainClass, params.id as Serializable)
+        def obj = dataExplorerService.getRecord(tenantId, domainClass, params.id as Serializable)
         def c = buildForm(tenantId, domainClass, obj)
         display content: c, modal: true
     }
@@ -272,7 +301,7 @@ class GormExplorerController implements ElementsController {
         String tenantId = controllerSession['tenantId']
         Class domainClass = controllerSession['domainClass']
 
-        def obj = gormExplorerService.updateRecord(tenantId, domainClass, params.id as Serializable, params)
+        def obj = dataExplorerService.updateRecord(tenantId, domainClass, params.id as Serializable, params)
         if (obj.hasErrors()) {
             display errors: obj
             return
@@ -286,7 +315,7 @@ class GormExplorerController implements ElementsController {
         Class domainClass = controllerSession['domainClass']
 
         try {
-            gormExplorerService.deleteRecord(tenantId, domainClass, params.id as Serializable)
+            dataExplorerService.deleteRecord(tenantId, domainClass, params.id as Serializable)
             display action: 'index'
 
         } catch (e) {
@@ -322,8 +351,8 @@ class GormExplorerController implements ElementsController {
 
     def onExecuteSql() {
         try {
-            gormExplorerService.executeSql(params.connectionSource, params.sql)
-            display message: 'gormExplorer.sql.console.execution.success'
+            dataExplorerService.executeSql(params.connectionSource, params.sql)
+            display message: 'dataExplorer.sql.console.execution.success'
 
         } catch (Exception e) {
             display exception: e

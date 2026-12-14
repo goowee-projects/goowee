@@ -111,7 +111,7 @@ class MovieController implements ElementsController { // <2>
 <3> By convention, name actions that display the interface with a verb or noun. Prefix actions that execute business logic with `on`.
 
 === Domain
-Next, define a simple data model with https://gorm.grails.org/[GORM for Hibernate,window=_blank], then build the user interface on top of it.
+Next, define a simple data model with https://gorm.grails.org/[Grails Data (GORM) for Hibernate,window=_blank], then build the user interface on top of it.
 
 .grails-app/domain/TMovie.groovy
 [source,groovy]
@@ -150,7 +150,7 @@ class TActor implements GormEntity, MultiTenant<TActor> {
 ----
 
 === Service
-Use https://gorm.grails.org/[GORM for Hibernate,window=_blank], Grails' default object-relational mapper, to implement the database operations.
+Use https://gorm.grails.org/[Grails Data (GORM) for Hibernate,window=_blank], Grails' default object-relational mapper, to implement the database operations.
 
 .grails-app/services/MovieService.groovy
 [source,groovy]

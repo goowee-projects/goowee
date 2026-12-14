@@ -268,7 +268,7 @@ class PersonController implements ElementsController {
 
 === Domain
 
-Use https://gorm.grails.org/["GORM, the Grails Object Relational Mapper",window=_blank] to map database tables to domain classes.
+Use https://gorm.grails.org/["Grails Data (GORM), the Grails Object Relational Mapper",window=_blank] to map database tables to domain classes.
 
 In Grails 8, domain properties are nullable by default. Add `nullable: false` to the constraints for required properties; leave optional properties out of the constraints.
 
@@ -297,7 +297,32 @@ Each application has a `DEFAULT` database connection configured in `grails-app/c
 
 . Configure multiple databases for each environment (such as development, test, and production) in `application.yml`. See the https://grails.apache.org/docs/latest/guide/single.html#environments[Grails environment guide,window=_blank].
 
-. Create or edit database connections at runtime in the Goowee interface. Sign in as `super` and select `Application Management -> Connection Sources`.
+. Create or edit database connections at runtime in the Goowee interface. Sign in as `super` and select `Application Management -> Connection Sources`. This screen lists all connections available to the application and their URLs, which you can copy into H2 Console.
++
+Goowee provides these JDBC drivers, listed by their description and driver class:
++
+[cols="1,2",options="header"]
+|===
+|Description |Driver name
+|H2 |`org.h2.Driver`
+|MySQL |`com.mysql.cj.jdbc.Driver`
+|PostgreSQL |`org.postgresql.Driver`
+|Microsoft SQL Server |`com.microsoft.sqlserver.jdbc.SQLServerDriver`
+|Oracle |`oracle.jdbc.OracleDriver`
+|IBM Db2 (AS/400) |`com.ibm.as400.access.AS400JDBCDriver`
+|SAP HANA |`com.sap.db.jdbc.Driver`
+|===
+
+You can add other JDBC drivers by declaring a dependency in the application's `build.gradle`. For example, to connect to DuckDB, add its JDBC driver:
+
+[source,groovy]
+----
+dependencies {
+    runtimeOnly "org.duckdb:duckdb_jdbc:1.3.2.0"
+}
+----
+
+Use the driver class `org.duckdb.DuckDBDriver` when creating the connection source. Select a driver version compatible with your application.
 
 . You can also create database connections programmatically at runtime with `ConnectionSourceService`:
 
@@ -581,8 +606,9 @@ Spring Boot prints the contents of `src/main/resources/banner.txt` when the appl
 The customized banner appears in the application startup logs each time it starts.
 
 == Dev Tools
-The *DEV* entries in the user menu are available only to users who belong to a group with the `ROLE_DEVELOPER` authority. They help inspect and troubleshoot the application:
+The *DEV* entries in the user menu are available only to users who have the `DEVELOPER` authority (`ROLE_DEVELOPER`). In the development environment, every user is created with the `DEVELOPER` role so these tools are available to them. They help inspect and troubleshoot the application:
 
 * *Toggle Logs* enables or disables the client's error and debug logs. When enabled, these messages appear in the browser's developer console. Logs are enabled by default when a tenant is installed in development and disabled in other environments, including production.
 * *Toggle Hints* displays additional information in the interface: component and field types and IDs, required-field markers, hidden form key fields with their names and values, and table key columns. It also prints each request's method, path, and parameters to the server console.
-* *GORM Explorer* lets developers browse the application's GORM domain classes and records at runtime, and create, edit, or delete records. Superadmins can select a tenant; other developers are restricted to their current tenant. The explorer also provides a SQL Console for executing SQL against a connection source. Changes affect the database directly.
+* *Data Explorer* is available in development and production. It lets developers browse the application's Grails Data (GORM) domain classes and records at runtime, and create, edit, or delete records. Superadmins can select a tenant; other developers are restricted to their current tenant. The explorer also provides a SQL Console for executing SQL against a connection source. Changes affect the database directly.
+* *H2 Console* is available only in the development environment. The `Application Management -> Connection Sources` screen lists all connections available to the application and their JDBC URLs; copy the URL for the database you want to inspect into H2 Console. H2 Console can connect to any database whose JDBC driver is on the application's classpath. Add the relevant JDBC driver dependency to connect to other database types.

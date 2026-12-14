@@ -241,7 +241,7 @@ When rejecting values, you can use the following default `ValidationError` messa
 |===
 
 ==== Displaying errors on submitted components
-Pass validation errors to `display(errors: ...)` to show them on submitted components. For one submitted component, use a map whose keys match the field names in the component and whose values are error messages or i18n message keys. You can also pass a `Validateable` or GORM domain instance with an `errors` property.
+Pass validation errors to `display(errors: ...)` to show them on submitted components. For one submitted component, use a map whose keys match the field names in the component and whose values are error messages or i18n message keys. You can also pass a `Validateable` or Grails Data (GORM) domain instance with an `errors` property.
 
 [source,groovy]
 ----
@@ -253,7 +253,7 @@ def onSave() {
 }
 ----
 
-When an event submits multiple components, pass a map keyed by component ID. Each value is either a field-to-message map or a `Validateable` or GORM domain instance with an `errors` property. The event's `submit` property must include each component ID.
+When an event submits multiple components, pass a map keyed by component ID. Each value is either a field-to-message map or a `Validateable` or Grails Data (GORM) domain instance with an `errors` property. The event's `submit` property must include each component ID.
 
 [source,groovy]
 ----

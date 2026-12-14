@@ -55,7 +55,7 @@ class GooweePrintingGrailsPlugin extends Plugin {
     def profiles = ['web']
 
     // URL to the plugin's documentation
-    def documentation = "https://www.goowee.com/docs"
+    def documentation = "https://goowee.org/docs"
 
     // Extra (optional) plugin metadata
 

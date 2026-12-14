@@ -41,6 +41,9 @@ Thumbs.db
 .DS_Store
 target/
 
+### CodeNarc generated reports
+/codenarc/
+
 ### Application Specific
 /app-test/app-test/
 
@@ -48,3 +51,4 @@ target/
 /goowee-docs/docs/
 /goowee-docs-book/docs/
 /goowee-docs-app/docs/
+

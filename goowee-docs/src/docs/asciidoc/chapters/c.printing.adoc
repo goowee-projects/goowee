@@ -4,6 +4,16 @@
 Goowee provides document generation from DOCX templates and can send print
 jobs to printers managed by the Goowee Print Agent.
 
+To manage printers or use `DocumentGeneratorService`, include the Goowee
+Printing plugin in the application's `build.gradle`:
+
+[source,groovy,subs="attributes,normal"]
+----
+dependencies {
+    implementation "org.goowee:goowee-printing:{goowee-version}"
+}
+----
+
 [[document-generator]]
 === Document Generator
 

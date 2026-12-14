@@ -16,7 +16,6 @@ package goowee.application
 
 import goowee.elements.PageService
 import goowee.elements.pages.ShellService
-import goowee.printing.PrintingService
 import goowee.security.AuthenticationProviderService
 import goowee.security.CryptoService
 import goowee.security.SecurityService
@@ -39,7 +38,6 @@ class BootStrap {
     AuthenticationProviderService authenticationProviderService
     CryptoService cryptoService
     TenantPropertyService tenantPropertyService
-    PrintingService printingService
     PageService pageService
     ShellService shellService
 
@@ -56,7 +54,6 @@ class BootStrap {
             securityService.tenantInstall()
             cryptoService.tenantInstall()
             tenantPropertyService.tenantInstall()
-            printingService.tenantInstall()
             pageService.tenantInstall()
             shellService.tenantInstall()
         }
@@ -73,7 +70,6 @@ class BootStrap {
         }
 
         gooweeApplication.afterInit {
-            printingService.registerFeature()
             applicationPropertyService.validateAll()
             securityService.registerFeatures()
         }

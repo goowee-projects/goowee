@@ -1,20 +1,28 @@
 /*
- * Copyright 2026 the original author or authors.
- * Licensed under the Apache License, Version 2.0 (the "License");
- * you may not use this file except in compliance with the License.
- * You may obtain a copy of the License at
- * http://www.apache.org/licenses/LICENSE-2.0
- * Unless required by applicable law or agreed to in writing, software
- * distributed under the License is distributed on an "AS IS" BASIS,
- * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
- * See the License for the specific language governing permissions and
- * limitations under the License.
+ * Licensed to the Apache Software Foundation (ASF) under one
+ * or more contributor license agreements.  See the NOTICE file
+ * distributed with this work for additional information
+ * regarding copyright ownership. The ASF licenses this file
+ * to you under the Apache License, Version 2.0 (the
+ * "License"); you may not use this file except in compliance
+ * with the License. You may obtain a copy of the License at
+ *
+ *   http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing,
+ * software distributed under the License is distributed on an
+ * "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ * KIND, either express or implied.  See the License for the
+ * specific language governing permissions and limitations
+ * under the License.
  */
 package goowee.printing
 
-import goowee.commons.utils.FileUtils
 import goowee.commons.utils.ExportUtils
+import goowee.commons.utils.FileUtils
+import goowee.commons.utils.PDFBoxUtils
 import goowee.elements.LinkGeneratorAware
+
 import goowee.tenant.TenantService
 import grails.gorm.DetachedCriteria
 import grails.gorm.multitenancy.CurrentTenant
@@ -22,18 +30,17 @@ import grails.gorm.transactions.Transactional
 import groovy.contracts.Requires
 import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
+import groovy.util.logging.Slf4j
 import org.apache.pdfbox.pdmodel.PDDocument
 import org.apache.pdfbox.pdmodel.PDPage
 import org.apache.pdfbox.pdmodel.PDPageContentStream
 import org.apache.pdfbox.pdmodel.common.PDRectangle
-import org.apache.pdfbox.pdmodel.font.PDType1Font
-import org.apache.pdfbox.pdmodel.graphics.image.PDImageXObject
 
 import java.awt.*
 import java.util.List
 
+@Slf4j
 @CurrentTenant
-@Transactional
 @CompileStatic
 class PrintingPrintService implements LinkGeneratorAware {
 
@@ -45,7 +52,9 @@ class PrintingPrintService implements LinkGeneratorAware {
             return
 
         String filename = template + FileUtils.getFilenameTimestamp('YYYYMMddHHmmss') + '.csv'
-        ExportUtils.toCsv(printQueueDirectory + filename, recordset, columns, [:], exporter)
+        ExportUtils.toCsv(tenantPrintQueueDirectory + filename, recordset, columns, [:]) { Map record ->
+            exporter.call(record)
+        }
 
         create(
                 failOnError: true,
@@ -60,9 +69,9 @@ class PrintingPrintService implements LinkGeneratorAware {
 
     void printPdf(Serializable printerId, String pathname, Integer quantity = 1, Boolean moveToPrintQueue = true) {
         if (moveToPrintQueue) {
-            FileUtils.moveFileToDirectory(pathname, printQueueDirectory)
+            FileUtils.moveFileToDirectory(pathname, tenantPrintQueueDirectory)
         } else {
-            FileUtils.copyFileToDirectory(pathname, printQueueDirectory)
+            FileUtils.copyFileToDirectory(pathname, tenantPrintQueueDirectory)
         }
 
         String filename = FileUtils.stripFilename(pathname)
@@ -111,11 +120,11 @@ class PrintingPrintService implements LinkGeneratorAware {
         return printerList
     }
 
-    // Compila dinamicamente perché i calcoli non sono tipati bene e in statico si rompe
+    // THis is here because the computation uses wrong typing, to be fixed
     @CompileDynamic
     String printTestPage(Serializable printerId, Boolean print = true) {
         String filename = "test-page-${FileUtils.getFilenameTimestamp('yyMMddHHmmss')}.pdf"
-        String pathname = printQueueDirectory + filename
+        String pathname = tenantPrintQueueDirectory + filename
 
         TPrintingPrinter printer = printingPrinterService.get(printerId)
         PDDocument doc = new PDDocument()
@@ -128,7 +137,7 @@ class PrintingPrintService implements LinkGeneratorAware {
         Float width = page.mediaBox.width
         Float height = page.mediaBox.height
 
-        Float mmRect = mmToPt(2f)
+        Float mmRect = PDFBoxUtils.mmToPt(2)
         Float xRect = width - mmRect as Float
         Float yRect = height - mmRect as Float
         stream.addRect(0, 0, mmRect, mmRect)
@@ -136,7 +145,7 @@ class PrintingPrintService implements LinkGeneratorAware {
         stream.addRect(xRect, yRect, mmRect, mmRect)
         stream.addRect(xRect, 0, mmRect, mmRect)
 
-        Float mmLine = mmToPt(1f)
+        Float mmLine = PDFBoxUtils.mmToPt(1)
         Float xLine = width - mmLine as Float
         Float yLine = height - mmLine as Float
         stream.addRect(0, 0, mmLine, height)
@@ -162,9 +171,9 @@ class PrintingPrintService implements LinkGeneratorAware {
         Float margin1 = 10 / cs as Float
         Float margin2 = 25 / cs as Float
         Float margin3 = 40 / cs as Float
-        writeCentered stream, doc, 'Test Page', size1, margin1
-        imageCentered stream, doc, tenantService.publicDir + 'brand/avatar.png', size2, size2, margin2
-        writeCentered stream, doc, 'goowee.org', size2, margin3
+        PDFBoxUtils.writeCentered stream, doc, 'Test Page', size1, margin1
+        PDFBoxUtils.imageCentered stream, doc, tenantService.publicDir + 'brand/appicon.png', size2, size2, margin2
+        PDFBoxUtils.writeCentered stream, doc, 'www.goowee.com', size2, margin3
 
         stream.close()
         doc.save(pathname)
@@ -194,39 +203,9 @@ class PrintingPrintService implements LinkGeneratorAware {
                 height = printer.height
             }
         }
-        PDPage page = new PDPage(new PDRectangle(mmToPt(width), mmToPt(height)))
+        PDPage page = new PDPage(new PDRectangle(PDFBoxUtils.mmToPt(width), PDFBoxUtils.mmToPt(height)))
         if (rotation) page.setRotation(rotation)
         return page
-    }
-
-    private static Float mmToPt(Float mm) {
-        return (mm * (72.0f / 25.4f)) as Float
-    }
-
-    private static void writeCentered(PDPageContentStream stream, PDDocument doc, String text, Float fontSize, Float marginTop) {
-        PDRectangle mediaBox = doc.getPage(0).mediaBox
-        PDType1Font font = PDType1Font.HELVETICA_BOLD
-        Float titleWidth = font.getStringWidth(text) / 1000 * fontSize as Float
-        Float titleHeight = font.fontDescriptor.fontBoundingBox.height / 1000 * fontSize as Float
-        Float x = (mediaBox.width - titleWidth) / 2 as Float
-        Float y = mediaBox.height - mmToPt(marginTop) - titleHeight as Float
-
-        stream.beginText()
-        stream.setFont(font, fontSize)
-        stream.newLineAtOffset(x, y)
-        stream.showText(text)
-        stream.endText()
-    }
-
-    private static void imageCentered(PDPageContentStream stream, PDDocument doc, String imagePath, Float width, Float height, Float marginTop) {
-        PDRectangle mediaBox = doc.getPage(0).mediaBox
-        Float widthInPoints = mmToPt(width)
-        Float heightInPoints = mmToPt(height)
-        Float x = (mediaBox.width - widthInPoints) / 2 as Float
-        Float y = mediaBox.height - mmToPt(marginTop) - heightInPoints as Float
-        PDImageXObject image = PDImageXObject.createFromFile(imagePath, doc)
-
-        stream.drawImage(image, x, y, widthInPoints, heightInPoints)
     }
 
     @CompileDynamic
@@ -236,7 +215,7 @@ class PrintingPrintService implements LinkGeneratorAware {
         return Math.round(30.4 / Math.pow(x, 0.638) * 2.8 * 10) / 10
     }
 
-    String getPrintQueueDirectory() {
+    String getTenantPrintQueueDirectory() {
         return tenantService.getPublicDir() + 'print/'
     }
 
@@ -245,7 +224,7 @@ class PrintingPrintService implements LinkGeneratorAware {
      */
     @Deprecated
     String getPrintDirectory() {
-        return getPrintQueueDirectory()
+        return getTenantPrintQueueDirectory()
     }
 
     @CompileDynamic
@@ -282,6 +261,7 @@ class PrintingPrintService implements LinkGeneratorAware {
         return query.count()
     }
 
+    @Transactional
     TPrintingPrint create(Map args = [:]) {
         if (args.failOnError == null) args.failOnError = false
 
@@ -290,6 +270,7 @@ class PrintingPrintService implements LinkGeneratorAware {
         return obj
     }
 
+    @Transactional
     @CompileDynamic
     @Requires({ args.id })
     TPrintingPrint update(Map args = [:]) {
@@ -302,9 +283,10 @@ class PrintingPrintService implements LinkGeneratorAware {
         return obj
     }
 
+    @Transactional
     void delete(Serializable id) {
         TPrintingPrint obj = get(id)
-        FileUtils.deleteFile(printQueueDirectory + obj.filename)
+        FileUtils.deleteFile(tenantPrintQueueDirectory + obj.filename)
         obj.delete(flush: true)
     }
 

@@ -6,6 +6,7 @@ rootProject.name = projectName
 
 include "goowee-commons"
 include "goowee-core"
+include "goowee-printing"
 include "goowee-plugin-example"
 
 include "goowee-docs"

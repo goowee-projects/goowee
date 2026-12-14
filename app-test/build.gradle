@@ -12,6 +12,7 @@ repositories {
 
 dependencies {
     implementation project(":goowee-core")
+    implementation project(":goowee-printing")
     implementation project(":goowee-plugin-example")
 
     // Spring Boot DevTools may cause performance slowdowns or compatibility issues on larger applications

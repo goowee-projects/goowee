@@ -15,6 +15,7 @@
 package goowee.elements.components
 
 import goowee.elements.core.Component
+import goowee.elements.core.Hotkey
 import goowee.elements.style.TextDefault
 import groovy.transform.CompileStatic
 
@@ -125,7 +126,7 @@ class Header extends Component {
 
     /**
      * Adds a close button to this header, defaulting to {@code action: "onClose"} and
-     * icon {@code "fa-times"} with an empty label. Delegates to {@link #addBackButton(Map)}.
+     * icon {@code "fa-times"} and empty label. Delegates to {@link #addBackButton(Map)}.
      *
      * @param args optional overrides forwarded to {@link #addBackButton(Map)}
      * @return the {@code backButton} instance
@@ -172,6 +173,7 @@ class Header extends Component {
 
         args.text = (args.text == null) ? TextDefault.BACK : args.text
         args.icon = (args.icon == null) ? 'fa-angle-left' : args.icon
+        args.hotkey = args.hotkey ?: Hotkey.BACKSPACE
         if (args.group) nextButton.group = args.group
 
         backButton = createControl(args + [

@@ -19,8 +19,8 @@ import groovy.transform.CompileStatic
 /**
  * Hotkeys supported by {@link goowee.elements.components.Link}.
  * <p>
- * Every hotkey must be used with {@code Command} on macOS or {@code AltGr}
- * on Windows and Linux. The {@code Shift} modifier maps F1–F12 to F13–F24.
+ * Every hotkey is used with {@code Command} on macOS or {@code AltGr} on
+ * Windows and Linux. The {@code Shift} modifier maps F1–F12 to F13–F24.
  * On Windows and Linux, {@code Ctrl} or {@code Alt} alone does not activate
  * hotkeys. The {@code Fn} key alone does not activate hotkeys.
  * </p>
@@ -78,6 +78,8 @@ enum Hotkey {
     F23('F23'),
     /** Function key F24, also activated by the platform modifier + Shift + F12. */
     F24('F24'),
+    /** Backspace. */
+    BACKSPACE('Backspace'),
     /** Enter, used with a standard modifier key. */
     ENTER('Enter')
 

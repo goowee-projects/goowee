@@ -41,7 +41,6 @@ class PageModal extends Component {
         PageModal.$self.off('shown.bs.modal').on('shown.bs.modal', PageModal.onShown);
         PageModal.$self.off('hidden.bs.modal').on('hidden.bs.modal', PageModal.onHidden);
         PageModal.$self.off('hide.bs.modal').on('hide.bs.modal', PageModal.onHide);
-        PageModal.$self.off('keydown').on('keydown', PageModal.onKeyDown);
         $closeButton.off('click').on('click', PageModal.onClose);
     }
 
@@ -57,6 +56,11 @@ class PageModal extends Component {
 
     static onHide(event) {
         document.activeElement.blur();
+        if (PageModal.isActive) {
+            Page.reinitializeContent(PageContent.$self, false, true);
+            PageModal.isActive = false;
+            PageModal.isShowRequested = false;
+        }
     }
 
     static onHidden(event) {
@@ -76,18 +80,6 @@ class PageModal extends Component {
 
     static onScroll(event) {
         //no-op
-    }
-
-    static onKeyDown(event) {
-        if (!PageModal.hasCloseButton) {
-            // The dialog cannot be closed with the ESC key
-            // if the close button is not present
-            return;
-        }
-
-        if (event.key == 'Escape') {
-            PageModal.onClose(event);
-        }
     }
 
     static renderContent($content, componentEvent) {

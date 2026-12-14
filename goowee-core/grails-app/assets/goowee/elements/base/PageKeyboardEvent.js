@@ -16,6 +16,10 @@ class PageKeyboardEvent extends Component {
 
     static get $self() { return $('#page-keyboard-event') }
 
+    static getActiveContent() {
+        return PageModal.isActive ? PageModal.$self : PageContent.$self;
+    }
+
     static finalize($element, $root) {
         PageKeyboardEvent.initializeKeyboardEvents();
     }
@@ -38,7 +42,11 @@ class PageKeyboardEvent extends Component {
 
         PageKeyboardEvent.hotkeys.clear();
         $('.component-link[data-21-hotkey-active]').removeAttr('data-21-hotkey-active');
-        $('.component-link[data-21-hotkey]:visible').each(function () {
+        let $activeContent = PageKeyboardEvent.getActiveContent();
+        let $hotkeyLinks = $activeContent
+            ? $activeContent.find('.component-link[data-21-hotkey]:visible')
+            : $('.component-link[data-21-hotkey]:visible');
+        $hotkeyLinks.each(function () {
             PageKeyboardEvent.registerHotkey($(this));
         });
 
@@ -318,6 +326,12 @@ class PageKeyboardEvent extends Component {
         }
 
         if (!document.documentElement.contains(element)) {
+            PageKeyboardEvent.hotkeys.delete(hotkey);
+            return false;
+        }
+
+        let $activeContent = PageKeyboardEvent.getActiveContent();
+        if ($activeContent && (!$activeContent.length || !$activeContent[0].contains(element))) {
             PageKeyboardEvent.hotkeys.delete(hotkey);
             return false;
         }

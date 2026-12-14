@@ -40,6 +40,13 @@
     pointer-events: none;
 }
 
+.component-link[data-21-hotkey-active][data-21-hotkey-label="Backspace"]::after {
+    content: "\f55a";
+    display: none;
+    font-family: "Font Awesome 7 Free";
+    font-weight: 900;
+}
+
 body.hotkeys-visible .component-link[data-21-hotkey-active]:not([disabled])::after {
     display: block;
 }

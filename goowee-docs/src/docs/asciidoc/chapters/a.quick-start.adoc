@@ -81,7 +81,7 @@ image::images/basisc-content-modal.png[Modal Content]
 
 ==== Hotkeys
 
-Any `Link` or `Button` can have a keyboard shortcut assigned through its `hotkey` property, using a value from the `Hotkey` class, such as `Hotkey.F12` or `Hotkey.ENTER`. Press it with `Command` on macOS or `AltGr` on Windows and Linux; holding the modifier displays the available hotkey hints.
+Any `Link` or `Button` can have a keyboard shortcut assigned through its `hotkey` property, using a value from the `Hotkey` class, such as `Hotkey.F12`, `Hotkey.ENTER`, or `Hotkey.BACKSPACE`. Press it with `Command` on macOS or `AltGr` on Windows and Linux. Holding the modifier displays the available hotkey hints.
 
 image::images/basics-hotkeys.png[Keyboard shortcuts displayed on buttons]
 

@@ -24,7 +24,6 @@ import goowee.security.SecurityService
 import goowee.tenant.TenantPropertyService
 import goowee.tenant.TenantService
 import goowee.types.QuantityService
-import goowee.utils.EnvUtils
 import grails.web.servlet.mvc.GrailsHttpSession
 import jakarta.servlet.ServletContext
 
@@ -142,7 +141,7 @@ class BootStrap {
                 groups: ['DEVELOPERS', 'PROJECT MANAGER'],
             )
 
-            FileUtils.createDirectory(tenantService.publicDir + 'upload')
+            FileUtils.createDirectory(tenantService.currentTenantPublicDir + 'upload')
 
             quantityService.enableUnitLength(['KM', 'M'])
 

@@ -21,6 +21,9 @@ import grails.gorm.multitenancy.CurrentTenant
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
+import java.nio.file.Files
+import java.nio.file.Paths
+
 /**
  * Manages the tenant-specific AES key and uses it to encrypt and decrypt values.
  *
@@ -35,23 +38,35 @@ class CryptoService {
     TenantService tenantService
 
     /**
-     * Generates and stores an AES key for the current tenant.
+     * Creates the tenant's AES key during installation, or loads its existing key without replacing it.
      */
-    @CurrentTenant
-    void tenantInstall() {
-        String tenantId = tenantService.currentTenantId
-        byte[] password = CryptoUtils.generateAESKey()
-        CryptoUtils.saveAESKey(password, tenantAESKeyPathname)
-        gooweeApplication.setAttribute(getTenantAESKeyAttributeName(tenantId), password)
+    void tenantInstall(String tenantId) {
+        String pathname = getTenantAESKeyPathname(tenantId)
+        String attributeName = getTenantAESKeyAttributeName(tenantId)
+        if (Files.notExists(Paths.get(pathname))) {
+            byte[] password = CryptoUtils.generateAESKey()
+            CryptoUtils.saveAESKey(password, pathname)
+            log.info "Generated AES key for tenant '${tenantId}' at '${pathname}'"
+            gooweeApplication.setAttribute(attributeName, password)
+            return
+        }
+
+        byte[] password = CryptoUtils.loadAESKey(pathname)
+        if (password == null) {
+            throw new IllegalStateException("Unable to load AES key for tenant '${tenantId}' from '${pathname}'")
+        }
+        gooweeApplication.setAttribute(attributeName, password)
     }
 
     /**
-     * Loads the current tenant's persisted AES key into the application attributes.
+     * Loads the tenant's persisted AES key during initialization.
      */
-    @CurrentTenant
-    void tenantInit() {
-        String tenantId = tenantService.currentTenantId
-        byte[] password = CryptoUtils.loadAESKey(tenantAESKeyPathname)
+    void tenantInit(String tenantId) {
+        String pathname = getTenantAESKeyPathname(tenantId)
+        byte[] password = CryptoUtils.loadAESKey(pathname)
+        if (password == null) {
+            throw new IllegalStateException("Unable to load AES key for tenant '${tenantId}' from '${pathname}'")
+        }
         gooweeApplication.setAttribute(getTenantAESKeyAttributeName(tenantId), password)
     }
 
@@ -84,7 +99,11 @@ class CryptoService {
      */
     @CurrentTenant
     byte[] getTenantAESKey() {
-        return gooweeApplication.getAttribute(getTenantAESKeyAttributeName(tenantService.currentTenantId)) as byte[]
+        byte[] password = gooweeApplication.getAttribute(getTenantAESKeyAttributeName(tenantService.currentTenantId)) as byte[]
+        if (password == null) {
+            throw new IllegalStateException("AES key is not initialized for tenant '${tenantService.currentTenantId}'")
+        }
+        return password
     }
 
     /**
@@ -92,8 +111,8 @@ class CryptoService {
      *
      * @return AES key file path
      */
-    private String getTenantAESKeyPathname() {
-        return tenantService.privateDir + gooweeApplication.applicationName + '.key'
+    private String getTenantAESKeyPathname(String tenantId) {
+        return tenantService.getTenantPrivateDir(tenantId) + gooweeApplication.applicationName + '.key'
     }
 
     /**

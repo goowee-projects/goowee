@@ -26,6 +26,7 @@ import goowee.security.TUser
 import goowee.security.TUserRoleGroup
 import goowee.utils.ResourceUtils
 import grails.gorm.DetachedCriteria
+import grails.gorm.multitenancy.CurrentTenant
 import grails.gorm.multitenancy.Tenants
 import grails.gorm.multitenancy.WithoutTenant
 import grails.gorm.transactions.Transactional
@@ -36,6 +37,7 @@ import groovy.util.logging.Slf4j
 import jakarta.servlet.http.HttpServletRequest
 import org.grails.datastore.mapping.core.connections.ConnectionSource
 import org.grails.datastore.mapping.multitenancy.exceptions.TenantException
+import org.springframework.transaction.annotation.Propagation
 
 /**
  * Creates and manages tenants, resolves tenant context, and runs tenant lifecycle operations.
@@ -44,6 +46,7 @@ import org.grails.datastore.mapping.multitenancy.exceptions.TenantException
  */
 
 @Slf4j
+@WithoutTenant
 @CompileStatic
 class TenantService {
 
@@ -54,6 +57,7 @@ class TenantService {
     /**
      * Creates the default tenant using the application's default connection source.
      */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     void install() {
         create(
             tenantId: defaultTenantId,
@@ -69,7 +73,8 @@ class TenantService {
      *
      * @return current tenant's private directory
      */
-    String getPrivateDir() {
+    @CurrentTenant
+    String getCurrentTenantPrivateDir() {
         String tenantIdUpper = currentTenantId.toUpperCase()
         return applicationPropertyService.getDirectory(tenantIdUpper + '_TENANT_PRIVATE_DIR')
     }
@@ -79,7 +84,8 @@ class TenantService {
      *
      * @return current tenant's public directory
      */
-    String getPublicDir() {
+    @CurrentTenant
+    String getCurrentTenantPublicDir() {
         String tenantIdUpper = currentTenantId.toUpperCase()
         return applicationPropertyService.getDirectory(tenantIdUpper + '_TENANT_PUBLIC_DIR')
     }
@@ -90,7 +96,7 @@ class TenantService {
      * @param tenantId tenant identifier
      * @return tenant's private directory
      */
-    String getPrivateDir(String tenantId) {
+    String getTenantPrivateDir(String tenantId) {
         String tenantIdUpper = tenantId.toUpperCase()
         return applicationPropertyService.getDirectory(tenantIdUpper + '_TENANT_PRIVATE_DIR')
     }
@@ -101,7 +107,7 @@ class TenantService {
      * @param tenantId tenant identifier
      * @return tenant's public directory
      */
-    String getPublicDir(String tenantId) {
+    String getTenantPublicDir(String tenantId) {
         String tenantIdUpper = tenantId.toUpperCase()
         return applicationPropertyService.getDirectory(tenantIdUpper + '_TENANT_PUBLIC_DIR')
     }
@@ -184,7 +190,6 @@ class TenantService {
      * @param id tenant record identifier
      * @return matching tenant, or {@code null} if none exists
      */
-    @Transactional
     TTenant get(Serializable id) {
         return TTenant.get(id) as TTenant
     }
@@ -196,7 +201,6 @@ class TenantService {
      * @return matching tenant, or {@code null} if none exists
      */
     @CompileDynamic
-    @WithoutTenant
     TTenant getByTenantId(String tenantId) {
         return TTenant.findByTenantId(tenantId)
     }
@@ -208,7 +212,6 @@ class TenantService {
      * @return matching tenant, or {@code null} if none exists
      */
     @CompileDynamic
-    @WithoutTenant
     TTenant getByHost(String host) {
         return TTenant.findByHost(host)
     }
@@ -220,7 +223,6 @@ class TenantService {
      * @return matching tenant ID, or {@code null} if the host is missing or unknown
      */
     @CompileDynamic
-    @WithoutTenant
     String getTenantIdByRequest(HttpServletRequest request) {
         return getByRequest(request)?.tenantId
     }
@@ -232,7 +234,6 @@ class TenantService {
      * @return matching tenant, or {@code null} if the host is missing or unknown
      */
     @CompileDynamic
-    @WithoutTenant
     TTenant getByRequest(HttpServletRequest request) {
         String host = request?.getHeader('host')
         return host ? getByHost(host) : null
@@ -261,7 +262,6 @@ class TenantService {
      * @param fetchParams GORM list options, including optional sorting and pagination
      * @return matching tenants
      */
-    @Transactional
     List<TTenant> list(Map filterParams = [:], Map fetchParams = [:]) {
         if (!fetchParams.sort) fetchParams.sort = [dateCreated: 'asc']
         def query = buildQuery(filterParams)
@@ -274,7 +274,6 @@ class TenantService {
      * @param filters tenant filters
      * @return number of matching tenants
      */
-    @Transactional
     Number count(Map filters = [:]) {
         def query = buildQuery(filters)
         return query.count()
@@ -287,9 +286,14 @@ class TenantService {
      * @param args tenant and connection source properties; {@code deletable} defaults to {@code true}
      * @return created tenant, including validation errors if creation fails
      */
-    @WithoutTenant
     @Transactional
     TTenant create(Map args) {
+        String tenantId = args.tenantId as String
+        TTenant existingTenant = tenantId ? getByTenantId(tenantId) : null
+        if (existingTenant) {
+            return existingTenant
+        }
+
         if (args.deletable == null) args.deletable = true
 
         TTenant obj = new TTenant(args)
@@ -383,7 +387,6 @@ class TenantService {
      * @param args tenant ID and fields to update; {@code failOnError} defaults to {@code false}
      * @return updated tenant
      */
-    @WithoutTenant
     @Transactional
     @CompileDynamic
     @Requires({ args.id })
@@ -401,7 +404,6 @@ class TenantService {
      *
      * @param id tenant record identifier
      */
-    @WithoutTenant
     @Transactional
     @CompileDynamic
     void delete(Serializable id) {
@@ -419,7 +421,6 @@ class TenantService {
      *
      * @param tenant tenant whose users and groups should be removed
      */
-    @WithoutTenant
     @Transactional
     @CompileDynamic
     private void deleteTenantUsersAndGroups(TTenant tenant) {

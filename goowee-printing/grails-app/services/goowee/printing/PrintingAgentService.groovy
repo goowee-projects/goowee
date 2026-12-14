@@ -28,11 +28,10 @@ import grails.gorm.transactions.Transactional
 import groovy.contracts.Requires
 import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
-import groovy.util.logging.Slf4j
+import org.springframework.transaction.annotation.Propagation
 
 import java.time.LocalDateTime
 
-@Slf4j
 @CurrentTenant
 @CompileStatic
 class PrintingAgentService {
@@ -51,7 +50,7 @@ class PrintingAgentService {
             String search = filterParams.find.replaceAll('\\*', '%')
             query = query.where {
                 true
-                        || name =~ "%${search}%"
+                    || name =~ "%${search}%"
             }
         }
 
@@ -104,8 +103,11 @@ class PrintingAgentService {
         obj.save(flush: true, failOnError: args.failOnError)
 
         if (!obj.hasErrors()) {
-            String username = "${tenantService.currentTenantId.toLowerCase()}/printAgent${obj.id}"
-            TUser printingAgentUser = securityService.createSystemUser(username: username)
+            String username = "printAgent${obj.id}"
+            TUser printingAgentUser = securityService.createSystemUser(
+                tenantId: tenantService.currentTenantId,
+                username: username,
+            )
             obj.username = printingAgentUser.username
             obj.save(flush: true, failOnError: args.failOnError)
         }
@@ -126,19 +128,32 @@ class PrintingAgentService {
         return obj
     }
 
-    @Transactional
     void delete(Serializable id) {
-        TPrintingAgent printingAgent = get(id)
-        TUser printingAgentUser = securityService.getUserByUsername(printingAgent.username)
+        TPrintingAgent printingAgent = deleteAgent(id)
+        if (!printingAgent) {
+            return
+        }
 
-        printingAgent.delete(flush: true)
-        securityService.deleteUser(printingAgentUser.username)
+        TUser printingAgentUser = securityService.getUserByUsername(printingAgent.username)
+        if (printingAgentUser) {
+            securityService.deleteUser(printingAgentUser.id)
+        }
+    }
+
+    @Transactional
+    private TPrintingAgent deleteAgent(Serializable id) {
+        TPrintingAgent agent = get(id)
+        if (agent) {
+            agent.delete(flush: true)
+        }
+
+        return agent
     }
 
     void synchronize(Serializable printingAgentId, Boolean reset = false) {
         update(
-                id: printingAgentId,
-                dateAcknowledged: reset ? null : LocalDateTime.now()
+            id: printingAgentId,
+            dateAcknowledged: reset ? null : LocalDateTime.now()
         )
     }
 }

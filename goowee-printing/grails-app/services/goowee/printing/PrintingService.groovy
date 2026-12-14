@@ -27,14 +27,14 @@ import groovy.util.logging.Slf4j
 
 @Slf4j
 @CurrentTenant
-class PrintingInitService implements LinkGeneratorAware {
+class PrintingService implements LinkGeneratorAware {
 
     GooweeApplication gooweeApplication
     SecurityService securityService
     PrintingPrintService printingPrintService
 
     void tenantInstall() {
-        securityService.createAuthority('ROLE_PRINTING')
+        securityService.createAuthority('ROLE_PRINT_MANAGER')
         FileUtils.createDirectory(printingPrintService.tenantPrintQueueDirectory)
     }
 
@@ -44,14 +44,14 @@ class PrintingInitService implements LinkGeneratorAware {
 
         gooweeApplication.registerFeature(
                 controller: 'printing',
-                icon: 'fa-print',
-                authorities: ['ROLE_PRINTING'],
+                authorities: ['ROLE_PRINT_MANAGER'],
+                order: 8999999,
         )
         gooweeApplication.registerFeature(
                 parent: 'printing',
                 controller: 'printingPrinter',
                 icon: 'fa-print',
-                authorities: ['ROLE_PRINTING'],
+                authorities: ['ROLE_PRINT_MANAGER'],
         )
     }
 }

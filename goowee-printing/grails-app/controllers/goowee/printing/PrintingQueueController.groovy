@@ -30,7 +30,7 @@ import goowee.tenant.TenantService
 import grails.converters.JSON
 import grails.plugin.springsecurity.annotation.Secured
 
-@Secured(['ROLE_PRINTING'])
+@Secured(['ROLE_PRINT_MANAGER'])
 class PrintingQueueController implements ElementsController {
 
     TenantService tenantService
@@ -226,7 +226,7 @@ class PrintingQueueController implements ElementsController {
         }
 
         String tenantId = user.tenant.tenantId
-        String root = tenantService.getPublicDir(tenantId)
+        String root = tenantService.getTenantPublicDir(tenantId)
         String pathname = params.pathname
         String resource =  root + pathname
 

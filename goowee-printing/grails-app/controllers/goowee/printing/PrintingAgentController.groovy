@@ -28,7 +28,7 @@ import goowee.elements.style.TextDefault
 import goowee.security.SecurityService
 import grails.plugin.springsecurity.annotation.Secured
 
-@Secured(['ROLE_PRINTING'])
+@Secured(['ROLE_PRINT_MANAGER'])
 class PrintingAgentController implements ElementsController {
 
     SecurityService securityService

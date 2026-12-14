@@ -1,7 +1,7 @@
-## Grails 6.1.2 Documentation
+## Grails 8.0.1 Documentation
 
-- [User Guide](https://docs.grails.org/6.1.2/guide/index.html)
-- [API Reference](https://docs.grails.org/6.1.2/api/index.html)
+- [User Guide](https://docs.grails.org/8.0.1/guide/index.html)
+- [API Reference](https://docs.grails.org/8.0.1/api/index.html)
 - [Grails Guides](https://guides.grails.org/index.html)
 ---
 

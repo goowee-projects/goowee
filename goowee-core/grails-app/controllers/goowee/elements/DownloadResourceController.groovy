@@ -53,7 +53,7 @@ class DownloadResourceController implements ElementsController {
     @Secured(['permitAll'])
     def tenant() {
         String tenantId = params.tenantId
-        String root = tenantService.getPublicDir(tenantId)
+        String root = tenantService.getTenantPublicDir(tenantId)
         String pathname = params.pathname
         String resource = root + pathname
 
@@ -68,7 +68,7 @@ class DownloadResourceController implements ElementsController {
 
     @CurrentTenant
     def currentTenant() {
-        String root = tenantService.publicDir
+        String root = tenantService.currentTenantPublicDir
         String pathname = params.pathname
         String resource = root + pathname
 

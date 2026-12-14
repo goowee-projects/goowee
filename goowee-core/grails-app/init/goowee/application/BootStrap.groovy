@@ -34,9 +34,9 @@ class BootStrap {
 
 //    GroovyPagesTemplateEngine groovyPagesTemplateEngine
     GooweeApplication gooweeApplication
-    SecurityService securityService
-    AuthenticationProviderService authenticationProviderService
     CryptoService cryptoService
+    AuthenticationProviderService authenticationProviderService
+    SecurityService securityService
     TenantPropertyService tenantPropertyService
     PageService pageService
     ShellService shellService
@@ -50,9 +50,9 @@ class BootStrap {
         }
 
         gooweeApplication.onPluginTenantInstall { String tenantId ->
+            cryptoService.tenantInstall(tenantId)
             authenticationProviderService.tenantInstall(tenantId)
             securityService.tenantInstall()
-            cryptoService.tenantInstall()
             tenantPropertyService.tenantInstall()
             pageService.tenantInstall()
             shellService.tenantInstall()
@@ -75,7 +75,7 @@ class BootStrap {
         }
 
         gooweeApplication.beforeTenantInit { String tenantId ->
-            cryptoService.tenantInit()
+            cryptoService.tenantInit(tenantId)
         }
 
         gooweeApplication.afterTenantInit { String tenantId ->

@@ -20,9 +20,11 @@ package goowee
 
 
 import grails.plugins.Plugin
-import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
+import org.springframework.beans.factory.BeanRegistrar
+import org.springframework.beans.factory.BeanRegistry
+import org.springframework.core.env.Environment
 import org.springframework.scheduling.annotation.EnableScheduling
 
 /**
@@ -40,7 +42,7 @@ class GooweePrintingGrailsPlugin extends Plugin {
     ]
 
     // the version or versions of Grails the plugin is designed for
-    def grailsVersion = "7.0.0 > *"
+    def grailsVersion = "8.0.1 > *"
     // resources that are excluded from plugin packaging
     def pluginExcludes = [
         "grails-app/views/error.gsp"
@@ -72,9 +74,11 @@ class GooweePrintingGrailsPlugin extends Plugin {
     // Online location of the plugin's browseable source code.
 //    def scm = [ url: "http://svn.codehaus.org/grails-plugins/" ]
 
-    @CompileDynamic
-    Closure doWithSpring() { {->
-    } }
+    BeanRegistrar beanRegistrar() {
+        { BeanRegistry registry, Environment environment ->
+            // Register plugin beans here.
+        } as BeanRegistrar
+    }
 
     void doWithDynamicMethods() {
         // TODO Implement registering dynamic methods to classes (optional)

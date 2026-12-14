@@ -27,7 +27,7 @@ import org.springframework.scheduling.annotation.EnableScheduling
 
 @Slf4j
 @EnableScheduling
-class GooweeExtraGrailsPlugin extends Plugin {
+class GooweeExampleGrailsPlugin extends Plugin {
 
     static final String NAME = 'goowee-plugin-example'
     def loadAfter = [
@@ -35,7 +35,7 @@ class GooweeExtraGrailsPlugin extends Plugin {
     ]
 
     // the version or versions of Grails the plugin is designed for
-    def grailsVersion = '8.0.0 > *'
+    def grailsVersion = '8.0.1 > *'
     // resources that are excluded from plugin packaging
     def pluginExcludes = [
         'grails-app/views/error.gsp'

@@ -75,7 +75,7 @@ class GroupController implements ElementsController {
                 } else {
                     addField(
                         class: TextField,
-                        id: 'tenantNoFilter',
+                        id: 'currentTenantId',
                         value: tenantService.currentTenantId,
                         label: 'group.tenant',
                         icon: 'fa-house-user',
@@ -115,6 +115,8 @@ class GroupController implements ElementsController {
         }
 
         def filters = c.table.filterParams
+        if (filters.currentTenantId) filters.tenantId = filters.currentTenantId
+
         def rows = []
         def groups = securityService.listAllGroup(filters, params)
         for (group in groups) {

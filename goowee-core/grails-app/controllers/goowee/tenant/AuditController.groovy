@@ -56,7 +56,7 @@ class AuditController implements ElementsController {
             filters.with {
                 addField(
                     class: TextField,
-                    id: 'tenantNoFilter',
+                    id: 'currentTenantId',
                     value: tenantService.currentTenantId,
                     label: 'user.tenant',
                     icon: 'fa-house-user',

@@ -38,6 +38,7 @@ import org.grails.io.support.Resource
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.boot.context.event.ApplicationReadyEvent
 import org.springframework.context.event.EventListener
+import org.springframework.transaction.annotation.Propagation
 
 /**
  * Application API
@@ -145,7 +146,6 @@ class BootStrap {
         }
     }
 
-    @Transactional
     void performInstallation() {
         connectionSourceService.installOrConnect()
 
@@ -348,7 +348,6 @@ class BootStrap {
         }
     }
 
-    @Transactional
     void executeOnPluginTenantInstall(String tenantId) {
         if (hasBootEvents('onPluginTenantInstall')) {
             log.info "-" * 78
@@ -359,7 +358,6 @@ class BootStrap {
         }
     }
 
-    @Transactional
     void executeOnTenantInstall(String tenantId) {
         if (hasBootEvents('onTenantInstall') || hasBootEvents('onDevInstall') || hasBootEvents('onTenantDevInstall')) {
             log.info "-" * 78
@@ -374,7 +372,6 @@ class BootStrap {
         }
     }
 
-    @Transactional
     void executeOnUpdate(String tenantId) {
         if (hasBootEvents('onUpdate')) {
             log.info "-" * 78
@@ -397,7 +394,7 @@ class BootStrap {
         return TApplicationInstall.where { plugin == pluginName }.count() > 0
     }
 
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     private void executeInstall(String tenantId, String listName, Boolean isDev = false, Boolean sort = false) {
         Map<String, Closure> eventList = getBootEvents(listName)

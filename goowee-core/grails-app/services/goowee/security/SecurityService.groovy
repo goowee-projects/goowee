@@ -39,6 +39,7 @@ import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 import jakarta.servlet.http.HttpServletRequest
+import org.springframework.transaction.annotation.Propagation
 
 import java.time.LocalDateTime
 
@@ -50,6 +51,7 @@ import java.time.LocalDateTime
  */
 
 @Slf4j
+@WithoutTenant
 @CompileStatic
 class SecurityService implements WebRequestAware, LinkGeneratorAware {
 
@@ -458,9 +460,9 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      *
      * @param reload whether to reload the user instead of using the session copy
      * @return current user, creating a user record from the authenticated principal if necessary;
-     *         {@code null} if no user is logged in
+     * {@code null} if no user is logged in
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     TUser getCurrentUser(Boolean reload = false) {
         if (!springSecurityService.isLoggedIn()) {
             return null
@@ -503,7 +505,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
     /**
      * Persists the current language for the authenticated user. Intended for internal use.
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     void saveCurrentUserLanguage() {
         TUser currentUser = getUserByUsername(currentUsername)
         currentUser.language = currentLanguage
@@ -673,19 +675,12 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
     private DetachedCriteria<TUser> buildQueryUser(Map filterParams) {
         def query = TUser.where {}
 
-        if (!isSuperAdmin()) {
-            String currentTenantId = tenantService.currentTenantId
-            query = query.where {
-                username != USERNAME_SUPERADMIN && tenant.tenantId == currentTenantId
-            }
-        }
-
         if (filterParams.containsKey('id')) query = query.where { id == filterParams.id }
         if (filterParams.containsKey('username')) query = query.where { username == filterParams.username }
+        if (filterParams.containsKey('tenantId')) query = query.where { tenant.tenantId == filterParams.tenantId }
+        if (filterParams.containsKey('tenant')) query = query.where { tenant.id == filterParams.tenant }
         if (filterParams.containsKey('apiKey')) query = query.where { apiKey == filterParams.apiKey }
         if (filterParams.containsKey('physicalId')) query = query.where { physicalId == filterParams.physicalId }
-        if (filterParams.containsKey('tenant')) query = query.where { tenant.id == filterParams.tenant }
-        if (filterParams.containsKey('tenantId')) query = query.where { tenant.tenantId == filterParams.tenantId }
         if (filterParams.containsKey('deletable')) query = query.where { deletable == filterParams.deletable }
         if (filterParams.containsKey('enabled')) query = query.where { enabled == filterParams.enabled }
 
@@ -754,12 +749,13 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param username username to find
      * @return matching user, or {@code null} if none exists
      */
+    @CurrentTenant
     TUser getUserByUsername(String username) {
-        if (username?.equalsIgnoreCase(USERNAME_SUPERADMIN)) {
-            return getUserByTenantIdAndUsername(tenantService.defaultTenant.tenantId, USERNAME_SUPERADMIN)
-        }
+        String tenantId = username?.equalsIgnoreCase(USERNAME_SUPERADMIN)
+            ? tenantService.defaultTenantId
+            : tenantService.currentTenantId
 
-        return getUserByTenantIdAndUsername(tenantService.currentTenant.tenantId, username)
+        return getUserByTenantIdAndUsername(tenantId, username)
     }
 
     /**
@@ -806,7 +802,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param request HTTP request containing the authentication header
      * @return matching user, or {@code null} if the header is absent or invalid
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     TUser getUserByXAuthToken(HttpServletRequest request) {
         String apiKey = request.getHeader('X-Auth-Token')
         if (!apiKey) {
@@ -947,6 +943,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      *             optional password and profile fields, group names, default group, and preferences
      * @return the new user, or a user instance containing validation errors if creation fails
      */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     @Requires({ args.tenantId })
     TUser createUser(Map args) {
@@ -1085,7 +1082,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @return updated user
      * @throws ElementsException if the user does not exist
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     @Requires({ args.id })
     TUser updateUserAndGroups(Map args) {
@@ -1142,7 +1139,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param args user ID and properties to update
      * @return updated user
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     @Requires({ args.id || (args.tenantId && args.username) })
     TUser updateUser(Map args) {
@@ -1186,7 +1183,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param oldUsername existing username
      * @param newUsername replacement username
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @Requires({ tenantId && oldUsername && newUsername })
     void changeUsername(String tenantId, String oldUsername, String newUsername) {
         TUser user = getUserByTenantIdAndUsername(tenantId, oldUsername)
@@ -1199,7 +1196,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      *
      * @param id identifier of the user to delete
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     void deleteUser(Serializable id) {
         TUser user = getUser(id)
         TUserRoleGroup.removeAll(user)
@@ -1220,16 +1217,11 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
             name != GROUP_SUPERADMINS && name != GROUP_ADMINS
         }
 
-        if (!isSuperAdmin()) {
-            String currentTenantId = tenantService.currentTenantId
-            query = query.where { tenant.tenantId == currentTenantId }
-        }
-
         if (filterParams.hideUsers) query = query.where { name != GROUP_USERS }
         if (filterParams.containsKey('id')) query = query.where { id == filterParams.id }
-        if (filterParams.containsKey('tenant')) query = query.where { tenant.id == filterParams.tenant }
-        if (filterParams.containsKey('tenantId')) query = query.where { tenant.tenantId == filterParams.tenantId }
         if (filterParams.containsKey('name')) query = query.where { name =~ "%${filterParams.name}%" }
+        if (filterParams.containsKey('tenantId')) query = query.where { tenant.tenantId == filterParams.tenantId }
+        if (filterParams.containsKey('tenant')) query = query.where { tenant.id == filterParams.tenant }
         if (filterParams.containsKey('deletable')) query = query.where { deletable == filterParams.deletable }
 
         return query
@@ -1264,11 +1256,12 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param name group name
      * @return matching group, or {@code null} if none exists
      */
+    @CompileDynamic
     TRoleGroup getGroupByTenantIdAndName(String tenantId, String name) {
         String tenantIdFilter = tenantId
         String nameFilter = name
         def query = TRoleGroup.where { tenant.tenantId == tenantIdFilter && name == nameFilter }
-        return query.get(fetch: fetchAll) as TRoleGroup
+        return query.list(max: 1).find() as TRoleGroup
     }
 
     /**
@@ -1338,7 +1331,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      *             landing page, deletable flag, and {@code failOnError}
      * @return created or existing group, or a group containing validation errors for reserved names
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     @Requires({ args.tenantId })
     TRoleGroup createGroup(Map args) {
@@ -1361,7 +1354,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         String landingPage = args.landingPage ?: null
 
         TTenant tenant = tenantService.getByTenantId(args.tenantId)
-        TRoleGroup roleGroup = TRoleGroup.findByNameAndTenant(groupName, tenant)
+        TRoleGroup roleGroup = getGroupByTenantIdAndName(args.tenantId, groupName)
         if (!roleGroup) {
             log.info "'${tenant.tenantId.toUpperCase()}' TENANT - Creating group '${groupName}' with authorities: ${authorities}"
             roleGroup = new TRoleGroup(
@@ -1376,7 +1369,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         }
 
         for (authority in authorities) {
-            TRole role = createAuthority((String) authority)
+            TRole role = createAuthorityInCurrentTransaction((String) authority)
             role.save(flush: true, failOnError: args.failOnError)
             TRoleGroupRole roleGroupRole = TRoleGroupRole.findByRoleGroupAndRole(roleGroup, role)
             if (!roleGroupRole) {
@@ -1398,7 +1391,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @return updated group
      * @throws ElementsException if the group cannot be found
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     @Requires({ args.id || (args.tenantId && args.name) })
     TRoleGroup updateGroup(Map args) {
@@ -1436,7 +1429,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      *
      * @param id group identifier
      */
-    @Transactional
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     @CompileDynamic
     void deleteGroup(Serializable id) {
         TRoleGroup roleGroup = TRoleGroup.get(id)
@@ -1453,9 +1446,13 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param authority authority name to find or create
      * @return existing or newly created authority
      */
-    @Transactional
-    @CompileDynamic
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     TRole createAuthority(String authority) {
+        return createAuthorityInCurrentTransaction(authority)
+    }
+
+    @CompileDynamic
+    private TRole createAuthorityInCurrentTransaction(String authority) {
         TRole role = TRole.findByAuthority(authority)
         if (role) {
             return role

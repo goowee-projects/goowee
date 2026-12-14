@@ -25,16 +25,16 @@ import groovy.transform.CompileStatic
 class BootStrap {
 
     GooweeApplication gooweeApplication
-    PrintingInitService printingInitService
+    PrintingService printingService
 
     def init = {
 
         gooweeApplication.onPluginTenantInstall { String tenantId ->
-            printingInitService.tenantInstall()
+            printingService.tenantInstall()
         }
 
         gooweeApplication.afterInit {
-            printingInitService.registerFeatures()
+            printingService.registerFeatures()
         }
 
     }

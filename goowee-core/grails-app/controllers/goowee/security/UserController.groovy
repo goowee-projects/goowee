@@ -89,7 +89,7 @@ class UserController implements ElementsController {
                 } else {
                     addField(
                         class: TextField,
-                        id: 'tenantNoFilter',
+                        id: 'currentTenantId',
                         value: tenantService.currentTenantId,
                         label: 'user.tenant',
                         icon: 'fa-house-user',
@@ -168,7 +168,7 @@ class UserController implements ElementsController {
         }
 
         def filters = c.table.filterParams
-        if (filters.tenantNoFilter) filters.tenantId = tenantService.currentTenantId
+        if (filters.currentTenantId) filters.tenantId = filters.currentTenantId
 
         c.table.body = securityService.listAllUser(filters, params)
         c.table.paginate = securityService.countAllUser(filters)

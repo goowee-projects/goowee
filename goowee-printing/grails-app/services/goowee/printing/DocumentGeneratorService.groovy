@@ -111,6 +111,6 @@ class DocumentGeneratorService {
     }
 
     private File getTemplatesDirectory() {
-        return new File(tenantService.privateDir, 'document/templates')
+        return new File(tenantService.currentTenantPrivateDir, 'document/templates')
     }
 }

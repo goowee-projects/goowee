@@ -83,7 +83,7 @@ class DocumentGeneratorController implements ElementsController {
 //                data.addImageScaleHeight('image2', tenantService.publicDir + 'brand/login-background.jpg', 100)
 
         data.addImageDataMatrix('image1', '1234567890', 100, 100)
-        data.addImage('image2', tenantService.publicDir + 'brand/login-background.jpg', 600, 200)
+        data.addImage('image2', tenantService.currentTenantPublicDir + 'brand/login-background.jpg', 600, 200)
         data.addImageQRCode('image3', '1234567890', 100, 100)
 
         String documentFilename = data.pdf ? "${params.template}.pdf" : "${params.template}.docx"

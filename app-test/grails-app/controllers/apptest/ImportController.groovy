@@ -99,7 +99,7 @@ class ImportController implements ElementsController {
             rowActions = false
         }
 
-        String filename = tenantService.privateDir + "import/account.csv"
+        String filename = tenantService.currentTenantPrivateDir + "import/account.csv"
         List<Map> rs = []
         Map importProperties = [
                 delimiter: ';',
@@ -130,7 +130,7 @@ class ImportController implements ElementsController {
             rowActions = false
         }
 
-        String filename = tenantService.privateDir + "import/account.xlsx"
+        String filename = tenantService.currentTenantPrivateDir + "import/account.xlsx"
         List<Map> rs = []
         Map importProperties = [
                 startAt: 2,

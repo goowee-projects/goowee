@@ -17,6 +17,7 @@ package goowee.database
 import goowee.application.GooweeApplication
 import goowee.application.TConnectionSource
 import grails.gorm.DetachedCriteria
+import grails.gorm.multitenancy.WithoutTenant
 import grails.gorm.transactions.Transactional
 import groovy.contracts.Requires
 import groovy.transform.CompileDynamic
@@ -26,6 +27,7 @@ import org.grails.datastore.mapping.core.connections.ConnectionSource
 import org.grails.orm.hibernate.HibernateDatastore
 import org.grails.orm.hibernate.connections.HibernateConnectionSourceSettings
 import org.hibernate.SessionFactory
+import org.springframework.transaction.annotation.Propagation
 
 import javax.sql.DataSource
 import java.sql.DriverManager
@@ -38,6 +40,7 @@ import java.sql.DriverManager
 
 @Slf4j
 @Transactional
+@WithoutTenant
 @CompileStatic
 class ConnectionSourceService {
 
@@ -48,6 +51,7 @@ class ConnectionSourceService {
      * Installs the datastore's configured connections on first startup, or connects
      * previously installed non-embedded sources on subsequent startups.
      */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
     void installOrConnect() {
         gooweeApplication.registerPrettyPrinter(TConnectionSource, '${it.tenant ? "TENANT " : "DATASOURCE "}"${it.name}" (${it.driverClassName})')
 

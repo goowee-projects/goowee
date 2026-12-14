@@ -116,7 +116,7 @@ class UploadController implements ElementsController {
     def onUploadFile() {
         try {
             println params
-            def path = tenantService.getPublicDir() + 'upload/'
+            def path = tenantService.getCurrentTenantPublicDir() + 'upload/'
             Upload.save(path)
             sleep(1000)
 
@@ -151,7 +151,7 @@ class UploadController implements ElementsController {
 
     def onDownloadAttachment() {
         def obj = demoService.get(1)
-        def path = tenantService.getPublicDir() + 'upload/'
+        def path = tenantService.getCurrentTenantPublicDir() + 'upload/'
         String filename = path + obj.filename
 
         download filename, true

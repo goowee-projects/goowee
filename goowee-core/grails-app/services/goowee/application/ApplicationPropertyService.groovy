@@ -17,6 +17,7 @@ package goowee.application
 import goowee.commons.utils.FileUtils
 import goowee.commons.utils.StringUtils
 import grails.gorm.DetachedCriteria
+import grails.gorm.multitenancy.WithoutTenant
 import grails.gorm.transactions.Transactional
 import groovy.contracts.Requires
 import groovy.transform.CompileDynamic
@@ -31,6 +32,7 @@ import jakarta.annotation.PostConstruct
  */
 
 @Slf4j
+@WithoutTenant
 @CompileStatic
 class ApplicationPropertyService extends PropertyService {
 

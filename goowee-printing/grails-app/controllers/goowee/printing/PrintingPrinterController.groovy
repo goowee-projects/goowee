@@ -34,7 +34,7 @@ import goowee.security.SecurityService
 import goowee.tenant.TenantService
 import grails.plugin.springsecurity.annotation.Secured
 
-@Secured(['ROLE_PRINTING'])
+@Secured(['ROLE_PRINT_MANAGER'])
 class PrintingPrinterController implements ElementsController {
 
     SecurityService securityService
@@ -173,11 +173,6 @@ class PrintingPrinterController implements ElementsController {
                             action: 'onPrintTest',
                             icon: 'fa-regular fa-file-alt',
                             confirmMessage: 'printingQueue.test.print.confirm',
-                    )
-                    addAction(
-                            action: 'onEmptyQueue',
-                            icon: 'fa-file-half-dashed',
-                            confirmMessage: TextDefault.MESSAGE_CONFIRM_UNRECOVERABLE_OPERATION,
                     )
                     addSeparator()
                     addAction(

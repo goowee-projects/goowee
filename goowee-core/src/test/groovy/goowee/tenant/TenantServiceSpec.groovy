@@ -51,9 +51,12 @@ class TenantServiceSpec extends Specification implements ServiceUnitTest<TenantS
             deletable: false,
             connectionSource: connectionSource,
         ).save(failOnError: true)
+        TenantService tenantService = Spy(service) {
+            getByTenantId('test-tenant') >> existingTenant
+        }
 
         when:
-        TTenant result = service.create(
+        TTenant result = tenantService.create(
             tenantId: 'test-tenant',
             description: 'Replacement description',
             connectionSource: [:],

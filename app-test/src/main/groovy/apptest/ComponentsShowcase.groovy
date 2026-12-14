@@ -121,7 +121,7 @@ class ComponentsShowcase {
     }
 
     private static void addGridWithImages(Component content, String imageUrl) {
-        Grid grid = addGrid(content, 'gridWithImages', 'Grid with images', [tag: true])
+        Grid grid = addGrid(content, 'gridWithImages', 'Grid with images', [card: true])
 
         for (i in 1..8) {
             Image image = grid.addColumn(cols: 3).addComponent(Image, "gridImage${i}", [fit: ImageFit.WIDTH_FULL]) as Image
@@ -130,7 +130,7 @@ class ComponentsShowcase {
     }
 
     private static void addGridWithNestedGrids(Component content, String imageUrl) {
-        Grid grid = addGrid(content, 'gridWithNestedGrids', 'Grid with nested grids', [tag: true, spacing: 3])
+        Grid grid = addGrid(content, 'gridWithNestedGrids', 'Grid with nested grids', [card: true, spacing: 3])
 
         for (i in 1..8) {
             Grid nestedGrid = grid.addColumn(cols: 3).addComponent(Grid, "nestedGrid${i}") as Grid

@@ -38,11 +38,11 @@
     grid-template-columns: minmax(0, 1fr);
 }
 
-.component-grid-tag > .row {
+.component-grid-card > .row {
     margin-bottom: 0 !important;
 }
 
-.component-grid-tag > .row > .grid-column > .grid-column-content {
+.component-grid-card > .row > .grid-column > .grid-column-content {
     box-shadow: var(--bs-box-shadow);
     border-radius: var(--bs-border-radius-lg);
 }

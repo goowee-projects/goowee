@@ -36,6 +36,7 @@ class UserGroupFilterSpec extends Specification {
 
     void setupSpec() {
         datastore = new HibernateDatastore([
+            'grails.gorm.multiTenancy.mode': 'DATABASE',
             'dataSource.url': 'jdbc:h2:mem:userGroupFilter;DB_CLOSE_DELAY=-1',
             'dataSource.driverClassName': 'org.h2.Driver',
             'dataSource.username': 'sa',

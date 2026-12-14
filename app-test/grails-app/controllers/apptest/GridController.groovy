@@ -63,7 +63,7 @@ class GridController implements ElementsController {
         grid2.backgroundColor = c.primaryBackgroundColor
         grid2.textColor = c.primaryTextColor
         grid2.spacing = 4
-        grid2.tag = true
+        grid2.card = true
 
         List<String> imageNames = [
             'apple_small.png',

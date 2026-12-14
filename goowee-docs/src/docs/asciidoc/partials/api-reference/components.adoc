@@ -116,6 +116,7 @@ To create a layout inside a column, add another `Grid` as a component of that co
 def cardsGrid = c.addComponent(
     class: Grid,
     id: 'cards',
+    card: true,
 )
 cardsGrid.setBreakpoints()
 
@@ -159,10 +160,10 @@ Here, the click event belongs to the outer `cardColumn`, so clicks on either com
 |`Integer`
 |`1`
 |The gutter spacing between columns, corresponding to the Bootstrap `g-N` class.
-|`tag`
+|`card`
 |`Boolean`
 |`false`
-|Whether the grid renders as an HTML element instead of a CSS-only container.
+|Whether each grid column is styled as a card, with a background, rounded corners, and a shadow. The column background defaults to the grid's main foreground color and can be overridden with `backgroundColor` in `addColumn(Map)`.
 |`xs`, `sm`, `md`, `lg`, `xl`, `xxl`
 |`Integer`
 |`null` (each breakpoint)

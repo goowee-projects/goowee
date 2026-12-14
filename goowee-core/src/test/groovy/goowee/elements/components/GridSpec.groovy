@@ -32,6 +32,23 @@ class GridSpec extends Specification {
         RequestContextHolder.resetRequestAttributes()
     }
 
+    void 'defaults card styling to false'() {
+        expect:
+        new Grid(id: 'grid').card == false
+    }
+
+    void 'uses the grid foreground as the default background for card columns'() {
+        given:
+        Grid grid = new Grid(id: 'grid', card: true)
+
+        when:
+        GridColumn column = grid.addColumn()
+
+        then:
+        grid.card
+        column.backgroundColor == grid.mainForegroundColor
+    }
+
     void 'configures a click event on a grid column'() {
         given:
         Grid grid = new Grid(id: 'grid')

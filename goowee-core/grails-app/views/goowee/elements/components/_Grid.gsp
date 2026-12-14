@@ -1,5 +1,5 @@
 <div id="${c.id}"
-     class="component-grid g-${c.spacing} ${c.tag ? 'component-grid-tag' : ''}"
+     class="component-grid g-${c.spacing} ${c.card ? 'component-grid-card' : ''}"
      data-21-component="${c.className}"
      data-21-id="${c.id}"
      data-21-properties="${c.propertiesAsJSON}"

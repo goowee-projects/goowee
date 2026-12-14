@@ -91,16 +91,16 @@ class GridColumn extends Component {
     }
 
     /**
-     * Creates a child component, keeping a nested non-tag grid independent from its parent tag's colors.
-     * Explicit colors on the nested grid are preserved, and a nested grid with {@code tag: true}
-     * continues to use tag styling.
+     * Creates a child component, keeping a nested non-card grid independent from its parent card's colors.
+     * Explicit colors on the nested grid are preserved, and a nested grid with {@code card: true}
+     * continues to use card styling.
      *
      * @param args child component configuration
      * @return the newly created child component
      */
     @Override
     public <T> T createComponent(Map args) {
-        if (grid.tag && args['class'] == Grid && args['tag'] != true) {
+        if (grid.card && args['class'] == Grid && args['card'] != true) {
             args = new LinkedHashMap(args)
             if (!args.textColor) args.textColor = mainTextColor
             if (!args.containsKey('backgroundColor')) {

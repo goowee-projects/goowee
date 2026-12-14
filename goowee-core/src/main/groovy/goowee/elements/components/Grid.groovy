@@ -54,8 +54,8 @@ class Grid extends Component {
     /** The Bootstrap gutter spacing between columns (maps to Bootstrap {@code g-N} class). Defaults to {@code 1}. */
     Integer spacing
 
-    /** Whether the grid renders as an HTML tag element (as opposed to a CSS-only container). */
-    Boolean tag
+    /** Whether the grid columns render as cards. */
+    Boolean card
 
     /**
      * Creates a {@code Grid} instance configured from the supplied argument map.
@@ -63,7 +63,7 @@ class Grid extends Component {
      *
      * @param args initialisation arguments; recognised keys include:
      * {@code spacing} ({@link Integer}, default {@code 1}),
-     * {@code tag} ({@link Boolean}, default {@code false}),
+     * {@code card} ({@link Boolean}, default {@code false}),
      * {@code xs}, {@code sm}, {@code md}, {@code lg}, {@code xl}, {@code xxl} ({@link Integer}),
      *             plus all keys accepted by {@link Component#Component(Map)}
      */
@@ -71,7 +71,7 @@ class Grid extends Component {
         super(args)
 
         spacing = args.spacing == null ? 1 : args.spacing as Integer
-        tag = args.tag == null ? false : args.tag
+        card = args.card == null ? false : args.card
 
         // No default for breakpoints since it would require
         // to set all of them everytime
@@ -89,7 +89,7 @@ class Grid extends Component {
      * own ID and the current column count.
      * {@code cols} and {@code colsSmall} are aliases for the {@code sm} and {@code xs}
      * breakpoints. {@code rows} sets the column's rendered height using the configured row count.
-     * For tag grids, the column background defaults to this grid's {@code mainForegroundColor}
+     * For card grids, the column background defaults to this grid's {@code mainForegroundColor}
      * and can be overridden with {@code backgroundColor}. Columns in normal grids are transparent.
      *
      * @param args column configuration; {@code id} is optional; supports {@code cols}
@@ -102,7 +102,7 @@ class Grid extends Component {
         Map columnArgs = new LinkedHashMap(args ?: [:])
         if (columnArgs.containsKey('colsSmall')) columnArgs['xs'] = columnArgs.remove('colsSmall')
         if (columnArgs.containsKey('cols')) columnArgs['sm'] = columnArgs.remove('cols')
-        if (tag) {
+        if (card) {
             if (!columnArgs.containsKey('backgroundColor')) columnArgs['backgroundColor'] = mainForegroundColor
         }
         columnArgs['class'] = GridColumn

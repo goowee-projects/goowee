@@ -167,7 +167,7 @@ $csrfToken = $_SESSION['community_csrf_token'];
         </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
-            <a href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i> Docs</a>
+            <a href="documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
             <a href="community.php" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
             <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         </nav>

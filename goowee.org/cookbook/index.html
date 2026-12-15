@@ -1,0 +1,96 @@
+<!doctype html>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements. See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership. The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied. See the License for the
+  specific language governing permissions and limitations
+  under the License.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try { const savedChoice = localStorage.getItem('goowee-theme'); if (['system', 'light', 'dark'].includes(savedChoice)) choice = savedChoice; } catch (error) { /* Use system preference if storage is unavailable. */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useSystemTheme = window.matchMedia('(max-width: 760px)').matches || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Practical Goowee programming recipes in the Where Should I Click? cookbook."/>
+    <title>Where Should I Click? — Goowee</title>
+    <link rel="icon" type="image/png" href="../images/brand/avatar.png"/>
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="../styles.css"/>
+</head>
+<body class="cookbook-page">
+<div class="page-background" aria-hidden="true"></div>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="Goowee home"><img src="../images/brand/avatar.png" alt="Goowee" class="brand-mark"/><span class="brand-name">goowee</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="../quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
+            <a href="../documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
+            <a href="../community.php"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true"><i class="fa-solid fa-desktop" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <section class="editorial-page" aria-labelledby="page-title">
+        <header class="editorial-hero cookbook-hero">
+            <p class="eyebrow">The Goowee Cookbook</p>
+            <h1 id="page-title">Where Should I Click?</h1>
+            <label class="recipe-search">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+                <input id="cookbook-search" type="search" autofocus placeholder="Search recipes" aria-label="Search recipes" autocomplete="off"/>
+            </label>
+        </header>
+        <section aria-label="Cookbook recipes"><div class="recipe-grid">            <a class="feature-card recipe-card" href="recipe-1.html"><span class="recipe-number">RECIPE 01</span><h2>A form that saves</h2><p>Collect a few fields, validate them, and save a new record.</p><span class="recipe-read">Read recipe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+            <a class="feature-card recipe-card" href="recipe-2.html"><span class="recipe-number">RECIPE 02</span><h2>A list with a purpose</h2><span class="recipe-read">Read recipe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+            <a class="feature-card recipe-card" href="recipe-3.html"><span class="recipe-number">RECIPE 03</span><h2>A button with a job</h2><p>Connect a clear user action to an application event and give feedback.</p><span class="recipe-read">Read recipe <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span></a>
+        </div><p class="recipe-search-empty" role="status" aria-live="polite" hidden>No recipes found.</p></section>
+    </section>
+    <footer class="site-footer"><a class="footer-brand" href="../index.html"><img src="../images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a><a href="#cookbook-search">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></footer>
+</main>
+<script src="../theme.js" defer></script>
+<script>
+    (() => {
+        const searchInput = document.getElementById('cookbook-search');
+        const recipes = Array.from(document.querySelectorAll('.recipe-card'));
+        const emptyMessage = document.querySelector('.recipe-search-empty');
+        const normalize = (value) => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+
+        searchInput.addEventListener('input', () => {
+            const query = normalize(searchInput.value.trim());
+            let visibleRecipes = 0;
+
+            recipes.forEach((recipe) => {
+                const matches = normalize(recipe.textContent).includes(query);
+                recipe.hidden = !matches;
+                if (matches) visibleRecipes += 1;
+            });
+
+            emptyMessage.hidden = visibleRecipes !== 0;
+        });
+    })();
+</script>
+</body>
+</html>

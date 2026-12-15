@@ -38,7 +38,8 @@
     <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
     <link rel="stylesheet" href="styles.css"/>
 </head>
-<body>
+<body class="home-page">
+<div class="page-background" aria-hidden="true"></div>
 <main class="goowee-site">
     <header class="site-header">
         <a class="brand" href="index.html" aria-label="Goowee home">
@@ -47,7 +48,7 @@
         </a>
         <nav class="site-nav" aria-label="Main navigation">
             <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
-            <a href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-book" aria-hidden="true"></i> Docs</a>
+            <a href="documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
             <a href="community.php"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
             <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         </nav>
@@ -68,12 +69,12 @@
         <div class="hero-copy">
             <h1 id="hero-title">Build Enterprise Applications with <span>AI</span></h1>
             <div class="hero-actions">
-                <p class="hero-description hero-tagline">Speak your vision. Let <strong>Goowee Developer</strong> forge your app.</p>
+                <p class="hero-description hero-tagline"><strong>Speak your vision.</strong></p>
             </div>
         </div>
-        <div class="hero-art">
-            <a class="hero-cta hero-art-cta" href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
-        </div>
+        <a class="hero-art" href="quickstart.html" aria-label="Open Quickstart">
+            <span class="hero-art-link-label"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+        </a>
     </section>
 
     <section class="platform-section" id="platform" aria-labelledby="platform-title">

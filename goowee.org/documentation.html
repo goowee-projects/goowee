@@ -1,0 +1,68 @@
+<!doctype html>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements. See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership. The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied. See the License for the
+  specific language governing permissions and limitations
+  under the License.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try { const savedChoice = localStorage.getItem('goowee-theme'); if (['system', 'light', 'dark'].includes(savedChoice)) choice = savedChoice; } catch (error) { /* Use system preference if storage is unavailable. */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useSystemTheme = window.matchMedia('(max-width: 760px)').matches || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Goowee documentation and the Where Should I Click? programming cookbook."/>
+    <title>Documentation — Goowee</title>
+    <link rel="icon" type="image/png" href="images/brand/avatar.png"/>
+    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="styles.css"/>
+</head>
+<body class="documentation-page">
+<div class="page-background" aria-hidden="true"></div>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="index.html" aria-label="Goowee home"><img src="images/brand/avatar.png" alt="Goowee" class="brand-mark"/><span class="brand-name">goowee</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
+            <a href="documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
+            <a href="community.php"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true"><i class="fa-solid fa-desktop" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <section class="editorial-page" aria-labelledby="page-title">
+        <header class="editorial-hero"><p class="eyebrow">Learn</p><h1 id="page-title">Build something <span>extraordinary.</span></h1></header>
+        <div class="documentation-grid">
+            <a class="feature-card documentation-card" href="https://www.goowee.org/docs/index.html" target="_blank" rel="noopener noreferrer" aria-label="Open Goowee documentation"><span class="documentation-card-description">Learn the Goowee API</span><span class="documentation-card-label"><i class="fa-solid fa-book-open documentation-card-icon" aria-hidden="true"></i>Documentation</span></a>
+            <a class="documentation-cover" href="cookbook/index.html" aria-label="Open the Where Should I Click? cookbook">THE GOOWEE COOKBOOK</a>
+        </div>
+    </section>
+    <footer class="site-footer"><a class="footer-brand" href="index.html"><img src="images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a><a href="#page-title">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></footer>
+</main>
+<script src="theme.js" defer></script>
+</body>
+</html>

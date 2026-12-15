@@ -43,6 +43,7 @@ class PageMessageBox extends Component {
         }
 
         if (PageModal.isActive) {
+            PageModal.isSuspendedByMessageBox = true;
             PageModal.hide();
         }
     }
@@ -59,6 +60,12 @@ class PageMessageBox extends Component {
         if (PageMessageBox.showPending) {
             PageMessageBox.showPending = false;
             PageMessageBox.show();
+            return;
+        }
+
+        if (PageModal.isSuspendedByMessageBox) {
+            PageModal.isSuspendedByMessageBox = false;
+            PageModal.show();
         }
     }
 

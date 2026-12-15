@@ -7,6 +7,7 @@ let PageModal_isActive = false;
 let PageModal_isShowRequested = false;
 let PageModal_isReady = false;
 let PageModal_hasCloseButton = true;
+let PageModal_isSuspendedByMessageBox = false;
 
 class PageModal extends Component {
 
@@ -20,6 +21,8 @@ class PageModal extends Component {
     static set isReady(value) { PageModal_isReady = value }
     static get hasCloseButton() { return PageModal_hasCloseButton }
     static set hasCloseButton(value) { PageModal_hasCloseButton = value }
+    static get isSuspendedByMessageBox() { return PageModal_isSuspendedByMessageBox }
+    static set isSuspendedByMessageBox(value) { PageModal_isSuspendedByMessageBox = value }
 
     static get $self() { return $('#page-modal') }
     static get $header() { return $('#page-modal-header') }
@@ -56,6 +59,9 @@ class PageModal extends Component {
 
     static onHide(event) {
         document.activeElement.blur();
+        if (PageModal.isSuspendedByMessageBox) {
+            return;
+        }
         if (PageModal.isActive) {
             Page.reinitializeContent(PageContent.$self, false, true);
             PageModal.isActive = false;
@@ -156,6 +162,7 @@ class PageModal extends Component {
     static close() {
         PageModal.isActive = false;
         PageModal.isShowRequested = false;
+        PageModal.isSuspendedByMessageBox = false;
         PageModal.hide();
     }
 

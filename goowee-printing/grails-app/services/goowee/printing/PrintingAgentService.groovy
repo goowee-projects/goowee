@@ -28,7 +28,6 @@ import grails.gorm.transactions.Transactional
 import groovy.contracts.Requires
 import groovy.transform.CompileDynamic
 import groovy.transform.CompileStatic
-import org.springframework.transaction.annotation.Propagation
 
 import java.time.LocalDateTime
 
@@ -103,12 +102,12 @@ class PrintingAgentService {
         obj.save(flush: true, failOnError: args.failOnError)
 
         if (!obj.hasErrors()) {
-            String username = "printAgent${obj.id}"
-            TUser printingAgentUser = securityService.createSystemUser(
+            String username = "print-agent-${obj.name}"
+            securityService.createSystemUser(
                 tenantId: tenantService.currentTenantId,
                 username: username,
             )
-            obj.username = printingAgentUser.username
+            obj.username = username
             obj.save(flush: true, failOnError: args.failOnError)
         }
 
@@ -128,26 +127,22 @@ class PrintingAgentService {
         return obj
     }
 
+    @Transactional
     void delete(Serializable id) {
-        TPrintingAgent printingAgent = deleteAgent(id)
+        TPrintingAgent printingAgent = get(id)
         if (!printingAgent) {
             return
         }
 
-        TUser printingAgentUser = securityService.getUserByUsername(printingAgent.username)
-        if (printingAgentUser) {
-            securityService.deleteUser(printingAgentUser.id)
-        }
-    }
+        try {
+            printingAgent.delete(flush: true)
 
-    @Transactional
-    private TPrintingAgent deleteAgent(Serializable id) {
-        TPrintingAgent agent = get(id)
-        if (agent) {
-            agent.delete(flush: true)
+        } finally {
+            securityService.deleteUserByTenantIdAndUsername(
+                tenantService.currentTenantId,
+                printingAgent.username,
+            )
         }
-
-        return agent
     }
 
     void synchronize(Serializable printingAgentId, Boolean reset = false) {

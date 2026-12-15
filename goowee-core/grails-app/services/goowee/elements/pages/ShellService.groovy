@@ -81,6 +81,7 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
         // Tenant properties
         shellConfig.display.logo = tenantPropertyService.getString('LOGO', true)
         shellConfig.display.logoTag = tenantPropertyService.getString('LOGO_TAG', true)
+        log.info "Shell configuration loaded for tenant '${tenantService.currentTenantId}', LOGO_TAG='${shellConfig.display.logoTag}'"
 
         return shellConfig
     }

@@ -15,6 +15,7 @@ repositories {
 }
 
 dependencies {
+    implementation platform("org.apache.grails:grails-bom:${grailsVersion}")
     implementation "org.apache.groovy:groovy:${groovyVersion}"
     implementation "org.apache.groovy:groovy-sql:${groovyVersion}"
     implementation "org.apache.groovy:groovy-json:${groovyVersion}"

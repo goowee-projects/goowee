@@ -87,7 +87,7 @@ class SystemInfoService implements WebRequestAware {
 
             osVersion           : System.getProperty('os.name') + ' ' + System.getProperty('os.version'),
 
-            hardwareHD          : "${(hwHD.totalSpace / 1_000_000_000).round(0)} GB (${(hwHD.totalSpace / (1024**3)).round(0)} GiB)",
+            hardwareHD          : "${Math.round(hwHD.totalSpace / 1_000_000_000d)} GB (${Math.round(hwHD.totalSpace / (1024d * 1024d * 1024d))} GiB)",
             hardwareRAM         : "${ramToGb(hw.ram)} GB",
             hardwareGPU         : gpuList.join(', '),
             hardwareCPU         : "${hw.cpu.model} (${hw.cpu.physicalCores} cores, ${hw.cpu.architecture})",

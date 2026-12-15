@@ -1204,6 +1204,20 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
     }
 
     /**
+     * Deletes a user identified by tenant ID and username and removes its group memberships.
+     *
+     * @param tenantId tenant containing the user
+     * @param username username of the user to delete
+     */
+    @Transactional(propagation = Propagation.REQUIRES_NEW)
+    void deleteUserByTenantIdAndUsername(String tenantId, String username) {
+        TUser user = getUserByTenantIdAndUsername(tenantId, username)
+        if (user) {
+            deleteUser(user.id)
+        }
+    }
+
+    /**
      * Builds a role group query while excluding the built-in superadmin and admin groups.
      * Non-superadmins are restricted to the current tenant.
      *
@@ -1244,9 +1258,10 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * @param name group name
      * @return matching group, or {@code null} if none exists
      */
+    @CurrentTenant
     TRoleGroup getGroupByName(String name) {
-        def query = buildQueryGroup(name: name)
-        return query.get()
+        String tenantId = tenantService.currentTenantId
+        return getGroupByTenantIdAndName(tenantId, name)
     }
 
     /**
@@ -1438,6 +1453,19 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
 
         TRoleGroupRole.removeAll(roleGroup)
         roleGroup.delete(flush: true)
+    }
+
+    /**
+     * Deletes a role group identified by tenant ID and name and removes its authority associations.
+     *
+     * @param tenantId tenant containing the group
+     * @param name group name
+     */
+    void deleteGroupByTenantIdAndName(String tenantId, String name) {
+        TRoleGroup roleGroup = getGroupByTenantIdAndName(tenantId, name)
+        if (roleGroup) {
+            deleteGroup(roleGroup.id)
+        }
     }
 
     /**

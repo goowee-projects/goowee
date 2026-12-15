@@ -110,14 +110,14 @@ class BootStrap {
             tenantPropertyService.setString('TEST_ON_CHANGE', 'Change me and check the console!', '')
             tenantPropertyService.setPassword('TEST_PASSWORD', "${tenantId}Password")
 
-            String appLink = servletContext.contextPath
+            String contextPath = servletContext.contextPath
             tenantPropertyService.setString('SHELL_URL_MAPPING', '/admin')
             tenantPropertyService.setString('LOGIN_LANDING_URL', '/')
-            tenantPropertyService.setString('LOGIN_REGISTRATION_URL', appLink + '/crud/register')
-            tenantPropertyService.setString('LOGIN_PASSWORD_RECOVERY_URL', appLink + '/crud/passwordRecovery')
+            tenantPropertyService.setString('LOGIN_REGISTRATION_URL', contextPath + '/crud/register')
+            tenantPropertyService.setString('LOGIN_PASSWORD_RECOVERY_URL', contextPath + '/crud/passwordRecovery')
             tenantPropertyService.setString(
                 'LOGIN_COPY',
-                'Copyright &copy; Goowee.<br/>All rights reserved.<br/><br/><a href="' + appLink + '">&lt;&lt; Back to website</a>'
+                'Copyright &copy; Goowee.<br/>All rights reserved.<br/><br/><a href="' + contextPath + '">&lt;&lt; Back to website</a>'
             )
 
             securityService.updateGroup(

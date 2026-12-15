@@ -211,25 +211,29 @@ class SqlUtils {
         String query = ''
         if (filterParams) {
             query += " WHERE "
-            query += filterParams.collect { field, value ->
+            List<String> conditions = []
+            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
+                String field = entry.getKey()
+                Object value = entry.getValue()
                 if (field in fieldsInLike) {
-                    return "$field LIKE '%$value%'"
+                    conditions.add("$field LIKE '%$value%'".toString())
 
-                } else if (value in List) {
+                } else if (value instanceof List) {
                     String result = "(1 = 0 "
-                    for (v in value) {
-                        result += " OR (${field} = ${v})"
+                    for (Object item : (List) value) {
+                        result += " OR (${field} = ${item})"
                     }
                     result += ')'
-                    return result
+                    conditions.add(result)
 
                 } else if (value == null) {
-                    return "$field IS NULL"
+                    conditions.add("$field IS NULL".toString())
 
                 } else {
-                    return "$field = '$value'"
+                    conditions.add("$field = '$value'".toString())
                 }
-            }.join(" AND ")
+            }
+            query += conditions.join(" AND ")
         }
         return query
     }

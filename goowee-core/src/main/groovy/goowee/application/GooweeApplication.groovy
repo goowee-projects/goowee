@@ -26,6 +26,7 @@ import goowee.tenant.TenantService
 import goowee.utils.LocaleUtils
 import goowee.utils.EnvUtils
 import grails.core.GrailsApplication
+import grails.gorm.multitenancy.CurrentTenant
 import grails.gorm.transactions.Transactional
 import grails.util.Holders
 import grails.web.servlet.mvc.GrailsHttpSession

@@ -24,6 +24,7 @@ import goowee.elements.style.Color
 import goowee.security.SecurityService
 import goowee.tenant.TenantPropertyService
 import goowee.tenant.TenantService
+import grails.gorm.multitenancy.CurrentTenant
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
@@ -45,6 +46,7 @@ class PageService implements WebRequestAware, LinkGeneratorAware {
     /**
      * Initializes the default tenant properties used by the application.
      */
+    @CurrentTenant
     void tenantInstall() {
         String tenantId = tenantService.currentTenantId
         tenantPropertyService.setString('FAVICON', linkPublicResource(tenantId, 'brand/favicon.png', false))

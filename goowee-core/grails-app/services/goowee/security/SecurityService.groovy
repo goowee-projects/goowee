@@ -325,6 +325,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
      * Applies the current user's language and display preferences to the request and configures
      * the shell menus for the user's authorities.
      */
+    @CurrentTenant
     void initializeShell() {
         TUser user = getCurrentUser()
         String lang = (user?.language in gooweeApplication.languages) ? user.language : applicationPropertyService.getString('DEFAULT_LANGUAGE', true)

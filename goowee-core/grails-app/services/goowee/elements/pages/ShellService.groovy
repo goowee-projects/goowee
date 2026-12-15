@@ -23,6 +23,7 @@ import goowee.elements.PageService
 import goowee.elements.WebRequestAware
 import goowee.tenant.TenantPropertyService
 import goowee.tenant.TenantService
+import grails.gorm.multitenancy.CurrentTenant
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
@@ -31,6 +32,7 @@ import groovy.util.logging.Slf4j
  */
 
 @Slf4j
+@CurrentTenant
 @CompileStatic
 class ShellService implements WebRequestAware, LinkGeneratorAware {
 
@@ -48,7 +50,7 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
 
     Shell getShell() {
         Shell shell = pageService.mainPage as Shell
-        return shell?.config?.tenantId == tenantService.currentTenantId ? shell : createShell()
+        return shell ?: createShell()
     }
 
     private Shell createShell() {
@@ -67,7 +69,6 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
 
     private ShellConfig readConfig() {
         ShellConfig shellConfig = new ShellConfig()
-        shellConfig.tenantId = tenantService.currentTenantId
 
         // These are not cloned, we will have direct access to the servletContext objects
         shellConfig.features.user = gooweeApplication.userFeatures
@@ -82,7 +83,6 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
         // Tenant properties
         shellConfig.display.logo = tenantPropertyService.getString('LOGO', true)
         shellConfig.display.logoTag = tenantPropertyService.getString('LOGO_TAG', true)
-        log.info "Shell configuration loaded for tenant '${tenantService.currentTenantId}', LOGO_TAG='${shellConfig.display.logoTag}'"
 
         return shellConfig
     }

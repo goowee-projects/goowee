@@ -74,7 +74,8 @@ class Login extends Page {
                 image: args.logoImage,
                 tag: args.logoTag,
                 tagPlacement: ImageTag.BOTTOM_CENTER,
-                fit: ImageFit.WIDTH_FULL,
+                fit: ImageFit.FULL,
+                padding: .5,
                 displayLabel: false,
             )
             addField(

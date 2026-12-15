@@ -1342,7 +1342,7 @@ c.form.with {
 
 [[image]]
 === Image
-An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTag` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.WIDTH_FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
+An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTag` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
 
 [source,groovy]
 ----
@@ -1365,12 +1365,45 @@ c.form.with {
 }
 ----
 
+==== ImageTag options
+[cols="1,5a"]
+|===
+|Option|Description
+
+|`BOTTOM_LEFT`
+|Places the tag at the bottom-left of the image.
+
+|`BOTTOM_CENTER`
+|Places the tag at the bottom-center of the image.
+
+|`BOTTOM_RIGHT`
+|Places the tag at the bottom-right of the image.
+
+|`TOP_LEFT`
+|Places the tag at the top-left of the image.
+
+|`TOP_CENTER`
+|Places the tag at the top-center of the image.
+
+|`TOP_RIGHT`
+|Places the tag at the top-right of the image.
+
+|`MIDDLE_LEFT`
+|Places the tag at the middle-left of the image.
+
+|`MIDDLE_CENTER`
+|Places the tag at the center of the image.
+
+|`MIDDLE_RIGHT`
+|Places the tag at the middle-right of the image.
+|===
+
 ==== ImageFit options
 [cols="1,5a"]
 |===
 |Option|Description
 
-|`WIDTH_FULL`
+|`FULL`
 |Fills the field width and lets the image determine its height. The field's `rows` setting is ignored.
 
 |`WIDTH_TOP`
@@ -1416,7 +1449,7 @@ c.form.with {
 |`tagPlacement`
 |`ImageTag`
 |`ImageTag.BOTTOM_CENTER`
-|Position of the tag. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`.
+|Position of the tag. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`. For positions along an edge, the tag is inset by `.25rem` plus the image's `padding`. For example, with `padding: 1`, the tag is inset by `1.25rem`.
 |`keepAspectRatio`
 |`Boolean`
 |`true`
@@ -1424,11 +1457,11 @@ c.form.with {
 |`fit`
 |`ImageFit`
 |`null`
-|When `keepAspectRatio` is `true`, selects how the image fills the field while preserving its aspect ratio. `WIDTH_FULL` ignores `rows` and uses the image's natural height. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. The crop modes use the field height set by `rows`. When unset, the image fits within the field and any unused space is transparent by default. This property has no effect when `keepAspectRatio` is `false`.
+|When `keepAspectRatio` is `true`, selects how the image fills the field while preserving its aspect ratio. `FULL` ignores `rows` and uses the image's natural height. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and align a vertical crop. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the height and align a horizontal crop. The crop modes use the field height set by `rows`. When unset, the image fits within the field and any unused space is transparent by default. This property has no effect when `keepAspectRatio` is `false`.
 |`padding`
 |`Double`
 |`0`
-|Inner spacing between the image and its edge, in `rem`. For example, `padding: 1` adds `1rem` on each side. Negative values are treated as `0`.
+|Inner spacing between the image and its edge, in `rem`. For example, `padding: 1` adds `1rem` on each side and moves edge-positioned tags inward by the same amount. Negative values are treated as `0`.
 |===
 
 ==== Events

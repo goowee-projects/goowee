@@ -25,7 +25,7 @@ import groovy.transform.CompileStatic
 enum ImageFit {
 
     /** The image fills the field width and determines its own height. */
-    WIDTH_FULL,
+    FULL,
 
     /** The image fills the field width and aligns any vertical crop to the top. */
     WIDTH_TOP,

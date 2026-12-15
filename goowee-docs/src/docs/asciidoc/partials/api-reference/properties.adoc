@@ -64,13 +64,106 @@ Integer retentionDays = applicationPropertyService.getNumber('ORDER_RETENTION_DA
 Boolean archivingEnabled = applicationPropertyService.getBoolean('ORDER_ARCHIVING_ENABLED')
 ----
 
+=== Types
+
+`ApplicationPropertyService` exposes typed getters and setters. The type used
+to write a property must match the type used to read it.
+
+[cols="2,3,5"]
+|===
+|Type | Getter and setter | Typical use
+
+|`BOOL`
+|`getBoolean()` / `setBoolean()`
+|Feature flags and switches
+
+|`NUMBER`
+|`getNumber()` / `setNumber()`
+|Limits, sizes and numeric settings
+
+|`STRING`
+|`getString()` / `setString()`
+|Labels, codes and general text
+
+|`PASSWORD`
+|`getPassword()` / `setPassword()` (`TenantPropertyService`)
+|Sensitive tenant-specific values; stored encrypted
+
+|`DATE`
+|`getDate()` / `setDate()`
+|Calendar dates
+
+|`TIME`
+|`getTime()` / `setTime()`
+|Times of day
+
+|`DATETIME`
+|`getDateTime()` / `setDateTime()`
+|Date and time values
+
+|`FILENAME`
+|`getFilename()` / `setFilename()`
+|A path to an existing file
+
+|`DIRECTORY`
+|`getDirectory()` / `setDirectory()`
+|A path to an existing directory
+
+|`URL`
+|`getUrl()` / `setUrl()`
+|HTTP and HTTPS addresses
+|===
+
+`FILENAME`, `DIRECTORY` and `URL` values are validated when they are stored.
+The file and directory setters also normalise the path before persisting it.
+`PASSWORD` is available only for tenant properties and is encrypted by
+`TenantPropertyService`; it should not be logged or displayed.
+
+`ApplicationPropertyService` getters accept an optional `reload` argument.
+Values are cached in memory for normal reads; pass `true` when the value must
+be reloaded from the database:
+
+[source,groovy]
+----
+Integer retentionDays = applicationPropertyService.getNumber('ORDER_RETENTION_DAYS', true) as Integer
+----
+
+=== Changes
+
+`ApplicationPropertyService` supports a change callback. The closure receives
+the old value, the new value and the configured default value:
+
+[source,groovy]
+----
+applicationPropertyService.onChange('ORDER_RETENTION_DAYS') { oldValue, newValue, defaultValue ->
+    log.info "Order retention changed from ${oldValue} to ${newValue}"
+}
+----
+
+Use callbacks for lightweight cache invalidation or recalculation. The
+property remains persisted independently of the callback.
+
+[WARNING]
+====
+Never cache a tenant property in a singleton or static field: the active tenant
+can change between requests. Always read it through `TenantPropertyService` in
+the current tenant context.
+====
+
 [[tenant-properties]]
-=== Tenant
+== Tenant Properties
 
 Tenant Properties are configuration values specific to the current tenant.
 Each tenant has its own value, so they are suitable for branding, user-facing
 preferences, tenant-specific URLs and business settings that differ between
 customers.
+
+.INFO
+[NOTE]
+====
+The property types and change callbacks described under Application Properties
+are also available for tenant properties through `TenantPropertyService`.
+====
 
 The service is `TenantPropertyService`. It is tenant-aware and reads and writes
 the property belonging to the current tenant:
@@ -127,82 +220,3 @@ Never cache a tenant property in a singleton or static field: the active tenant
 can change between requests. Always read it through `TenantPropertyService` in
 the current tenant context.
 ====
-
-=== Types
-
-Both services expose typed getters and setters. The type used to write a
-property must match the type used to read it.
-
-[cols="2,3,5"]
-|===
-|Type | Getter and setter | Typical use
-
-|`BOOL`
-|`getBoolean()` / `setBoolean()`
-|Feature flags and switches
-
-|`NUMBER`
-|`getNumber()` / `setNumber()`
-|Limits, sizes and numeric settings
-
-|`STRING`
-|`getString()` / `setString()`
-|Labels, codes and general text
-
-|`PASSWORD`
-|`getPassword()` / `setPassword()` (`TenantPropertyService`)
-|Sensitive tenant-specific values; stored encrypted
-
-|`DATE`
-|`getDate()` / `setDate()`
-|Calendar dates
-
-|`TIME`
-|`getTime()` / `setTime()`
-|Times of day
-
-|`DATETIME`
-|`getDateTime()` / `setDateTime()`
-|Date and time values
-
-|`FILENAME`
-|`getFilename()` / `setFilename()`
-|A path to an existing file
-
-|`DIRECTORY`
-|`getDirectory()` / `setDirectory()`
-|A path to an existing directory
-
-|`URL`
-|`getUrl()` / `setUrl()`
-|HTTP and HTTPS addresses
-|===
-
-`FILENAME`, `DIRECTORY` and `URL` values are validated when they are stored.
-The file and directory setters also normalise the path before persisting it.
-`PASSWORD` is available for tenant properties and is encrypted by
-`TenantPropertyService`; it should not be logged or displayed.
-
-All getters accept an optional `reload` argument. Values are cached in memory
-for normal reads; pass `true` when the value must be reloaded from the
-database:
-
-[source,groovy]
-----
-String value = tenantPropertyService.getString('ORDER_COLOR', true)
-----
-
-=== Changes
-
-Both property services support a change callback. The closure receives the old
-value, the new value and the configured default value:
-
-[source,groovy]
-----
-tenantPropertyService.onChange('ORDER_COLOR') { oldValue, newValue, defaultValue ->
-    log.info "Order color changed from ${oldValue} to ${newValue}"
-}
-----
-
-Use callbacks for lightweight cache invalidation or recalculation. The
-property remains persisted independently of the callback.

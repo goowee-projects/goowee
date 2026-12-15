@@ -113,7 +113,7 @@ class GridSpec extends Specification {
 
         when:
         GridColumn column = grid.addColumn(rows: 5)
-        column.addComponent(class: Image, id: 'image', fit: ImageFit.WIDTH_FULL)
+        column.addComponent(class: Image, id: 'image', fit: ImageFit.FULL)
 
         then:
         column.rowsCssStyle == ''

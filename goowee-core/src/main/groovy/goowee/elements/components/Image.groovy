@@ -20,13 +20,13 @@ import groovy.transform.CompileStatic
 /**
  * Displays an image from a browser-readable URL or path.
  * <p>
- * When {@code keepAspectRatio} is {@code true}, {@link ImageFit#WIDTH_FULL} makes the image
+ * When {@code keepAspectRatio} is {@code true}, {@link ImageFit#FULL} makes the image
  * use the full field width and determine its own height. {@link ImageFit#WIDTH_TOP},
  * {@link ImageFit#WIDTH_MIDDLE}, and {@link ImageFit#WIDTH_BOTTOM} fill the field width
  * and crop vertically using the selected alignment. The height modes fill the field height
  * and crop horizontally. If {@code fit} is unset, the image fits within the field.
  * When added to a form, the field's {@code rows} setting controls its height unless
- * {@code fit} is {@link ImageFit#WIDTH_FULL}.
+ * {@code fit} is {@link ImageFit#FULL}.
  * The {@code keepAspectRatio} property defaults to {@code true}; set it to {@code false}
  * to stretch the image to fill the field. When the aspect ratio is preserved and
  * {@code fit} is unset, unused space is transparent unless a
@@ -89,14 +89,14 @@ class Image extends Component {
         fit = args.fit as ImageFit
 
         keepAspectRatio = args.keepAspectRatio == null ? true : args.keepAspectRatio as Boolean
-        containerSpecs.multiline = !(keepAspectRatio && fit == ImageFit.WIDTH_FULL)
-        containerSpecs.ignoreRows = keepAspectRatio && fit == ImageFit.WIDTH_FULL
-        containerSpecs.respectSingleRow = keepAspectRatio && fit != null && fit != ImageFit.WIDTH_FULL
+        containerSpecs.multiline = !(keepAspectRatio && fit == ImageFit.FULL)
+        containerSpecs.ignoreRows = keepAspectRatio && fit == ImageFit.FULL
+        containerSpecs.respectSingleRow = keepAspectRatio && fit != null && fit != ImageFit.FULL
     }
 
     String getCssStyle() {
         String result = cssStyleColors
-        if (padding > 0) result += " padding: ${padding}rem;"
+        if (padding > 0) result += " --component-image-padding: ${padding}rem; padding: ${padding}rem;"
         return result
     }
 

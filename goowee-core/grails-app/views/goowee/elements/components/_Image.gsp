@@ -1,4 +1,4 @@
-<g:if test="${c.tag || c.cssStyle || (c.keepAspectRatio && c.fit && c.fit.name() != 'WIDTH_FULL')}">
+<g:if test="${c.tag || c.cssStyle || (c.keepAspectRatio && c.fit && c.fit.name() != 'FULL')}">
     <span class="component-image-wrapper ${c.tag ? 'image-tag-' + c.tagPlacement.name().toLowerCase().replace('_', '-') : ''} ${c.keepAspectRatio && c.fit ? 'image-fit image-fit-' + c.fit.name().toLowerCase().replace('_', '-') : ''}"
           ${c.cssStyle ? raw('style="' + c.cssStyle + '"') : ''}>
 </g:if>
@@ -9,7 +9,7 @@
      data-21-events="${c.eventsAsJSON}"
      src="${c.image}"
 />
-<g:if test="${c.tag || c.cssStyle || (c.keepAspectRatio && c.fit && c.fit.name() != 'WIDTH_FULL')}">
+<g:if test="${c.tag || c.cssStyle || (c.keepAspectRatio && c.fit && c.fit.name() != 'FULL')}">
     <g:if test="${c.tag}">
         <span class="component-image-tag badge" style="${c.tagCssStyle.encodeAsHTML()}">${c.tag}</span>
     </g:if>

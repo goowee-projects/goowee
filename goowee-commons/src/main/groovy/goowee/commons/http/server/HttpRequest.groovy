@@ -90,6 +90,23 @@ class HttpRequest {
     }
 
     /**
+     * Parses the request body as a JSON map.
+     *
+     * @param request the HttpServletRequest containing the JSON body
+     * @return a Map representing the JSON body
+     */
+    static Map bodyToMap(HttpServletRequest request) {
+        StringBuilder body = new StringBuilder()
+        BufferedReader reader = request.getReader()
+        String line
+        while ((line = reader.readLine()) != null) {
+            body.append(line)
+        }
+
+        return new JsonSlurper().parseText(body.toString()) as Map
+    }
+
+    /**
      * Parses the content of a JSON part into a Map.
      *
      * @param request the HttpServletRequest

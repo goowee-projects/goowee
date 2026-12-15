@@ -24,6 +24,7 @@ import java.awt.image.BufferedImage
 /**
  * Holds the fields, tables, images, format, and metadata used to render a document.
  * PDF output is enabled by default.
+ * @author Gianluca Sartori
  */
 @CompileStatic
 class DocumentGeneratorData {

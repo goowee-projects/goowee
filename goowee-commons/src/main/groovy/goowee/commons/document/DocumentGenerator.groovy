@@ -49,6 +49,8 @@ import java.nio.file.Path
 
 /**
  * Static helpers for rendering Word templates to DOCX and PDF files.
+ * @author Gianluca Sartori
+ * @author Francesco Piceghello
  */
 @CompileStatic
 class DocumentGenerator {

@@ -18,7 +18,7 @@
  */
 package goowee.printing
 
-import goowee.commons.utils.RestUtils
+import goowee.commons.http.server.HttpRequest
 import goowee.elements.ElementsController
 import goowee.elements.components.TableRow
 import goowee.elements.contents.ContentTable
@@ -169,7 +169,7 @@ class PrintingQueueController implements ElementsController {
                 return
             }
 
-            Map body = RestUtils.jsonBodyToMap(request)
+            Map body = HttpRequest.bodyToMap(request)
 
             if (body) {
                 Map printed = body.result as Map

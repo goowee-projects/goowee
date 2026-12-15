@@ -18,6 +18,7 @@ import groovy.transform.CompileStatic
 
 /**
  * Stores image bytes and optional dimensions for an image field in a generated document.
+ * @author Gianluca Sartori
  */
 @CompileStatic
 class DocumentGeneratorImage {

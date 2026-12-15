@@ -1,0 +1,214 @@
+ifeval::["{docname}" == "index"]
+:first-application-xref: #first-application
+endif::[]
+ifeval::["{docname}" != "index"]
+:first-application-xref: b.first-application.adoc#first-application
+endif::[]
+
+[[crud]]
+== Application API
+
+The `MovieController` from xref:{first-application-xref}[First Application] delegates its operations to `MovieService`, which uses Grails Data (GORM). The controller and interface stay the same when the service uses a different backend. The following sections show three ways to implement that service for the same `TMovie` records.
+
+=== Grails Data Services
+
+https://grails.apache.org/docs/latest/grails-data/hibernate5/manual/index.html#dataServices[Grails Data Services,window=_blank] generate common persistence methods from an abstract service declaration. Put application-specific logic, such as validation and conversion from controller parameters, in concrete methods.
+
+.grails-app/services/MovieDataService.groovy
+[source,groovy]
+----
+import grails.gorm.multitenancy.CurrentTenant
+import grails.gorm.services.Service
+import grails.gorm.transactions.Transactional
+
+@CurrentTenant
+@Transactional
+@Service(TMovie)
+abstract class MovieDataService {
+
+    abstract TMovie get(Serializable id)
+    abstract List<TMovie> list(Map args)
+    abstract Long count()
+    abstract TMovie save(TMovie movie)
+    abstract TMovie delete(Serializable id)
+
+    TMovie create(Map properties) {
+        TMovie movie = new TMovie(properties)
+        movie.validate()
+        if (movie.hasErrors()) return movie
+        return save(movie)
+    }
+
+    TMovie update(Serializable id, Map properties) {
+        TMovie movie = get(id)
+        if (!movie) return null
+        movie.properties = properties
+        movie.validate()
+        if (movie.hasErrors()) return movie
+        return save(movie)
+    }
+}
+----
+
+Grails implements the abstract methods based on their names and signatures. Add query methods such as `findAllByTitleLike` or `countByReleased` when the service needs filtering and pagination. The `PersonDataService` in `app-test` demonstrates derived methods and concrete create/update logic.
+
+=== Web Services
+
+When movie data is owned by a remote service, implement the same service operations by calling its HTTP API. `goowee.commons.http.client.HttpClient` is a high-level client built on Apache HTTP Client 5. It is compatible with https://sap.github.io/cloud-sdk/docs/java/features/connectivity/http-client[SAP BTP,window=_blank], so it can call services through a BTP Destination.
+
+This is only one example: choose the HTTP client that best fits your application. Alternatives include https://hc.apache.org/httpcomponents-client-5.5.x/[Apache HttpClient 5,window=_blank] and Spring's https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-restclient[`RestClient`,window=_blank], https://docs.spring.io/spring-framework/reference/web/webflux-webclient.html[`WebClient`,window=_blank], https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#rest-resttemplate[`RestTemplate`,window=_blank], or https://docs.spring.io/spring-framework/reference/integration/rest-clients.html#http-interface[HTTP Service Clients,window=_blank]. See the https://docs.spring.io/spring-framework/reference/integration/rest-clients.html[Spring REST Clients reference,window=_blank] for an overview.
+
+.grails-app/services/MovieService.groovy
+[source,groovy]
+----
+import goowee.commons.http.client.HttpClient
+import goowee.commons.http.client.HttpRequest
+import groovy.transform.CompileStatic
+import org.apache.hc.client5.http.impl.classic.CloseableHttpClient
+
+@CompileStatic
+class MovieService {
+
+    String movieApiUrl
+
+    Map get(Serializable id) {
+        return find(id: id)
+    }
+
+    Map find(Map filterParams) {
+        CloseableHttpClient client = HttpClient.create()
+        try {
+            HttpRequest request = HttpRequest.GET("${movieApiUrl}/movies")
+            filterParams.each { key, value -> request.query(key.toString(), value) }
+            def response = HttpClient.call(
+                client,
+                request,
+            )
+            if (!response.ok) throw new IllegalStateException("Movie API returned ${response.status}")
+            return (response.body as List<Map>).first()
+        } finally {
+            client.close()
+        }
+    }
+
+    List<Map> list(Map filterParams = [:], Map fetchParams = [:]) {
+        CloseableHttpClient client = HttpClient.create()
+        try {
+            HttpRequest request = HttpRequest.GET("${movieApiUrl}/movies")
+            (filterParams + fetchParams).each { key, value -> request.query(key.toString(), value) }
+            def response = HttpClient.call(client, request)
+            if (!response.ok) throw new IllegalStateException("Movie API returned ${response.status}")
+            return response.body as List<Map>
+        } finally {
+            client.close()
+        }
+    }
+
+    Number count(Map filterParams = [:]) {
+        CloseableHttpClient client = HttpClient.create()
+        try {
+            HttpRequest request = HttpRequest.GET("${movieApiUrl}/movies/count")
+            filterParams.each { key, value -> request.query(key.toString(), value) }
+            def response = HttpClient.call(client, request)
+            if (!response.ok) throw new IllegalStateException("Movie API returned ${response.status}")
+            return response.body as Number
+        } finally {
+            client.close()
+        }
+    }
+
+    def create(Map movie) {
+        return call(HttpRequest.POST("${movieApiUrl}/movies").body(movie))
+    }
+
+    def update(Serializable id, Map movie) {
+        return call(HttpRequest.PUT("${movieApiUrl}/movies/${id}").body(movie))
+    }
+
+    def delete(Serializable id) {
+        return call(HttpRequest.DELETE("${movieApiUrl}/movies/${id}"))
+    }
+
+    private call(HttpRequest request) {
+        CloseableHttpClient client = HttpClient.create()
+        try {
+            def response = HttpClient.call(client, request)
+            if (!response.ok) throw new IllegalStateException("Movie API returned ${response.status}")
+            return response.body
+        } finally {
+            client.close()
+        }
+    }
+}
+----
+
+This example expects `movieApiUrl` to be configured with the remote API base URL. Add the authentication headers and BTP Destination configuration required by the target environment. `HttpRequest` supports query parameters, headers and request bodies; `HttpClient.call` can decode JSON responses. Adapt the response mapping and error handling to the remote API contract.
+
+=== SQL
+
+`goowee.commons.utils.SqlUtils` provides basic `get`, `list`, `count`, `create`, `update` and `delete` operations using a `DataSource`. Groovy also provides the `groovy.sql.Sql` API for writing SQL queries; see the http://docs.groovy-lang.org/latest/html/documentation/sql-userguide.html[official Groovy SQL documentation,window=_blank]. This service keeps the SQL details out of the controller:
+
+.grails-app/services/MovieService.groovy
+[source,groovy]
+----
+import goowee.commons.utils.SqlUtils
+import groovy.sql.GroovyRowResult
+import groovy.transform.CompileStatic
+
+import javax.sql.DataSource
+
+@CompileStatic
+class MovieService {
+
+    DataSource dataSource
+    private static final String TABLE = 'movie'
+
+    GroovyRowResult get(Serializable id) {
+        return find(id: id)
+    }
+
+    GroovyRowResult find(Map filterParams) {
+        return SqlUtils.list(dataSource, TABLE, filterParams, [max: 1]).find()
+    }
+
+    List<GroovyRowResult> list(Map filterParams = [:], Map fetchParams = [:]) {
+        return SqlUtils.list(dataSource, TABLE, filterParams, fetchParams)
+    }
+
+    Integer count(Map filters = [:]) {
+        return SqlUtils.count(dataSource, TABLE, filters)
+    }
+
+    List<List<Object>> create(Map values) {
+        return SqlUtils.create(dataSource, TABLE, values)
+    }
+
+    Integer update(Serializable id, Map values) {
+        return SqlUtils.update(dataSource, TABLE, [id: id], values)
+    }
+
+    Integer delete(Serializable id) {
+        return SqlUtils.delete(dataSource, TABLE, [id: id])
+    }
+}
+----
+
+`TABLE` must match the physical table name configured for the domain class and the current database schema. The `CrudSqlController` in `app-test` shows `SqlUtils` in use with filters, sorting, paging and related records.
+
+For custom queries, Groovy's multiline GStrings can bind interpolated values as parameters when passed directly to `groovy.sql.Sql` methods such as `rows` or `execute`. This keeps values separate from SQL syntax and prevents SQL injection:
+
+[source,groovy]
+----
+String title = params.title
+def movies = sql.rows("""
+    SELECT id, title, released
+    FROM movie
+    WHERE title = ${title}
+""")
+----
+
+Use this parameter binding for custom SQL. Do not construct query text by concatenating untrusted values. `SqlUtils` is intended for its documented basic CRUD methods; its table and column identifiers must come from trusted application code.
+
+=== Custom
+
+The service layer contains the application's business logic, while its implementation can use any approach that fits the requirements. Beyond Grails Data Services, web services and SQL, you can implement a service using the wide range of APIs available in the Java ecosystem, including Java libraries and other systems your application integrates with. Keep the controller focused on handling the UI request and let the service coordinate the chosen APIs and business rules.

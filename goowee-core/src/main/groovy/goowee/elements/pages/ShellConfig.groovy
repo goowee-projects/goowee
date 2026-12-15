@@ -22,6 +22,7 @@ import groovy.transform.CompileStatic
 
 @CompileStatic
 class ShellConfig implements Serializable {
+    String tenantId
     ShellConfigFeatures features = new ShellConfigFeatures()
     ShellConfigLanguages languages = new ShellConfigLanguages()
     ShellConfigDisplay display = new ShellConfigDisplay()

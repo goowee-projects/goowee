@@ -41,7 +41,6 @@ class CrudSqlController implements ElementsController {
 
     @PostConstruct
     void init() {
-//        gooweeApplication.registerPrettyPrinter('COMPANY', '${it.name} (${it.date_created.toLocalDate().year})')
         gooweeApplication.registerPrettyPrinter('COMPANY', '${it.name}')
         gooweeApplication.registerTransformer('COMPANY') { value ->
             Map r = SqlUtils.get(dataSource, tblCompany, [id: value])
@@ -74,7 +73,7 @@ class CrudSqlController implements ElementsController {
                 addField(
                     class: TextField,
                     id: 'name',
-                    help: 'Need help? Enter the company name! :)',
+                    help: 'Need help? Enter the company name.',
                     cols: 8,
                 )
             }
@@ -87,7 +86,6 @@ class CrudSqlController implements ElementsController {
                 address: 'desc',
             ]
             columns = [
-                'company_id',
                 'name',
                 'picture',
                 'address',
@@ -144,12 +142,6 @@ class CrudSqlController implements ElementsController {
                 prettyPrinter: 'COMPANY',
             )
             addField(
-                class: MoneyField,
-                id: 'price',
-                transformer: 'MONEY',
-                defaultValue: '3,3'
-            )
-            addField(
                 class: TextField,
                 id: 'name',
             )
@@ -190,17 +182,23 @@ class CrudSqlController implements ElementsController {
     }
 
     private static Map cleanupValues(Map values) {
-        // Excluding Grails params
-        values.remove('controller')
-        values.remove('action')
-        values.remove('id')
-
-        // Excluding Command properties
-        values.remove('constraintsMap')
-        values.remove('errors')
-        values.remove('class')
-
-        return values
+        // Keep only columns accepted by the person table; Validateable adds helper properties.
+        return values.subMap([
+            'version',
+            'company_id',
+            'salary_currency',
+            'distance_km_unit',
+            'name',
+            'address',
+            'postcode',
+            'salary_amount',
+            'distance_km_amount',
+            'date_start',
+            'date_end',
+            'active',
+            'picture',
+            'date_created',
+        ])
     }
 
     def create() {
@@ -231,7 +229,6 @@ class CrudSqlController implements ElementsController {
     def edit() {
         def c = buildForm(create: false)
         c.form.values = SqlUtils.get(dataSource, tblPerson, [id: params.id])
-        c.form.controls.price.value = new Money(5.1)
         display content: c, modal: true
     }
 

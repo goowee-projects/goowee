@@ -191,11 +191,7 @@ class CrudDataServicesController implements ElementsController {
             return
         }
 
-        if (params.embedded) {
-            display returnPoint(person: obj.id) + [modal: true]
-        } else {
-            display action: 'index'
-        }
+        display action: 'index'
     }
 
     def onEdit() {

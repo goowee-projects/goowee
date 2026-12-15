@@ -48,7 +48,7 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
 
     Shell getShell() {
         Shell shell = pageService.mainPage as Shell
-        return shell ?: createShell()
+        return shell?.config?.tenantId == tenantService.currentTenantId ? shell : createShell()
     }
 
     private Shell createShell() {
@@ -67,6 +67,7 @@ class ShellService implements WebRequestAware, LinkGeneratorAware {
 
     private ShellConfig readConfig() {
         ShellConfig shellConfig = new ShellConfig()
+        shellConfig.tenantId = tenantService.currentTenantId
 
         // These are not cloned, we will have direct access to the servletContext objects
         shellConfig.features.user = gooweeApplication.userFeatures

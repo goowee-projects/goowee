@@ -15,6 +15,8 @@ include::chapters/a.quick-start.adoc[]
 
 include::chapters/b.first-application.adoc[]
 
+include::chapters/c.crud.adoc[]
+
 include::chapters/c.printing.adoc[]
 
 include::chapters/z.api-reference.adoc[]

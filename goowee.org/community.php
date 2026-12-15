@@ -166,9 +166,9 @@ $csrfToken = $_SESSION['community_csrf_token'];
             <span class="brand-name">goowee</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Quickstart</a>
+            <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Start</a>
             <a href="documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
-            <a href="community.php" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Community</a>
+            <a href="community.php" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Connect</a>
             <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         </nav>
         <div class="theme-switch" role="group" aria-label="Color theme">
@@ -180,7 +180,7 @@ $csrfToken = $_SESSION['community_csrf_token'];
 
     <section class="community-page" aria-labelledby="community-title">
         <div class="community-hero">
-            <p class="eyebrow">Goowee Community</p>
+            <p class="eyebrow">Community</p>
             <h1 id="community-title">Get an invitation</h1>
         </div>
 
@@ -199,7 +199,7 @@ $csrfToken = $_SESSION['community_csrf_token'];
                 </div>
             <?php endif; ?>
 
-            <p class="community-card-note">We'd love to have you join our team on Slack. Submit the form below to receive an invitation email from Slack. If you don't already have a Slack account, you'll need to create a free one as part of the process.</p>
+            <p class="community-card-note">We'd love to have you join our community on Slack. Submit the form below to receive an invitation email from Slack. If you don't already have a Slack account, you'll need to create a free one as part of the process.</p>
             <p class="community-card-login">Already a user? <a href="https://goowee-community.slack.com/" target="_blank" rel="noopener noreferrer">Login here</a>.</p>
             <form class="community-form" action="community.php" method="post">
                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($csrfToken) ?>"/>

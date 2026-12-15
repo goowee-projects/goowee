@@ -270,7 +270,7 @@ class PersonController implements ElementsController {
 
 Use https://gorm.grails.org/["Grails Data (GORM), the Grails Object Relational Mapper",window=_blank] to map database tables to domain classes.
 
-In Grails 8, domain properties are nullable by default. Add `nullable: false` to the constraints for required properties; leave optional properties out of the constraints.
+Since Grails 8, domain properties are nullable by default. Add `nullable: false` to the constraints for required properties; leave optional properties out of the constraints.
 
 [source, groovy]
 ./grails-app/domain/TPerson.groovy

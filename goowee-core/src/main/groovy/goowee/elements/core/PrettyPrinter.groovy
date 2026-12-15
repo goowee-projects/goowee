@@ -24,6 +24,7 @@ import groovy.text.SimpleTemplateEngine
 import groovy.text.Template
 import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
+import org.grails.orm.hibernate.cfg.GrailsHibernateUtil
 import org.springframework.context.i18n.LocaleContextHolder
 import org.springframework.validation.ObjectError
 
@@ -258,7 +259,8 @@ class PrettyPrinter {
             template = getTemplate(prettyPrinter)
 
         } else {
-            Class clazz = value.getClass()
+            Object object = GrailsHibernateUtil.unwrapIfProxy(value)
+            Class clazz = object.getClass()
             String className = Elements.getDomainClassName(clazz)
             template = getTemplate(className)
         }

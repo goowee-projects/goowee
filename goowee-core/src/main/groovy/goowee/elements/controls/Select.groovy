@@ -542,7 +542,8 @@ class Select extends Control {
             result.prettyPrinter = args.prettyPrinter
 
         } else if (firstItem) {
-            result.prettyPrinter = firstItem.getClass()
+            Object prettyPrinterItem = GrailsHibernateUtil.unwrapIfProxy(firstItem)
+            result.prettyPrinter = prettyPrinterItem.getClass()
 
             if (PrettyPrinter.isRegistered(result.prettyPrinter)) {
                 result.renderTextPrefix = false

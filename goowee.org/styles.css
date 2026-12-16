@@ -1859,7 +1859,7 @@ html[data-theme="dark"] .documentation-card {
     padding: 24px;
     border: 1px solid rgba(37, 90, 168, 0.12);
     border-radius: 12px;
-    background: url("images/where-should-i-click-cover.jpg") center / cover;
+    background: url("images/goowee-cookbook-light.jpg") center / cover;
     background-size: auto calc(100% + 1rem);
     color: var(--primary-background-color) !important;
     font-size: 16px;
@@ -2212,7 +2212,7 @@ html[data-theme="dark"] .quickstart-site-page .page-background {
     width: max(calc(100vw + 32px), calc(177.7vh + 32px));
     height: calc(100vh + 32px);
     filter: blur(28px);
-    background-image: url("images/goowee-docs.jpg");
+    background-image: url("images/goowee-docs-light.jpg");
 }
 
 html[data-theme="dark"] .documentation-page .page-background {
@@ -2229,7 +2229,7 @@ html[data-theme="dark"] .documentation-page .page-background {
             color-mix(in srgb, var(--page) 50%, transparent),
             color-mix(in srgb, var(--page) 50%, transparent)
         ),
-        url("images/where-should-i-click-cover.jpg");
+        url("images/goowee-cookbook-light.jpg");
 }
 
 html[data-theme="dark"] .cookbook-page .page-background {

@@ -185,8 +185,6 @@ $csrfToken = $_SESSION['community_csrf_token'];
         </div>
 
         <div class="feature-card community-card">
-            <h2>Request your invite</h2>
-
             <?php if ($success): ?>
                 <p class="community-notice" role="status">Thanks! Your request has been sent. We will email your invitation soon.</p>
             <?php endif; ?>

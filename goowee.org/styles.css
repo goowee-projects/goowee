@@ -1064,7 +1064,6 @@ body {
 
 .community-card > p.community-card-note {
     max-width: none;
-    margin: 20px 0 0;
 }
 
 .community-card > p.community-card-login {
@@ -1789,13 +1788,11 @@ html[data-theme="dark"] .documentation-grid > a {
 
 .goowee-site .documentation-card {
     order: 1;
-    display: flex;
+    position: relative;
+    display: grid;
     width: 100%;
     min-height: 180px;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 8px;
+    place-items: center;
     padding: 24px 28px;
     border-radius: 14px;
     background: rgba(37, 90, 168, 0.70);
@@ -1829,10 +1826,16 @@ html[data-theme="dark"] .documentation-grid > a {
 }
 
 .documentation-card-description {
-    max-width: 760px;
-    font-size: 23px;
-    font-weight: 400;
-    line-height: 1.5;
+    position: absolute;
+    top: 24px;
+    left: 50%;
+    width: min(760px, calc(100% - 48px));
+    transform: translateX(-50%);
+    font-size: 16px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+    text-align: center;
+    text-transform: uppercase;
 }
 
 html[data-theme="dark"] .documentation-card {
@@ -1856,7 +1859,7 @@ html[data-theme="dark"] .documentation-card {
     padding: 24px;
     border: 1px solid rgba(37, 90, 168, 0.12);
     border-radius: 12px;
-    background: url("images/where-should-i-click-cover.png") center / cover;
+    background: url("images/where-should-i-click-cover.jpg") center / cover;
     background-size: auto calc(100% + 1rem);
     color: var(--primary-background-color) !important;
     font-size: 16px;
@@ -1884,9 +1887,11 @@ html[data-theme="dark"] .documentation-cover {
 
 .recipe-card {
     display: flex;
-    min-height: 250px;
+    height: 265px;
+    min-height: 265px;
     flex-direction: column;
     align-items: flex-start;
+    overflow: hidden;
     padding: 28px;
     color: var(--ink) !important;
     text-decoration: none;
@@ -1906,8 +1911,14 @@ html[data-theme="dark"] .documentation-cover {
 }
 
 .recipe-card h2 {
+    display: -webkit-box;
+    width: 100%;
     margin: 24px 0 8px;
+    overflow: hidden;
     font-size: 23px;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 .recipe-card p,
@@ -1915,6 +1926,15 @@ html[data-theme="dark"] .documentation-cover {
     margin: 0 0 20px;
     color: var(--muted);
     line-height: 1.65;
+}
+
+.recipe-card p {
+    display: -webkit-box;
+    width: 100%;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
 }
 
 .recipe-read {
@@ -2008,6 +2028,7 @@ html[data-theme="dark"] .recipe-detail {
 
 .recipe-content p {
     color: var(--muted);
+    font-size: 17px;
     line-height: 1.7;
 }
 
@@ -2124,23 +2145,18 @@ html[data-theme="dark"] .recipe-code .hljs-comment {
     .goowee-site .documentation-card {
         min-width: 0;
         min-height: 190px;
-        gap: 8px;
         padding: 20px 16px;
         font-size: clamp(24px, 6vw, 32px);
-    }
-
-    .documentation-card-icon {
-        font-size: 0.9em;
-    }
-
-    .documentation-card-description {
-        font-size: 20px;
     }
 
     .documentation-cover {
         min-height: 300px;
         padding: 28px;
         background-position: calc(50% - 2rem) center;
+    }
+
+    .documentation-card-description {
+        top: 28px;
     }
 }
 
@@ -2196,7 +2212,7 @@ html[data-theme="dark"] .quickstart-site-page .page-background {
     width: max(calc(100vw + 32px), calc(177.7vh + 32px));
     height: calc(100vh + 32px);
     filter: blur(28px);
-    background-image: url("images/goowee-docs-light.jpg");
+    background-image: url("images/goowee-docs.jpg");
 }
 
 html[data-theme="dark"] .documentation-page .page-background {
@@ -2213,7 +2229,7 @@ html[data-theme="dark"] .documentation-page .page-background {
             color-mix(in srgb, var(--page) 50%, transparent),
             color-mix(in srgb, var(--page) 50%, transparent)
         ),
-        url("images/where-should-i-click-cover.png");
+        url("images/where-should-i-click-cover.jpg");
 }
 
 html[data-theme="dark"] .cookbook-page .page-background {
@@ -2297,6 +2313,3 @@ html[data-theme="dark"] .cookbook-page .page-background {
     -webkit-backdrop-filter: blur(12px);
 }
 
-.documentation-page .documentation-cover {
-    display: none;
-}

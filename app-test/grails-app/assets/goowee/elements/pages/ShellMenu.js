@@ -3,6 +3,7 @@ class ShellMenu extends Component {
     static initialize($element, $root) {
         let $menu = $('#shell-menu-items');
         Utils.mountSimpleBar($menu[0]);
+        $menu.find('.simplebar-content-wrapper').removeAttr('tabindex');
     }
 
     static finalize($element, $root) {

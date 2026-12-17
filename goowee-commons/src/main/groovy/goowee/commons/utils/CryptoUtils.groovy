@@ -53,12 +53,13 @@ class CryptoUtils {
      *
      * <p>Usage example:</p>
      * <pre>{@code
-     * byte[] key = CryptoUtils.generateAESKey(32)
+     * byte[] key = CryptoUtils.generateAESKey()
      *}</pre>
      */
-    static byte[] generateAESKey(int bytes = 32) {
-        byte[] key = new byte[bytes]
-        new SecureRandom().nextBytes(key)
+    static byte[] generateAESKey() {
+        byte[] key = new byte[32]
+        SecureRandom secureRandom = new SecureRandom()
+        secureRandom.nextBytes(key)
         return key
     }
 

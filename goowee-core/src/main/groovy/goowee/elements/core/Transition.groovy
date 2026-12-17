@@ -312,20 +312,30 @@ class Transition implements WebRequestAware {
      * Adds a command to add CSS classes to the specified component.
      *
      * @param component the identifier of the target component
-     * @param name of the CSS class to add
+     * @param cssClass the CSS class to add
      */
     void addCssClass(String component, String cssClass) {
-        call(component, 'addCssClass', [value: cssClass])
+        addCommand(
+            TransitionCommandMethod.CALL,
+            component,
+            'addCssClass',
+            cssClass,
+        )
     }
 
     /**
      * Adds a command to remove CSS classes to the specified component.
      *
      * @param component the identifier of the target component
-     * @param name of the CSS class to remove
+     * @param cssClass the CSS class to remove
      */
     void removeCssClass(String component, String cssClass) {
-        call(component, 'removeCssClass', [value: cssClass])
+        addCommand(
+            TransitionCommandMethod.CALL,
+            component,
+            'removeCssClass',
+            cssClass,
+        )
     }
 
     /**

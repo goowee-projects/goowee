@@ -237,11 +237,11 @@ class Component {
         }
     }
 
-    static addCssClass($element, valueMap) {
-        $element.addClass(valueMap.value);
+    static addCssClass($element, value) {
+        $element.addClass(value);
     }
 
-    static removeCssClass($element, valueMap) {
-        $element.removeClass(valueMap.value);
+    static removeCssClass($element, value) {
+        $element.removeClass(value);
     }
 }

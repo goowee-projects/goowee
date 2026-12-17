@@ -574,3 +574,19 @@ The `display` method is a key Goowee feature. It renders the GUI on the server a
 |
 |Scroll behavior to apply after rendering the destination content.
 |===
+
+When `message` or `confirmMessage` is provided, `display()` uses the invocation options in the same argument map to create an `InvocationDefinition`. These options define the action run when the user clicks the informational message or confirms the dialog. Pass them at the top level; do not nest them under `onClick` or `onClickConfirm`.
+
+[source,groovy]
+----
+display message: 'You will be redirected to "CRUD View"',
+    controller: 'crud',
+    modal: true,
+    large: true
+
+display confirmMessage: 'sandbox.message.with.params',
+    messageArgs: [params.name],
+    controller: 'table',
+    modal: true,
+    large: true
+----

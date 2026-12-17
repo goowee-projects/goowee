@@ -73,8 +73,6 @@ Each component extends the base class `Component`, so all components share the f
 ==== Transitions
 
 
-Common CSS helpers are available for any component: `t.addCssClass(component, cssClass)` and `t.removeCssClass(component, cssClass)`.
-
 ===== Properties
 
 [cols="2,8a"]
@@ -106,8 +104,11 @@ Common CSS helpers are available for any component: `t.addCssClass(component, cs
 |===
 |Metodo|Descrizione
 
-|—
-|No client methods are available through `t.call()`.
+|`addCssClass(value)`
+|Adds `value` to the target component's CSS classes. Use it directly with `t.addCssClass('component', value)`.
+
+|`removeCssClass(value)`
+|Removes `value` from the target component's CSS classes. Use it directly with `t.removeCssClass('component', value)`.
 |===
 
 === Grid

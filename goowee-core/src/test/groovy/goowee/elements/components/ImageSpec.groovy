@@ -41,16 +41,26 @@ class ImageSpec extends Specification {
 
     void 'configures an optional tag and its placement'() {
         when:
-        Image image = new Image(id: 'logo', image: 'logo.png', tag: 'Tenant', tagPlacement: ImageTag.TOP_RIGHT)
+        Image image = new Image(id: 'logo', image: 'logo.png', tagText: 'Tenant', tag: ImageTag.TOP_RIGHT)
 
         then:
-        image.tag == 'Tenant'
-        image.tagPlacement == ImageTag.TOP_RIGHT
+        image.tagText == 'Tenant'
+        image.tag == ImageTag.TOP_RIGHT
     }
 
-    void 'defaults the tag placement to the bottom center'() {
+    void 'defaults tag placement to the bottom center when tag text is provided'() {
         expect:
-        new Image(id: 'logo', image: 'logo.png').tagPlacement == ImageTag.BOTTOM_CENTER
+        new Image(id: 'logo', image: 'logo.png', tagText: 'Tenant').tag == ImageTag.BOTTOM_CENTER
+    }
+
+    void 'does not configure a tag by default'() {
+        expect:
+        new Image(id: 'logo', image: 'logo.png').tag == null
+    }
+
+    void 'configures a tag without text when its position is provided'() {
+        expect:
+        new Image(id: 'logo', image: 'logo.png', tag: ImageTag.TOP_RIGHT).tag == ImageTag.TOP_RIGHT
     }
 
     void 'includes padding in the image tag inset'() {
@@ -107,7 +117,7 @@ class ImageSpec extends Specification {
         Image image = new Image(
             id: 'logo',
             image: 'logo.png',
-            tag: 'Tenant',
+            tagText: 'Tenant',
             tagBackgroundColor: '#112233',
             tagTextColor: '#ffffff',
         )
@@ -121,7 +131,7 @@ class ImageSpec extends Specification {
         Image image = new Image(
             id: 'logo',
             image: 'logo.png',
-            tag: 'Tenant',
+            tagText: 'Tenant',
             tagBackgroundColor: 'var(--tenant-tag-bg)',
             tagTextColor: 'var(--tenant-tag-text)',
         )

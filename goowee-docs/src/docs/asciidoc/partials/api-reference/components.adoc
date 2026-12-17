@@ -69,7 +69,47 @@ Each component extends the base class `Component`, so all components share the f
 |Configures an event. See <<events>>.
 |===
 
-[[grid]]
+
+==== Transitions
+
+
+Common CSS helpers are available for any component: `t.addCssClass(component, cssClass)` and `t.removeCssClass(component, cssClass)`.
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setVisible(value)`
+|Sets visibility with `t.set('component', 'visible', value)`.
+
+|`setDisplay(value)`
+|Sets layout display with `t.set('component', 'display', value)`.
+
+|`setReadonly(value)`
+|Sets readonly state with `t.set('component', 'readonly', value)`.
+
+|`setBackgroundColor(value)`
+|Sets the background color with `t.set('component', 'backgroundColor', value)`.
+
+|`setTextColor(value)`
+|Sets the text color with `t.set('component', 'textColor', value)`.
+
+|`setFocus(value)`
+|Sets focus with `t.set('component', 'focus', value)`; `t.setFocus('component')` is a shortcut to focus it.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Grid
 A `Grid` lays out components in responsive columns using the Bootstrap grid system. Create each column with `addColumn(Map)`, then add components to it in sequence with `GridColumn.addComponent(Map)`. Configure column breakpoints and row height in `addColumn(Map)`.
 
@@ -181,7 +221,40 @@ Here, the click event belongs to the outer `cardColumn`, so clicks on either com
 |Sets all default column spans. With no arguments, the values are `12`, `6`, `4`, `4`, `3`, and `2` respectively.
 |===
 
-[[grid-column]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No additional component-specific property setters are available through `t.set()`.
+
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`increment(args)`
+|Adds or updates columns from a transition payload; `args.component` identifies the incoming column.
+
+|`removeColumn(args)`
+|Removes the column identified by `args.id`; `args.timeout` optionally delays removal.
+
+|`addClass(args)`
+|Adds `args.cssClass` to the column identified by `args.id`; `args.timeout` optionally delays the change.
+
+|`removeClass(args)`
+|Removes `args.cssClass` from the column identified by `args.id`; `args.timeout` optionally delays the change.
+|===
+
 === GridColumn
 A `GridColumn` is returned by `Grid.addColumn()` and holds its child components in insertion order. It has no child layout logic; set its breakpoint spans and row height when calling `Grid.addColumn()`. Its breakpoint values override the corresponding values set on the parent `Grid`; unset values inherit from the grid.
 
@@ -213,7 +286,29 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds its child components 
 |Triggered by a mouse click or finger tap. Configure it with `onClick` when adding the column.
 |===
 
-[[header_]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|`GridColumn` is a server-side column descriptor and has no client-side transition methods of its own. Use the parent `Grid` methods to add, update, or remove columns.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Header
 A `Header` can be used in two places. Add it directly to a `Content` to display a page-level title and optional navigation buttons. Add it to a `Form` with `addField(Map)` to display a section heading. `ContentHeader` and its subclasses, such as `ContentForm`, add the page-level header automatically.
 
@@ -294,7 +389,31 @@ formContent.form.addField(
 |Removes the nextButton. Does nothing if no nextButton has been added.
 |===
 
-[[table]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setTitle(value)`
+|Sets the title with `t.set('component', 'title', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Table
 A `Table` is a convenient way to display a recordset.
 
@@ -761,7 +880,37 @@ c.table.with {
 ----
 <1> See <<button>> for all the `Button` properties
 
-[[table-filters]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No additional component-specific property setters are available through `t.set()`.
+
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setValueByIndex(args)`
+|Updates a cell using `args.row`, `args.column`, and `args.value`; call it with `t.call`.
+
+|`setValueByKey(args)`
+|Updates a cell using `args.keyName`, `args.keyValue`, `args.column`, and `args.value`; call it with `t.call`.
+
+|`setHtmlByKey(args)`
+|Updates a cell's HTML using the same arguments as `setValueByKey`; call it with `t.call`.
+|===
+
 === TableFilters
 Each table can have its own search `Form` to filter results. When the filters are submitted, the action that contains them is reloaded, and their values are available in the Grails `params` map.
 
@@ -839,7 +988,36 @@ c.table.with {
 |Sets the filter control's value and synchronizes it with the action session and request parameters. The parent `Table` exposes these operations as `getFilter()` and `setFilter()`.
 |===
 
-[[form]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setErrors(value) (inherited)`
+|Inherits the error setter from `Form`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`resetErrors()`
+|Clears displayed errors with `t.call('component', 'resetErrors')`.
+
+|`fold()`
+|Folds the filters with `t.call('component', 'fold')`.
+
+|`unfold()`
+|Unfolds the filters with `t.call('component', 'unfold')`.
+|===
+
 === Form
 A `Form` lays out <<components>> and <<controls>> in a 12-column grid for arranging form fields horizontally.
 
@@ -937,7 +1115,31 @@ properties before assigning `optionsFromRecordset`, `optionsFromList`, or
 See <<form-field>> and <<controls>>.
 |===
 
-[[form-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setErrors(value)`
+|Displays the errors in `value.errors`; call it with `t.set('component', 'errors', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`resetErrors()`
+|Clears displayed errors with `t.call('component', 'resetErrors')`.
+|===
+
 === FormField
 A form field wraps a `Control` with a label and places it in the grid. A `FormField` is created automatically whenever you add a field to a `Form` using its `addField()` method.
 
@@ -1008,7 +1210,43 @@ A form field wraps a `Control` with a label and places it in the grid. A `FormFi
 |If the `Control` is a `multiline` one we can set how many lines it is going to occupy
 |===
 
-[[button]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setLabel(value)`
+|Sets the label with `t.set('component', 'label', value)`.
+
+|`setNullable(value)`
+|Sets nullable state with `t.set('component', 'nullable', value)`.
+
+|`setError(value)`
+|Sets the error state with `t.set('component', 'error', value)`.
+
+|`setErrorMessage(value)`
+|Sets the error message with `t.set('component', 'errorMessage', value)`.
+
+|`setReadonly(value)`
+|Sets readonly state with `t.set('component', 'readonly', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Button
 Buttons let users trigger actions in the GUI. A `Button` can expose multiple actions.
 
@@ -1083,13 +1321,62 @@ c.form.with {
 |The event is triggered on mouse click or finger tab on touch devices
 |===
 
-[[menu]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setText(value)`
+|Sets button text with `t.set('component', 'text', value)`.
+
+|`setIcon(value)`
+|Sets the icon with `t.set('component', 'icon', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Menu
 A `Menu` organizes the menus in the `Shell` and `Button` components. Although it can represent a tree of parent and child items, Goowee uses only one level to group items. See <<features>>.
 
 This component is meant for internal use only.
 
-[[link]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|`Menu` has no client-side transition methods. Target its `Link` or `Button` components instead.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Link
 Links appear in `Shell` menus, `Button` actions, and `TextField` or `Select` actions. They can also be used on their own. Links and buttons share the same properties.
 
@@ -1239,7 +1526,32 @@ c.form.with {
 |The event is triggered on mouse click or finger tap on touch devices
 |===
 
-[[label]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setText(value), setIcon(value), setHtml(value), setNotification(value) (inherited)`
+|Inherits text, icon, HTML, and notification setters from `Label`.
+
+|`setReadonly(value)`
+|Enables or disables the link with `t.set('component', 'readonly', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Label
 A `Label` is a canvas for text and custom HTML.
 
@@ -1312,9 +1624,9 @@ c.form.with {
 - `LINE_WRAP` Each line will be displayed in one line until the max width of the container is reached. Line breaks are taken in consideration.
 - `LINE_BREAK` Each line will be displayed in one line. Line breaks are taken in consideration.
 |`textStyle`
-|`TextStyle`
+|`TextStyle` or `List<TextStyle>`
 |`NONE`
-|Determines the text style:
+|Determines the text style. Accepts a single style or a list of styles:
 
 - `NORMAL`
 - `BOLD`
@@ -1340,9 +1652,45 @@ c.form.with {
 |If `true` a check symbol will be displayed, otherwise the text `true` or `false` will be displayed.
 |===
 
-[[image]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setText(value)`
+|Sets the text with `t.set('component', 'text', value)`.
+
+|`setIcon(value)`
+|Sets the icon with `t.set('component', 'icon', value)`.
+
+|`setHtml(value)`
+|Sets raw HTML with `t.set('component', 'html', value)`.
+
+|`setNotification(value)`
+|Sets notification text with `t.set('component', 'notification', value)`.
+
+|`setReadonly(value)`
+|This method is a no-op for `Label`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Image
-An `Image` displays an image from a browser-readable URL or path. Set `tag` to display a label over the image, then use an `ImageTag` value to choose one of its nine positions. When `keepAspectRatio` is `true`, `fit` controls the sizing axis and crop alignment. `ImageFit.FULL` fills the field width, lets the image determine its height, and ignores `rows`. `WIDTH_TOP`, `WIDTH_MIDDLE`, and `WIDTH_BOTTOM` fill the width and crop vertically at the selected alignment. `HEIGHT_LEFT`, `HEIGHT_CENTER`, and `HEIGHT_RIGHT` fill the field height and crop horizontally at the selected alignment. The crop modes use the field height set by `rows`. Leave `fit` unset to fit the image within the field. Set `keepAspectRatio` to `false` to stretch the image to fill the field. When preserving the aspect ratio without `fit`, unused space is transparent by default; set the inherited `backgroundColor` property to fill it with a color.
+An `Image` displays an image from a browser-readable URL or path.
 
 [source,groovy]
 ----
@@ -1351,10 +1699,10 @@ c.form.with {
         class: Image,
         id: 'loginBackground',
         image: linkPublicResource('brand/login-background.jpg', false),
-        tag: 'Tenant preview',
+        tag: ImageTag.TOP_CENTER,
+        tagText: 'Login background',
         tagBackgroundColor: '#112233',
         tagTextColor: '#ffffff',
-        tagPlacement: ImageTag.TOP_CENTER,
         onClick: 'onClickLoginBackground',
         keepAspectRatio: true,
         fit: ImageFit.WIDTH_TOP,
@@ -1366,6 +1714,8 @@ c.form.with {
 ----
 
 ==== ImageTag options
+`tag` controls whether the tag is displayed and where it appears. If `tagText` is set and `tag` is omitted, the position defaults to `BOTTOM_CENTER`. Set `tag` without `tagText` to display an empty tag.
+
 [cols="1,5a"]
 |===
 |Option|Description
@@ -1399,6 +1749,8 @@ c.form.with {
 |===
 
 ==== ImageFit options
+When `keepAspectRatio` is `true`, `fit` selects how the image fills the field; see the options below. Crop modes use the field height set by `rows`. If `fit` is unset, the image fits within the field and unused space is transparent unless `backgroundColor` is set. When `keepAspectRatio` is `false`, the image stretches to fill the field.
+
 [cols="1,5a"]
 |===
 |Option|Description
@@ -1434,10 +1786,10 @@ c.form.with {
 |`String`
 |`null`
 |The browser-readable URL or path of the image to display. For a tenant public resource, use `linkPublicResource(...)`.
-|`tag`
+|`tagText`
 |`String`
 |`null`
-|Optional label displayed over the image at the position specified by `tagPlacement`.
+|Optional text displayed in the tag. A tag can also be displayed without text by setting `tag`.
 |`tagBackgroundColor`
 |`String`
 |`null`
@@ -1446,10 +1798,10 @@ c.form.with {
 |`String`
 |`null`
 |CSS text color string for the tag. Also sets its border color.
-|`tagPlacement`
+|`tag`
 |`ImageTag`
-|`ImageTag.BOTTOM_CENTER`
-|Position of the tag. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`. For positions along an edge, the tag is inset by `.25rem` plus the image's `padding`. For example, with `padding: 1`, the tag is inset by `1.25rem`.
+|`ImageTag.BOTTOM_CENTER` when `tagText` is set; otherwise `null`
+|Displays the tag at the specified position. Supported values are `BOTTOM_LEFT`, `BOTTOM_CENTER`, `BOTTOM_RIGHT`, `TOP_LEFT`, `TOP_CENTER`, `TOP_RIGHT`, `MIDDLE_LEFT`, `MIDDLE_CENTER`, and `MIDDLE_RIGHT`. For positions along an edge, the tag is inset by `.25rem` plus the image's `padding`. For example, with `padding: 1`, the tag is inset by `1.25rem`.
 |`keepAspectRatio`
 |`Boolean`
 |`true`
@@ -1473,7 +1825,30 @@ c.form.with {
 |Triggered by a mouse click or finger tap. Configure it with `onClick` when creating the image.
 |===
 
-[[timer]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setTagText(value)`
+|Updates text in an existing tag with `t.set('component', 'tagText', value)`. The image must already have a tag position set.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Timer
 A `Timer` is a link that triggers an `interval` event at a fixed interval.
 
@@ -1505,7 +1880,29 @@ A `Timer` is a link that triggers an `interval` event at a fixed interval.
 |Triggered when the configured interval elapses.
 |===
 
-[[chart]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setEnabled(value)`
+|Enables or disables the timer with `t.set('component', 'enabled', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Chart (abstract)
 The chart components supplied by `goowee-core` render data with the bundled Chart.js library. `Chart` is their abstract base; use `BarChart` or `PieChart` in an application.
 
@@ -1528,7 +1925,30 @@ The chart components supplied by `goowee-core` render data with the bundled Char
 |Background colors corresponding to the values. Values use CSS color formats accepted by Chart.js.
 |===
 
-[[bar-chart]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|`Chart` is an abstract base and has no client-side transition methods. Concrete charts inherit the shared `Component` methods.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === BarChart
 A bar chart. Set `values`, `labels`, and optionally `colors` as described for <<chart>>.
 
@@ -1543,6 +1963,55 @@ c.addComponent(
 )
 ----
 
-[[pie-chart]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No additional component-specific property setters are available through `t.set()`.
+
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === PieChart
 A pie chart. Set `values`, `labels`, and optionally `colors` as described for <<chart>>. See <<custom-components>> for an example of building a custom component around Chart.js.
+
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No additional component-specific property setters are available through `t.set()`.
+
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===

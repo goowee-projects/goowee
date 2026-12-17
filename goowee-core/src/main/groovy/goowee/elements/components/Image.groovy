@@ -33,7 +33,7 @@ import groovy.transform.CompileStatic
  * {@code backgroundColor} is specified.
  * </p>
  * <p>
- * An optional {@code tag} can be positioned with {@link ImageTag}.
+ * Optional {@code tagText} can be positioned using {@code tag} ({@link ImageTag}).
  * </p>
  *
  * @author Gianluca Sartori
@@ -46,7 +46,7 @@ class Image extends Component {
     String image
 
     /** Optional label displayed over the image. */
-    String tag
+    String tagText
 
     /** Background color of the optional image tag. */
     String tagBackgroundColor
@@ -55,7 +55,7 @@ class Image extends Component {
     String tagTextColor
 
     /** Position of the tag relative to the image. Defaults to {@link ImageTag#BOTTOM_CENTER}. */
-    ImageTag tagPlacement
+    ImageTag tag
 
     /** Whether the image preserves its aspect ratio. Defaults to {@code true}. */
     Boolean keepAspectRatio
@@ -70,19 +70,18 @@ class Image extends Component {
      * Creates an image component from the given arguments.
      *
      * @param args component arguments, including {@code image}, {@code keepAspectRatio},
-     *             {@code fit}, {@code padding}, {@code tag}, {@code tagBackgroundColor},
-     *             {@code tagTextColor}, and {@code tagPlacement} ({@link ImageTag})
+     *             {@code fit}, {@code padding}, {@code tagText}, {@code tagBackgroundColor},
+     *             {@code tagTextColor}, and {@code tag} ({@link ImageTag})
      */
     Image(Map args) {
         super(args)
 
         image = args.image
-        tag = args.tag
+        tagText = args.tagText
         tagBackgroundColor = args.tagBackgroundColor
         tagTextColor = args.tagTextColor
-        tagPlacement = args.tagPlacement == null
-            ? ImageTag.BOTTOM_CENTER
-            : (args.tagPlacement as ImageTag)
+        tag = args.tag as ImageTag
+        if (tag == null && tagText != null) tag = ImageTag.BOTTOM_CENTER
 
         Double argsPadding = args.padding as Double
         padding = (argsPadding == null || argsPadding < 0) ? 0d : argsPadding

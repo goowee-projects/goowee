@@ -75,7 +75,42 @@ Each control extends the base class `Control` and shares the following propertie
 |Configures the event used when the control is used as a `Table` filter and its value is submitted. The default event is `enter`; some controls override it.
 |===
 
-[[text-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setVisible(value), setDisplay(value), setBackgroundColor(value), setTextColor(value), setFocus(value) (inherited)`
+|Inherits the shared component property setters; see the Components reference.
+
+|`setValue(value)`
+|Sets the control value with `t.setValue('component', value)`; each concrete control implements value handling.
+
+|`setNullable(value)`
+|Sets nullable state with `t.set('component', 'nullable', value)`.
+
+|`setReadonly(value)`
+|Sets readonly state with `t.set('component', 'readonly', value)`.
+
+|`setError(value)`
+|Sets error state with `t.set('component', 'error', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === TextField
 A text field.
 
@@ -185,7 +220,33 @@ c.form.addField(
 |Triggered when the value changes
 |===
 
-[[select]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setPlaceholder(value)`
+|Sets the placeholder with `t.set('component', 'placeholder', value)`.
+
+|`setIcon(value)`
+|Sets the icon with `t.set('component', 'icon', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Select
 Displays a list of options to choose from.
 
@@ -309,7 +370,30 @@ Displays a list of options to choose from.
 |Triggered when the list opens and when the search text changes.
 |===
 
-[[select-server-search]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setOptions(value)`
+|Replaces the options with `t.set('component', 'options', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 ==== Search on server
 When a `search` event is configured, the control requests its initial options when the list opens and requests matching options as the user types. Each response must be a `Transition` that sets the `options` property on this `Select`.
 
@@ -418,7 +502,30 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[multiple-checkbox]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setText(value)`
+|Sets the checkbox label with `t.set('component', 'text', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === MultipleCheckbox
 Use this control to manage multiple checkboxes like a `Select` control with multiple options. See <<Select>>.
 
@@ -469,7 +576,31 @@ Use this control to manage multiple checkboxes like a `Select` control with mult
 |If set to `true`, renders each checkbox with the simple style.
 |===
 
-[[textarea]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setValue(value)`
+|Sets the selected values using the control value transition `t.setValue('component', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Textarea
 A text area that can span multiple lines in a form. It inherits the other <<text-field,TextField>> properties.
 
@@ -522,7 +653,29 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[upload]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === Upload
 A control to upload one or more files.
 
@@ -588,7 +741,31 @@ An empty list accepts all file types; Goowee does not define a fixed allowlist.
 |Removes all files from the client-side control. For example: `t.call('documents', 'clear')`.
 |===
 
-[[quantity-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No additional control-specific property setters are available through `t.set()`.
+
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`clear()`
+|Removes all uploaded files with `t.call('component', 'clear')`.
+|===
+
 === QuantityField
 A text field to input quantities.
 
@@ -659,7 +836,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[money-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+
+|`setUnit(value)`
+|Sets the selected unit with `t.set('component', 'unit', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setAvailableUnits(args)`
+|Replaces available units; call it with `t.call('component', 'setAvailableUnits', [units: units])`.
+|===
+
 === MoneyField
 A text field to input currency values.
 
@@ -712,7 +914,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[number-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+
+|`setValue(value)`
+|Sets a currency value with `t.setValue('component', value)`; the control formats the value as currency.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === NumberField
 A text field to manage number values. The input mode and validation pattern are generated from `decimals` and `negative`.
 
@@ -770,7 +997,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[date-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+
+|`setValue(value)`
+|Sets a number with `t.setValue('component', value)`; the control handles localized numbers.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === DateField
 A control to input a date. Its default validation pattern is `^[0-9/]*$`.
 
@@ -820,7 +1072,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[month-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setMin(value), setMax(value) (inherited)`
+|Inherits minimum and maximum setters from `DateTimeField`.
+
+|`setValue(value)`
+|Sets a date with `t.setValue('component', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === MonthField
 A control to input a month. It inherits the date and time boundaries and `autoPopulate` option from <<datetime-field>>. Its default validation pattern is `^[0-9/]*$`.
 
@@ -845,7 +1122,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[time-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setMin(value), setMax(value) (inherited)`
+|Inherits minimum and maximum setters from `DateTimeField`.
+
+|`setValue(value)`
+|Sets a month with `t.setValue('component', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === TimeField
 A control to input a time. Its default validation pattern is `^[0-9:]*$`.
 
@@ -903,7 +1205,32 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[datetime-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setMin(value), setMax(value) (inherited)`
+|Inherits minimum and maximum setters from `DateTimeField`.
+
+|`setValue(value)`
+|Sets a time with `t.setValue('component', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === DateTimeField
 A control to input a date and time. Its default validation pattern is `^[0-9/: ]*$`.
 
@@ -960,7 +1287,33 @@ c.form.with {
 |Triggered when the value changes
 |===
 
-[[email-field]]
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setMin(value)`
+|Sets the minimum date or time with `t.set('component', 'min', value)`.
+
+|`setMax(value)`
+|Sets the maximum date or time with `t.set('component', 'max', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === EmailField
 A control to input an email. It inherits the properties of <<TextField>> and defaults to `inputMode: EMAIL`, the `fa-at` icon, and the pattern `^(?!.*@.*@)(?!.*(\.)\1).[A-Za-z0-9_\-\.@]*$`.
 
@@ -974,7 +1327,30 @@ c.form.with {
 }
 ----
 
-[[telephone-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === TelephoneField
 A control to input a telephone number. It inherits the properties of <<TextField>> and defaults to `inputMode: TEL`, the `fa-phone` icon, and the pattern `^[0-9\+]*$`.
 
@@ -988,7 +1364,30 @@ c.form.with {
 }
 ----
 
-[[url-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === UrlField
 A control to input a URL. It inherits the properties of <<TextField>> and defaults to `inputMode: URL`, the `fa-globe` icon, and the pattern `^[a-zA-Z0-9@\-_.:\/~#=!?&\*()]*$`.
 
@@ -1002,7 +1401,30 @@ c.form.with {
 }
 ----
 
-[[password-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === PasswordField
 A control to input a password. It inherits the properties of <<TextField>> and defaults to `inputType: PASSWORD`, the `fa-lock` icon, and `autocomplete: false`.
 
@@ -1016,7 +1438,33 @@ c.form.with {
 }
 ----
 
-[[hidden-field]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`setPlaceholder(value), setIcon(value) (inherited)`
+|Inherits placeholder and icon setters from `TextField`.
+
+|`setShowPassword(value)`
+|Shows or hides the password with `t.set('component', 'showPassword', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === HiddenField
 A control to store a value without displaying it to the user. If no value is set, its `valueType` defaults to `STRING`; `display` and `skipFocus` default to `false` and `true`, respectively.
 
@@ -1031,7 +1479,31 @@ c.form.with {
 }
 ----
 
-[[progress-bar]]
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setValue(value)`
+|Sets the value with `t.setValue('component', value)` without triggering a change event by default.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|—
+|No client methods are available through `t.call()`.
+|===
+
 === ProgressBar
 A `ProgressBar` is a numeric control that displays a value as a progress bar. It can show either a determinate value or an animated indefinite indicator.
 
@@ -1090,3 +1562,40 @@ def updateProgress() {
     display transition: t
 }
 ----
+
+
+==== Transitions
+
+
+===== Properties
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+
+|`setMin(value)`
+|Sets the minimum with `t.set('component', 'min', value)`.
+
+|`setMax(value)`
+|Sets the maximum with `t.set('component', 'max', value)`.
+
+|`setValue(value)`
+|Sets the progress value with `t.setValue('component', value)`.
+
+|`setIndefinite(value)`
+|Switches indefinite mode with `t.set('component', 'indefinite', value)`.
+
+|`setPercentage(value)`
+|Shows or hides percentage display with `t.set('component', 'percentage', value)`.
+|===
+
+===== Methods
+
+[cols="2,8a"]
+|===
+|Metodo|Descrizione
+
+|`togglePercentage()`
+|Toggles percentage display with `t.call('component', 'togglePercentage')`.
+|===

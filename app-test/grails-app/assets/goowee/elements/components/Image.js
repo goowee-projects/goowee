@@ -13,6 +13,8 @@
  * See the License for the specific language governing permissions and
  * limitations under the License.
  */
+
+// Use GooweeImage to avoid conflicting with JavaScript's built-in Image object.
 class GooweeImage extends Component {
 
     static finalize($element) {
@@ -26,6 +28,13 @@ class GooweeImage extends Component {
         }
 
         Transition.triggerEvent($element, 'click');
+    }
+
+    static setTagText($element, value) {
+        let $tag = $element.parent().children('.component-image-tag');
+        if ($tag.length) {
+            $tag.text(value == null ? '' : value);
+        }
     }
 
 }

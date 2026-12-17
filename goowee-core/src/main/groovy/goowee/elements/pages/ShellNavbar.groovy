@@ -59,8 +59,8 @@ class ShellNavbar extends Component {
             class: Image,
             id: 'logoImg',
             image: shell.config.display.logo,
-            tag: shell.config.display.logoTag,
-            tagPlacement: ImageTag.BOTTOM_CENTER,
+            tag: ImageTag.BOTTOM_CENTER,
+            tagText: shell.config.display.logoTag,
         )
     }
 }

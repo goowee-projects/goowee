@@ -6,6 +6,31 @@ NOTE: See <<controls>> and <<components>> for the events available to each compo
 
 NOTE: See <<websockets>> to learn how to trigger events programmatically from sources other than user input.
 
+=== Selecting transition targets
+
+Methods such as `set`, `setValue`, `call`, and `trigger` take a component path as a string. The browser resolves that path with `Elements.getElement` against the component IDs rendered in the page.
+
+Use one of these prefixes to choose the search root:
+
+[cols="1,3a"]
+|===
+|Prefix|Search root
+
+|`page`
+|The whole page, starting at the `<body>` element.
+
+|`content`
+|The page content and sticky box.
+
+|`modal`
+|The modal container.
+
+|===
+
+For example, `content.orderForm.address.city` searches for `orderForm` inside the page content, then `address` inside it, and finally `city` inside `address`. The resolver first checks whether the remaining path matches one component ID exactly; if it does not, it follows the dot-separated IDs from the current root.
+
+Without a recognized root prefix, the path is searched in the active modal when one is open; otherwise it is searched in the page content and sticky box. Thus `address.city` is shorthand for a nested path in that current area. Use `page`, `content`, or `modal` when the target needs an explicit root.
+
 .grails-app/controllers/ReadController.groovy
 [source,groovy]
 ----

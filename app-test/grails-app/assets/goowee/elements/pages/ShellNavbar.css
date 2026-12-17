@@ -52,6 +52,11 @@
     font-size: 1.3rem;
 }
 
+#shell-navbar-menu-close:focus-visible,
+#shell-user-menu .offcanvas-header button:focus-visible {
+    box-shadow: none !important;
+}
+
 #shell-navbar-menu-close i {
     padding-top: .3rem;
 }

@@ -3,6 +3,7 @@ class ShellUserMenu {
     static initialize($element, $root) {
         let $menu = $('#shell-user-menu-items');
         Utils.mountSimpleBar($menu[0]);
+        $menu.find('.simplebar-content-wrapper').removeAttr('tabindex');
     }
 
     static finalize($element, $root) {

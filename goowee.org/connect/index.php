@@ -47,7 +47,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $honeypot = $_POST['website'] ?? '';
     if (is_string($honeypot) && trim($honeypot) !== '') {
         $_SESSION['community_flash'] = true;
-        header('Location: community.php', true, 303);
+        header('Location: /connect/', true, 303);
         exit;
     }
 
@@ -90,7 +90,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             '',
             'To send an invitation go here: https://goowee-community.slack.com/',
             '',
-            'Submitted through https://www.goowee.org/community.php',
+            'Submitted through https://www.goowee.org/connect/',
         ]);
         $headers = [
             'From: Goowee Community <no-reply@goowee.org>',
@@ -102,7 +102,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         if ($errors === [] && mail($recipient, $subject, $message, implode("\r\n", $headers))) {
             $_SESSION['community_last_sent_at'] = time();
             $_SESSION['community_flash'] = true;
-            header('Location: community.php', true, 303);
+            header('Location: /connect/', true, 303);
             exit;
         }
 
@@ -153,22 +153,22 @@ $csrfToken = $_SESSION['community_csrf_token'];
     </script>
     <meta name="viewport" content="width=device-width, initial-scale=1"/>
     <meta name="description" content="Request an invitation to the Goowee community."/>
-    <title>Community — Goowee</title>
-    <link rel="icon" type="image/png" href="images/brand/avatar.png"/>
-    <link rel="stylesheet" href="assets/fontawesome/css/all.min.css"/>
-    <link rel="stylesheet" href="styles.css"/>
+    <title>Connect — Goowee</title>
+    <link rel="icon" type="image/png" href="../images/brand/avatar.png"/>
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="../styles.css"/>
 </head>
 <body>
 <main class="goowee-site">
     <header class="site-header">
-        <a class="brand" href="index.html" aria-label="Goowee home">
-            <img src="images/brand/avatar.png" alt="Goowee" class="brand-mark"/>
+        <a class="brand" href="../index.html" aria-label="Goowee home">
+            <img src="../images/brand/avatar.png" alt="Goowee" class="brand-mark"/>
             <span class="brand-name">goowee</span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
-            <a href="quickstart.html"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Start</a>
-            <a href="documentation.html"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
-            <a href="community.php" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Connect</a>
+            <a href="../start/"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Start</a>
+            <a href="../learn/"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
+            <a href="./" aria-current="page"><i class="fa-solid fa-users" aria-hidden="true"></i> Connect</a>
             <a class="nav-cta" href="https://github.com/goowee-projects/goowee?tab=readme-ov-file#goowee-elements" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
         </nav>
         <div class="theme-switch" role="group" aria-label="Color theme">
@@ -199,7 +199,7 @@ $csrfToken = $_SESSION['community_csrf_token'];
 
             <p class="community-card-note">We'd love to have you join our community on Slack. Submit the form below to receive an invitation email from Slack. If you don't already have a Slack account, you'll need to create a free one as part of the process.</p>
             <p class="community-card-login">Already a user? <a href="https://goowee-community.slack.com/" target="_blank" rel="noopener noreferrer">Login here</a>.</p>
-            <form class="community-form" action="community.php" method="post">
+            <form class="community-form" action="/connect/" method="post">
                 <input type="hidden" name="csrf_token" value="<?= escapeHtml($csrfToken) ?>"/>
                 <div class="community-honeypot" aria-hidden="true">
                     <label for="website">Leave this field empty</label>
@@ -219,10 +219,10 @@ $csrfToken = $_SESSION['community_csrf_token'];
     </section>
 
     <footer class="site-footer">
-        <a class="footer-brand" href="index.html"><img src="images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a>
+        <a class="footer-brand" href="../index.html"><img src="../images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a>
         <a href="#community-title">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a>
     </footer>
 </main>
-<script src="theme.js" defer></script>
+<script src="../theme.js" defer></script>
 </body>
 </html>

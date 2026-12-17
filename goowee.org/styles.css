@@ -645,12 +645,19 @@ body {
     max-width: none;
 }
 
+.printing-actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
 .feature-card .printing-link {
     display: flex;
     align-items: center;
     gap: 9px;
     width: max-content;
-    margin: 18px auto 0;
+    margin: 18px 0 0;
     padding: 11px 15px;
     border: 1px solid #255aa8;
     border-radius: 14px;

@@ -165,7 +165,8 @@
 }
 
 #shell-menu-search .form-control:focus,
-#shell-menu-search .form-control:focus-visible {
+#shell-menu-search .form-control:focus-visible,
+#shell-menu-search .input-group:focus-within {
     box-shadow: none !important;
 }
 

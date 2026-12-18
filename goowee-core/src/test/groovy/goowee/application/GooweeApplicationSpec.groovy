@@ -19,8 +19,17 @@
 package goowee.application
 
 import goowee.elements.core.Feature
+import goowee.elements.core.Menu
+import goowee.elements.pages.Shell
+import goowee.elements.pages.ShellConfig
+import goowee.elements.pages.ShellUserMenu
+import goowee.security.SecurityService
+import goowee.security.TUser
+import goowee.tenant.TenantService
 import goowee.utils.LocaleUtils
+import grails.util.GrailsWebMockUtil
 import org.springframework.mock.web.MockServletContext
+import org.springframework.web.context.request.RequestContextHolder
 import spock.lang.Specification
 
 class GooweeApplicationSpec extends Specification {
@@ -52,37 +61,41 @@ class GooweeApplicationSpec extends Specification {
         service.hasBootEvents('onTenantDevInstall')
     }
 
-    void 'registers localized language entries with existing flag assets'() {
+    void 'adds localized tenant language entries with existing flag assets'() {
         given:
-        List<Map> entries = []
-        GooweeApplication service = new GooweeApplication() {
-            @Override
-            List<String> getLanguages() { ['cs', 'cs_CZ', 'zh_TW'] }
+        SecurityService service = new SecurityService()
+        TenantService tenants = Stub()
+        tenants.availableLanguages >> ['cs', 'cs_CZ', 'zh_TW']
+        tenants.getDefaultLanguage() >> 'en'
+        service.tenantService = tenants
 
-            @Override
-            Feature registerUserFeature(Map args) {
-                entries.add(args)
-                return null
-            }
-        }
-        Properties messages = new Properties()
-        new File('grails-app/i18n/goowee.properties').withReader('UTF-8') {
-            messages.load(it)
-        }
+        ShellConfig config = new ShellConfig()
+        config.features.user = new Feature([:])
+        Shell shell = Stub()
+        shell.config >> config
+        GrailsWebMockUtil.bindMockWebRequest()
+        ShellUserMenu menu = new ShellUserMenu(id: 'userMenu', shell: shell)
+        shell.userMenu >> menu
+        TUser user = new TUser(language: 'zh_TW')
 
         when:
-        def registerLanguages = GooweeApplication.getDeclaredMethod('registerUserMenuLanguages')
-        registerLanguages.accessible = true
-        registerLanguages.invoke(service)
+        def initializeLanguages = SecurityService.getDeclaredMethod('initializeLanguages', TUser, Shell)
+        initializeLanguages.accessible = true
+        initializeLanguages.invoke(service, user, shell)
 
         then:
-        entries.findAll { it.image }.size() == 3
-        entries.findAll { it.image }.every {
-            new File('grails-app/assets/goowee/' + it.image).isFile() && messages[it.text]
-        }
-        entries.find { it.params?.id == 'cs' }.image == 'libs/flags/cs_cz.svg'
-        entries.find { it.params?.id == 'zh_TW' }.image == 'libs/flags/tw.svg'
+        List<Menu> languageItems = menu.items.findAll { !it.separator }
+        languageItems*.params*.id == ['cs', 'cs_CZ', 'zh_TW']
+        languageItems.every { new File('grails-app/assets/goowee/' + it.image).isFile() }
+        languageItems.find { it.params?.id == 'cs' }.image == 'libs/flags/cs_cz.svg'
+        languageItems.find { it.params?.id == 'zh_TW' }.image == 'libs/flags/tw.svg'
+        menu.items.findAll { it.separator }.size() == 1
+        service.currentLanguage == 'zh_TW'
         LocaleUtils.getFlagCode('zh_TW') == 'tw'
+    }
+
+    void cleanup() {
+        RequestContextHolder.resetRequestAttributes()
     }
 
 }

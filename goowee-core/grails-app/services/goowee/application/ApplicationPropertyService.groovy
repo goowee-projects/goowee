@@ -48,9 +48,8 @@ class ApplicationPropertyService extends PropertyService {
         setDirectory('NEW_TENANT_DIR', "${root}tenants")
 
         // Languages
-        setString('AVAILABLE_LANGUAGES', '')
-        setString('EXCLUDED_LANGUAGES', '')
-        setString('DEFAULT_LANGUAGE', 'en')
+        setString('LANGUAGE_AVAILABLE', '')
+        setString('LANGUAGE_DEFAULT', 'en')
 
         // Menus
         setBoolean('DISPLAY_MENU', true)

@@ -20,6 +20,7 @@ import goowee.elements.components.Label
 import goowee.elements.contents.ContentForm
 import goowee.elements.style.TextAlign
 import goowee.security.SecurityService
+import goowee.tenant.TenantService
 import goowee.tenant.TenantPropertyService
 import grails.plugin.springsecurity.annotation.Secured
 
@@ -33,6 +34,7 @@ class ShellController implements ElementsController {
 
     GooweeApplication gooweeApplication
     TenantPropertyService tenantPropertyService
+    TenantService tenantService
     ShellService shellService
     SecurityService securityService
 
@@ -97,7 +99,7 @@ class ShellController implements ElementsController {
     @Secured(['permitAll'])
     def switchLanguage() {
         String language = params.language?.toString() ?: params.id?.toString()
-        if (!(language in gooweeApplication.languages)) {
+        if (!(language in tenantService.availableLanguages)) {
             language = currentLanguage
         }
 

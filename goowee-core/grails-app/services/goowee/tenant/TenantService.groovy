@@ -17,9 +17,9 @@ package goowee.tenant
 import goowee.GooweeGrailsPlugin
 import goowee.application.ApplicationPropertyService
 import goowee.application.GooweeApplication
-import goowee.database.ConnectionSourceService
 import goowee.application.TApplicationInstall
 import goowee.commons.utils.FileUtils
+import goowee.database.ConnectionSourceService
 import goowee.security.TRoleGroup
 import goowee.security.TRoleGroupRole
 import goowee.security.TUser
@@ -66,6 +66,57 @@ class TenantService {
             failOnError: true,
             connectionSource: connectionSourceService.default,
         )
+    }
+
+    /**
+     * Initializes a tenant's language properties from the application defaults when they are missing.
+     * Existing tenant values are preserved across application restarts and newly discovered languages.
+     */
+    @CurrentTenant
+    void initializeTenantLanguages() {
+        String tenantId = currentTenantId
+        String prefix = tenantId.toUpperCase() + '_TENANT_LANGUAGE_'
+        String availableName = prefix + 'AVAILABLE'
+        String defaultName = prefix + 'DEFAULT'
+
+        if (!applicationPropertyService.getString(availableName, true)) {
+            applicationPropertyService.setString(availableName, applicationPropertyService.getString('LANGUAGE_AVAILABLE', true))
+        }
+        if (!applicationPropertyService.getString(defaultName, true)) {
+            applicationPropertyService.setString(defaultName, applicationPropertyService.getString('LANGUAGE_DEFAULT', true))
+        }
+    }
+
+    /**
+     * Returns the current tenant's default language, initializing it from the application default if needed.
+     *
+     * @return configured default language
+     */
+    @CurrentTenant
+    String getDefaultLanguage() {
+        initializeTenantLanguages()
+        String tenantId = currentTenantId
+        return applicationPropertyService.getString(tenantId.toUpperCase() + '_TENANT_LANGUAGE_DEFAULT', true)
+    }
+
+    /**
+     * Returns the languages available to the current tenant from its application property.
+     *
+     * @return languages available to the current tenant
+     */
+    @CurrentTenant
+    List<String> getAvailableLanguages() {
+        initializeTenantLanguages()
+        String applicationPropertyName = currentTenantId.toUpperCase() + '_TENANT_LANGUAGE_AVAILABLE'
+        String available = applicationPropertyService.getString(applicationPropertyName, true)
+
+        List<String> languages = []
+        for (String language in available.split(',')) {
+            String trimmedLanguage = language.trim()
+            if (trimmedLanguage) languages.add(trimmedLanguage)
+        }
+
+        return languages
     }
 
     /**
@@ -332,6 +383,10 @@ class TenantService {
             if (obj.tenantId != defaultTenantId) { // Default tenant gets its 'dataSource' from application.yml
                 log.info "'${obj.tenantId.toUpperCase()}' TENANT - Connecting to database..."
                 connectionSourceService.connect(obj.connectionSource)
+            }
+
+            withTenant(tenantId) {
+                initializeTenantLanguages()
             }
         }
 

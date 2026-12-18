@@ -23,10 +23,8 @@ import goowee.elements.core.Feature
 import goowee.elements.core.PrettyPrinter
 import goowee.elements.core.Transformer
 import goowee.tenant.TenantService
-import goowee.utils.LocaleUtils
 import goowee.utils.EnvUtils
 import grails.core.GrailsApplication
-import grails.gorm.multitenancy.CurrentTenant
 import grails.gorm.transactions.Transactional
 import grails.util.Holders
 import grails.web.servlet.mvc.GrailsHttpSession
@@ -509,8 +507,6 @@ class BootStrap {
     private void performInitialization() {
         setAttribute('mainFeatures', new Feature(controller: 'mainFeaturesRoot'))
         setAttribute('userFeatures', new Feature(controller: 'userFeaturesRoot'))
-
-        registerUserMenuLanguages()
     }
 
     private void performFinalization() {
@@ -527,20 +523,6 @@ class BootStrap {
 
     void registerTransformer(String name, Closure transformer) {
         Transformer.register(name, transformer)
-    }
-
-    private void registerUserMenuLanguages() {
-        for (language in languages) {
-            registerUserFeature(
-                text: 'default.language.' + language,
-                image: 'libs/flags/' + LocaleUtils.getFlagCode(language) + '.svg',
-                controller: 'shell',
-                action: 'switchLanguage',
-                params: [id: language],
-            )
-        }
-
-        registerUserFeature()
     }
 
     private void registerUserMenuCredits() {
@@ -662,13 +644,10 @@ class BootStrap {
 
     private void registerLanguages() {
         List<String> available = getLanguagesFromResources()
-        applicationPropertyService.setString('AVAILABLE_LANGUAGES', available.join(','))
-
-        // Exclusions
-        List<String> excluded = applicationPropertyService.getString('EXCLUDED_LANGUAGES').split(',') as List<String>
+        applicationPropertyService.setString('LANGUAGE_AVAILABLE', available.join(','))
 
         // Main check
-        String main = applicationPropertyService.getString('DEFAULT_LANGUAGE')
+        String main = applicationPropertyService.getString('LANGUAGE_DEFAULT', true)
         if (main !in available) {
             throw new ElementsException("""
                 The language '${main}' does not have a corresponding '/i18n/messages_${main}.properties' file,
@@ -676,13 +655,16 @@ class BootStrap {
             """)
         }
 
-        log.info "Available languages ${available}, excluded ${excluded}, default '${main}'"
+        tenantService.eachTenant {
+            tenantService.initializeTenantLanguages()
+        }
+
+        log.info "Available languages ${available}, default '${main}'"
     }
 
     List<String> getLanguages() {
-        String[] availableLanguages = applicationPropertyService.getString('AVAILABLE_LANGUAGES').split(',')
-        String[] excludedLanguages = applicationPropertyService.getString('EXCLUDED_LANGUAGES').split(',')
-        return (availableLanguages - excludedLanguages) as List<String>
+        String availableLanguages = applicationPropertyService.getString('LANGUAGE_AVAILABLE')
+        return availableLanguages ? availableLanguages.split(',') as List<String> : []
     }
 
     /**

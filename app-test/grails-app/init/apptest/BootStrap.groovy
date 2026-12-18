@@ -65,8 +65,7 @@ class BootStrap {
 
         gooweeApplication.onInstall {
             applicationPropertyService.setBoolean('DISPLAY_MENU', true)
-            applicationPropertyService.setString('DEFAULT_LANGUAGE', 'it')
-            applicationPropertyService.setString('EXCLUDED_LANGUAGES', 'de,pi')
+            applicationPropertyService.setString('LANGUAGE_DEFAULT', 'it')
             applicationPropertyService.setString('TEST_JOB_PROPERTY', 'CHANGE ME')
 
             connectionSourceService.create(

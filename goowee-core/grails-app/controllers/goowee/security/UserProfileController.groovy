@@ -14,7 +14,6 @@
  */
 package goowee.security
 
-import goowee.application.GooweeApplication
 import goowee.elements.ElementsController
 import goowee.elements.components.Header
 import goowee.elements.contents.ContentForm
@@ -22,6 +21,7 @@ import goowee.elements.controls.*
 import goowee.elements.core.PrettyPrinterDecimalFormat
 import goowee.elements.style.GuiStyle
 import goowee.elements.style.TextDefault
+import goowee.tenant.TenantService
 import goowee.utils.EnvUtils
 import grails.plugin.springsecurity.annotation.Secured
 
@@ -33,8 +33,8 @@ import grails.plugin.springsecurity.annotation.Secured
 @Secured(['isAuthenticated()'])
 class UserProfileController implements ElementsController {
 
-    GooweeApplication gooweeApplication
     SecurityService securityService
+    TenantService tenantService
 
     def index() {
         def c = createContent(ContentForm)
@@ -144,7 +144,7 @@ class UserProfileController implements ElementsController {
             addField(
                 class: Select,
                 id: 'language',
-                optionsFromList: gooweeApplication.languages,
+                optionsFromList: tenantService.availableLanguages,
                 textPrefix: 'default.language',
                 search: true,
                 cols: 6,

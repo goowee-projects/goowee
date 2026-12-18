@@ -368,7 +368,7 @@ NOTE: After signing in as the tenant administrator, change the default password 
 
 To create a tenant, sign in as `super` and select `Application Management -> Tenants`. If your application does not need multiple tenants, use the `DEFAULT` tenant, which Goowee creates automatically.
 
-=== Authentication Providers
+=== Authentication
 
 Authentication Providers control which sign-in methods are available to each tenant, such as local username and password, LDAP, or OpenID Connect. Administrators can enable providers and configure their connection details. Providers use a default order.
 
@@ -404,9 +404,9 @@ Authentication Providers control which sign-in methods are available to each ten
 |Keeps a user signed in for the configured duration; it complements a sign-in provider.
 |===
 
-image::images/basisc-authentication-providers.png[Authentication Providers]
+image::images/basisc-authentication-providers.png[Authentication]
 
-=== User Management
+=== Authorization
 
 Users sign in to a Goowee application with a username and password. A tenant admin manages users and groups under `Tenant Management -> Users` and `Tenant Management -> Groups`.
 
@@ -424,11 +424,48 @@ Only successful `LOGIN` and `LOGOUT` events are logged automatically. The applic
 
 image::images/bascis-audit-logs.png[Audit Logs]
 
-=== Tenant Properties
+=== Properties
+
+Goowee has two property scopes: Application Properties are stored in the shared application database, while Tenant Properties are stored separately for each tenant.
+
+==== Application Properties
+
+Application Properties store configuration for the application as a whole. They are used for global settings such as application directories, feature flags, and defaults used when a tenant is initialized. Tenant-prefixed Application Properties can hold settings for an individual tenant in the shared application database.
+
+Superadmins can view and edit them under _Application Management -> Application Properties_. Application code reads and writes them through `ApplicationPropertyService`.
+
+For details on the API, see xref:{api-reference-xref}#application-properties[Application Properties].
+
+==== Tenant Properties
 
 Tenant Properties store configuration values separately for each tenant, allowing administrators to customize settings such as branding and business behavior for one organization without affecting others.
 
+For details on the API, see xref:{api-reference-xref}#tenant-properties[Tenant Properties].
+
 image::images/basics-tenant-properties.png[Tenant Properties]
+
+=== Languages
+
+Goowee discovers application languages from `messages.properties` and `messages_<language>.properties` files on the classpath. Place them in `grails-app/i18n/`. For example, `messages.properties` provides English (`en`), while `messages_it.properties` and `messages_ja.properties` provide Italian and Japanese. Add a message file for each language the application supports.
+
+The global application property `LANGUAGE_AVAILABLE` is refreshed from these files at application startup, so do not edit it manually. `LANGUAGE_DEFAULT` supplies the default language when a tenant's language settings are first initialized; it defaults to `en`.
+
+Language settings for an individual tenant are stored as **Application Properties**, with the tenant ID uppercased in the property name. For a tenant whose ID is `test`, configure these properties under _Application Management -> Application Properties_:
+
+[cols="2,4"]
+|===
+|Property |Example value
+
+|`TEST_TENANT_LANGUAGE_AVAILABLE`
+|`en,it,ja`
+
+|`TEST_TENANT_LANGUAGE_DEFAULT`
+|`it`
+|===
+
+`<TENANT_ID>_TENANT_LANGUAGE_AVAILABLE` lists the languages offered to that tenant. `<TENANT_ID>_TENANT_LANGUAGE_DEFAULT` selects its default, which should also appear in its available-language list and have a matching message file.
+
+When a tenant is initialized, Goowee copies `LANGUAGE_AVAILABLE` and `LANGUAGE_DEFAULT` into its prefixed properties if they have not been set. Existing values are preserved at later startups. If you add a language file and want to enable that language for an existing tenant, update that tenant's `*_TENANT_LANGUAGE_AVAILABLE` property yourself. Sign out and back in to refresh the language menu for an active session.
 
 === Branding
 

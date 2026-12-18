@@ -396,7 +396,7 @@ class UserController implements ElementsController {
 
         buildPreferencesForm(c)
 
-        c.form.controls.language.defaultValue = applicationPropertyService.getString('DEFAULT_LANGUAGE')
+        c.form.controls.language.defaultValue = tenantService.defaultLanguage
 
         return c
     }
@@ -411,7 +411,7 @@ class UserController implements ElementsController {
             addField(
                 class: Select,
                 id: 'language',
-                optionsFromList: gooweeApplication.languages,
+                optionsFromList: tenantService.availableLanguages,
                 textPrefix: 'default.language',
                 search: true,
                 cols: 6,

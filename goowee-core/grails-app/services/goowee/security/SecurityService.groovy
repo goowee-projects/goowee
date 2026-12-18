@@ -28,6 +28,7 @@ import goowee.elements.pages.ShellService
 import goowee.elements.style.GuiStyle
 import goowee.tenant.*
 import goowee.utils.EnvUtils
+import goowee.utils.LocaleUtils
 import grails.gorm.DetachedCriteria
 import grails.gorm.multitenancy.CurrentTenant
 import grails.gorm.multitenancy.WithoutTenant
@@ -328,16 +329,50 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
     @CurrentTenant
     void initializeShell() {
         TUser user = getCurrentUser()
-        String lang = (user?.language in gooweeApplication.languages) ? user.language : applicationPropertyService.getString('DEFAULT_LANGUAGE', true)
-        currentLanguage = lang
         fontSize = user.fontSize
         mobileFontSize = user.mobileFontSize
         guiStyle = user.guiStyle
 
         Shell shell = shellService.shell
         shell.setUser(currentUsername, user.firstname, user.lastname)
+        initializeLanguages(user, shell)
         setMenuVisibility(shell.menu)
         setMenuVisibility(shell.userMenu)
+    }
+
+    /**
+     * Initializes the current language and the language menu for the current tenant.
+     *
+     * @param user current user
+     * @param shell current application shell
+     */
+    private void initializeLanguages(TUser user, Shell shell) {
+        List<String> availableLanguages = tenantService.availableLanguages
+        String defaultLanguage = tenantService.getDefaultLanguage()
+        currentLanguage = (user?.language in availableLanguages) ? user.language : defaultLanguage
+
+        shell.userMenu.createFromFeature(shell.config.features.user)
+        Integer order = -1000000
+        for (String language in availableLanguages) {
+            shell.userMenu.addItem([
+                id: "language-${language}",
+                text: 'default.language.' + language,
+                image: 'libs/flags/' + LocaleUtils.getFlagCode(language) + '.svg',
+                controller: 'shell',
+                action: 'switchLanguage',
+                params: [id: language],
+                authorities: [ROLE_USER],
+                order: order++,
+            ])
+        }
+        if (availableLanguages) {
+            shell.userMenu.addItem([
+                id: 'language-separator',
+                separator: true,
+                authorities: [ROLE_USER],
+                order: order,
+            ])
+        }
     }
 
     /**
@@ -966,7 +1001,10 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         }
 
         TTenant tenant = tenantService.getByTenantId(args.tenantId as String)
-        TUser user = createUserInTenant(args, tenant, groups, defaultGroup)
+        TUser user
+        tenantService.withTenant(tenant.tenantId) {
+            user = createUserInTenant(args, tenant, groups, defaultGroup)
+        }
         return user
     }
 
@@ -1019,7 +1057,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
             lastname: args.lastname,
             email: args.email,
             telephone: args.telephone,
-            language: args.language ?: applicationPropertyService.getString('DEFAULT_LANGUAGE') ?: 'en',
+            language: args.language ?: tenantService.getDefaultLanguage() ?: 'en',
             decimalFormat: args.decimalFormat ?: PrettyPrinterDecimalFormat.ISO_COM,
             prefixedUnit: args.prefixedUnit == null ? false : args.prefixedUnit,
             symbolicCurrency: args.symbolicCurrency == null ? true : args.symbolicCurrency,

@@ -14,7 +14,7 @@ When modifying this template, please update also:
     data-21-events="${c.eventsAsJSON}"
 >
     <%-- Selection --%>
-    <g:if test="${c.table.groupActions.hasActions()}">
+    <g:if test="${c.table.hasHeader && c.table.groupActions.hasActions()}">
         <g:if test="${c.isHeader}">
             <th class="component-table-selection-header ${c.verticalAlign}">
                 <g:if test="${!c.table.readonly}">
@@ -39,7 +39,7 @@ When modifying this template, please update also:
     <g:if test="${c.table.rowActions && !c.table.readonly}">
         <g:if test="${c.isHeader}">
             <th class="component-table-actions-header ${c.verticalAlign}">
-                <g:if test="${c.table && c.table.groupActions.hasActions() && !c.table.readonly}">
+                <g:if test="${c.table && c.table.hasHeader && c.table.groupActions.hasActions() && !c.table.readonly}">
                     <render:component instance="${c.table.groupActions}" properties="[cssClass: 'd-none']" />
                 </g:if>
                 <span><render:message code="component.table.actions" /></span>

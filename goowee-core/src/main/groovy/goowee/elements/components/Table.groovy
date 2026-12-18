@@ -556,14 +556,14 @@ class Table extends Component {
 
     /**
      * Returns the total number of rendered columns, including the row-actions column (if enabled)
-     * and the group-actions column (if group actions are present).
+     * and the group-actions column (if group actions are present and the table has a header).
      *
      * @return the total rendered column count
      */
     Integer getColumnsNumber() {
         Integer result = columns.size()
         if (rowActions) result++
-        if (groupActions.hasActions()) result++
+        if (hasHeader && groupActions.hasActions()) result++
         return result
     }
 

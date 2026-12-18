@@ -76,7 +76,7 @@ class PageKeyboardEvent extends Component {
 
         enabled = args.enabled == null ? true : args.enabled
         triggerKey = args.triggerKey ?: 'Enter'
-        hideInput = args.hideInput == null ? true : args.hideInput as Boolean
+        hideInput = args.hideInput == null ? false : args.hideInput as Boolean
 
         invocationDefinition = new InvocationDefinition(args)
         invocationDefinition.controller = args.controller ?: 'keyboardEvent'

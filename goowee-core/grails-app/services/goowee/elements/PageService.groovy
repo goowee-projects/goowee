@@ -216,7 +216,8 @@ class PageService implements WebRequestAware, LinkGeneratorAware {
         args.secondaryBackgroundColor = tenantPropertyService.getString('SECONDARY_BACKGROUND_COLOR', true)
         args.indicatorColor = tenantPropertyService.getString('INDICATOR_COLOR', true)
 
-        args.keyboardEvent = [
+        Map keyboardEventArgs = args.keyboardEvent as Map ?: [:]
+        args.keyboardEvent = keyboardEventArgs + [
             triggerKey: tenantPropertyService.getString('KEYBOARD_EVENT_TRIGGER_KEY'),
         ]
 

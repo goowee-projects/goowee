@@ -502,8 +502,15 @@ class FormController implements ElementsController {
                 [ImageTag.MIDDLE_LEFT, ImageTag.MIDDLE_CENTER, ImageTag.MIDDLE_RIGHT],
                 [ImageTag.BOTTOM_LEFT, ImageTag.BOTTOM_CENTER, ImageTag.BOTTOM_RIGHT],
             ]
+            List<Map<String, String>> tagColorSchemes = [
+                [background: Color.DANGER_BACKGROUND, text: Color.DANGER_TEXT],
+                [background: Color.WARNING_BACKGROUND, text: Color.WARNING_TEXT],
+                [background: Color.SUCCESS_BACKGROUND, text: Color.SUCCESS_TEXT],
+                [background: Color.INFO_BACKGROUND, text: Color.INFO_TEXT],
+            ]
             for (List<ImageTag> placements in tagPlacementRows) {
                 for (ImageTag placement in placements) {
+                    Map<String, String> tagColors = tagColorSchemes[placement.ordinal() % tagColorSchemes.size()]
                     addField(
                         class: Image,
                         id: "tagPlacement${placement.name()}",
@@ -511,6 +518,8 @@ class FormController implements ElementsController {
                         fit: ImageFit.WIDTH_MIDDLE,
                         tag: placement,
                         tagText: placement.name().replace('_', ' '),
+                        tagBackgroundColor: tagColors.background,
+                        tagTextColor: tagColors.text,
                         displayLabel: false,
                         cols: 4,
                         colsSmall: 4,

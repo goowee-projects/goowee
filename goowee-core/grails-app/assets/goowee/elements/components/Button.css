@@ -37,6 +37,10 @@ button,
     white-space: nowrap;
 }
 
+.component-button .component-button-default-action:has(> i) {
+    column-gap: var(--elements-spacing-y);
+}
+
 .component-button .component-button-default-action > span:not(.component-notification) {
     min-width: 0;
     overflow: hidden;

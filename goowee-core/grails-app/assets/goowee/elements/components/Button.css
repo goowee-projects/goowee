@@ -25,8 +25,14 @@ button,
 }
 
 .component-button .component-button-default-action {
+    min-width: 0;
+    overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
+}
+
+.component-button {
+    min-width: 0;
 }
 
 .component-button[disabled] {

@@ -559,6 +559,40 @@ class FormController implements ElementsController {
             buttonGroup.addAction(action: 'anotherAction2', backgroundColor: Color.SUCCESS_BACKGROUND, textColor: Color.SUCCESS_TEXT)
             buttonGroup.addAction(action: 'anotherAction3', backgroundColor: Color.INFO_BACKGROUND, textColor: Color.INFO_TEXT)
             buttonGroup.addAction(action: 'anotherAction4', backgroundColor: mainBackgroundColor, textColor: Color.DISABLED_TEXT)
+
+            addField(
+                class: Button,
+                id: 'buttonOverflow1',
+                text: 'This is a very long text that overflows',
+                stretch: true,
+                primary: true,
+                cols: 3,
+            ).component.addAction(action: 'buttonOverflow1Action1')
+            addField(
+                class: Button,
+                id: 'buttonOverflow2',
+                text: 'This is a very long text that overflows',
+                stretch: true,
+                primary: true,
+                cols: 3,
+            )
+            addField(
+                class: Button,
+                id: 'buttonOverflow3',
+                text: 'This is a very long text that overflows',
+                stretch: true,
+                primary: true,
+                cols: 3,
+            )
+            addField(
+                class: Button,
+                id: 'buttonOverflow4',
+                text: 'This is a very long text that overflows',
+                stretch: true,
+                primary: true,
+                cols: 3,
+            ).component.addAction(action: 'buttonOverflow4Action1')
+
             addField(
                 class: Header,
                 id: 'header',

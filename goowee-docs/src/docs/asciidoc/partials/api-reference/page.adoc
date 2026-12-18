@@ -106,3 +106,22 @@ Extends `ContentForm` and configures the header's primary button with the _Save_
 Extends `ContentHeader` and embeds a `Table` component. Provides a _New_ `Button` that redirects to the `create` action.
 
 By default, the table displays _Edit_ and _Delete_ actions for each row and passes the row's key values to the corresponding actions, `edit` and `onDelete`. The row's `id` is used as a key when available; otherwise, the first table column is used. _Delete_ asks for confirmation before invoking `onDelete`.
+
+[[page-sticky-box]]
+=== Sticky Box
+
+Components added directly to `PageContent` can be kept visible at the top of the page while the user scrolls. Set `sticky: true` on a component to place it in the page's shared Sticky Box. Sticky components are shown in their original order, below the navbar, and the page content reserves space for the box. Components nested inside another component are not moved into the Sticky Box.
+
+Content types based on `ContentHeader` make their `Header` sticky automatically. For other components, set `sticky: true` explicitly:
+
+[source,groovy]
+----
+def c = createContent()
+c.addComponent(
+    class: Label,
+    id: 'summary',
+    text: 'Order summary',
+    sticky: true,
+)
+display content: c
+----

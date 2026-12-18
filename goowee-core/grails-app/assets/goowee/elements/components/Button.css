@@ -24,15 +24,15 @@ button,
     padding-left: var(--elements-spacing-y);
 }
 
-.component-button .component-button-default-action {
+.component-button:has(.component-button-default-action span) {
+    min-width: 0;
+}
+
+.component-button .component-button-default-action:has(span) {
     min-width: 0;
     overflow: hidden;
     white-space: nowrap;
     text-overflow: ellipsis;
-}
-
-.component-button {
-    min-width: 0;
 }
 
 .component-button[disabled] {

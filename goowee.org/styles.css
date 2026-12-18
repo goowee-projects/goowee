@@ -1781,20 +1781,23 @@ body {
 
 .documentation-grid {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
 }
 
-.documentation-grid > a {
+.documentation-page .editorial-hero {
+    margin-bottom: 58px;
+}
+
+.documentation-grid > * {
     box-shadow: 0 8px 24px rgba(20, 32, 51, 0.15);
 }
 
-html[data-theme="dark"] .documentation-grid > a {
+html[data-theme="dark"] .documentation-grid > * {
     box-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
 }
 
 .goowee-site .documentation-card {
-    order: 1;
     position: relative;
     display: grid;
     width: 100%;
@@ -1832,7 +1835,8 @@ html[data-theme="dark"] .documentation-grid > a {
     font-size: 0.9em;
 }
 
-.documentation-card-description {
+.documentation-card-description,
+.academy-card-kicker {
     position: absolute;
     top: 24px;
     left: 50%;
@@ -1843,6 +1847,44 @@ html[data-theme="dark"] .documentation-grid > a {
     letter-spacing: 0.08em;
     text-align: center;
     text-transform: uppercase;
+}
+
+.academy-card {
+    position: relative;
+    display: grid;
+    min-height: 180px;
+    align-content: start;
+    justify-items: center;
+    gap: 8px;
+    padding: 64px 28px 24px;
+    border: 1px solid var(--control-border);
+    border-radius: 14px;
+    background: #e7e9ed;
+    color: #687281;
+    text-align: center;
+}
+
+.academy-card-status {
+    font-size: 13px;
+    font-weight: 750;
+    letter-spacing: 0.08em;
+}
+
+.academy-card-title {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    font-size: clamp(30px, 3.5vw, 40px);
+    font-weight: 750;
+}
+
+.academy-card-title > span {
+    min-width: 0;
+}
+
+html[data-theme="dark"] .academy-card {
+    background: #252a32;
+    color: #b0bac8;
 }
 
 html[data-theme="dark"] .documentation-card {
@@ -1856,8 +1898,8 @@ html[data-theme="dark"] .documentation-card {
 }
 
 .documentation-cover {
-    order: 2;
     display: flex;
+    grid-column: 1 / -1;
     width: 100%;
     min-height: 420px;
     align-items: flex-start;
@@ -2156,19 +2198,29 @@ html[data-theme="dark"] .recipe-code .hljs-comment {
         font-size: clamp(24px, 6vw, 32px);
     }
 
+    .academy-card {
+        min-height: 190px;
+    }
+
+    .academy-card-title {
+        font-size: clamp(24px, 6vw, 32px);
+    }
+
     .documentation-cover {
         min-height: 300px;
         padding: 28px;
         background-position: calc(50% - 2rem) center;
     }
 
-    .documentation-card-description {
+    .documentation-card-description,
+    .academy-card-kicker {
         top: 28px;
     }
 }
 
 .documentation-page,
-.cookbook-page {
+.cookbook-page,
+.connect-page {
     background: var(--page);
 }
 
@@ -2214,7 +2266,8 @@ html[data-theme="dark"] .quickstart-site-page .page-background {
     background-repeat: no-repeat;
 }
 
-.documentation-page .page-background {
+.documentation-page .page-background,
+.connect-page .page-background {
     top: -16px;
     width: max(calc(100vw + 32px), calc(177.7vh + 32px));
     height: calc(100vh + 32px);
@@ -2222,7 +2275,8 @@ html[data-theme="dark"] .quickstart-site-page .page-background {
     background-image: url("images/goowee-docs-light.jpg");
 }
 
-html[data-theme="dark"] .documentation-page .page-background {
+html[data-theme="dark"] .documentation-page .page-background,
+html[data-theme="dark"] .connect-page .page-background {
     background-image: url("images/goowee-docs-dark.jpg");
 }
 
@@ -2249,7 +2303,8 @@ html[data-theme="dark"] .cookbook-page .page-background {
 }
 
 .documentation-page > .goowee-site,
-.cookbook-page > .goowee-site {
+.cookbook-page > .goowee-site,
+.connect-page > .goowee-site {
     position: relative;
     z-index: 1;
 }

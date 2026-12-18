@@ -5,8 +5,10 @@ ifeval::["{docname}" != "index"]
 :api-reference-xref: z.api-reference.adoc
 endif::[]
 
+Goowee, pronounced __"GUI"__ and released under the Apache License 2.0, stands for __"Groovy Object Oriented Web Enterprise Enabler"__.
+
 == Goals
-*Build enterprise applications with AI or through traditional coding: describe your application in a prompt for the `goowee-developer` agent, or implement it yourself with the Goowee API.*
+*Build enterprise applications with AI or through traditional coding: describe your application in a prompt for the `goowee-developer` skill, or implement it yourself with the Goowee API.*
 
 Goowee applications are designed to:
 

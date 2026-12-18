@@ -158,7 +158,8 @@ $csrfToken = $_SESSION['community_csrf_token'];
     <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css"/>
     <link rel="stylesheet" href="../styles.css"/>
 </head>
-<body>
+<body class="connect-page">
+<div class="page-background" aria-hidden="true"></div>
 <main class="goowee-site">
     <header class="site-header">
         <a class="brand" href="../index.html" aria-label="Goowee home">

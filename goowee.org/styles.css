@@ -1906,7 +1906,7 @@ html[data-theme="dark"] .documentation-card {
     justify-content: center;
     overflow: hidden;
     padding: 24px;
-    border: 1px solid rgba(37, 90, 168, 0.12);
+    border: 1px solid color-mix(in srgb, var(--primary-background-color) 25%, transparent);
     border-radius: 12px;
     background: url("images/goowee-cookbook-light.jpg") center / cover;
     background-size: auto calc(100% + 1rem);
@@ -1921,6 +1921,7 @@ html[data-theme="dark"] .documentation-card {
 
 html[data-theme="dark"] .documentation-cover {
     background-image: url("images/goowee-cookbook-dark.jpg");
+    border-color: color-mix(in srgb, var(--primary-background-color) 30%, #000);
 }
 
 .recipe-grid {

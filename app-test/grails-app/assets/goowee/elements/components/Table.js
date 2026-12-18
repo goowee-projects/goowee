@@ -13,10 +13,11 @@ class Table extends Component {
 
         let $dataset = $element.find('.component-table-dataset');
         $dataset.on('scroll', Table.onScroll);
-        let $selectAll = $element.find('.component-table-selection-header input');
-        $selectAll.off('click').on('click', Table.onSelectAll);
-        let $selectRow = $element.find('.component-table-selection input');
-        $selectRow.off('click').on('click', Table.onSelectRow);
+        let $table = $element.find('.component-table-dataset table');
+        $table
+            .off('change.tableSelection')
+            .on('change.tableSelection', '.component-table-selection-header input', Table.onSelectAll)
+            .on('change.tableSelection', '.component-table-selection input', Table.onSelectRow);
     }
 
     static initializeStickyHeader($element) {

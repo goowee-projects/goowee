@@ -47,6 +47,7 @@ class TableStickyHeader {
         placeholder.classList.add('table-floating-header-placeholder');
         placeholder.style.display = 'none';
         placeholder.style.opacity = '0';
+        placeholder.style.pointerEvents = 'none';
         placeholder.setAttribute('aria-hidden', 'true');
         placeholder.querySelectorAll('input, select, textarea, button').forEach(function (control) {
             control.disabled = true;

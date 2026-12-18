@@ -35,6 +35,10 @@ button,
     text-overflow: ellipsis;
 }
 
+.component-button[disabled] .component-button-default-action:has(.component-notification) {
+    overflow: visible;
+}
+
 .component-button[disabled] {
     cursor: default;
     opacity: .5;
@@ -59,13 +63,9 @@ button,
 }
 
 a.btn,
-a.btn:hover,
-a.btn:focus,
-a.btn:active,
-button:hover,
-button:focus,
-button:active,
-button {
+a.btn:is(:hover, :focus, :active),
+button,
+button:is(:hover, :focus, :active) {
     font-weight: normal;
 }
 
@@ -87,8 +87,7 @@ button {
     padding: .25rem .75rem;
 }
 
-.dropdown-item:focus,
-.dropdown-item:hover {
+.dropdown-item:is(:focus, :hover) {
     border-radius: var(--bs-border-radius-sm);
     outline: none;
 }
@@ -115,24 +114,14 @@ button:active {
 }
 
 a.btn,
-a.btn:hover,
-a.btn:focus,
-a.btn:active,
+a.btn:is(:hover, :focus, :active),
 button,
-button:hover,
-button:focus,
-button:active,
+button:is(:hover, :focus, :active),
 .btn-group a.btn,
-.btn-group a.btn:hover,
-.btn-group a.btn:focus,
-.btn-group a.btn:active,
-.btn-group button:hover,
-.btn-group button:focus,
-.btn-group button:active,
+.btn-group a.btn:is(:hover, :focus, :active),
 .btn-group button,
-.dropdown-item:hover,
-.dropdown-item:focus,
-.dropdown-item:active,
+.btn-group button:is(:hover, :focus, :active),
+.dropdown-item:is(:hover, :focus, :active),
 .btn-group :not(.btn-check)+.btn:active,
 .btn.dropdown-toggle.show {
     background-color: rgb(var(--elements-secondary-bg));

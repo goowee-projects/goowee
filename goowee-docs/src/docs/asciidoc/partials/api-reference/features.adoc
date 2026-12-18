@@ -177,6 +177,18 @@ class BootStrap {
 <1> Registers a pretty printer for the `TProject` domain class. Here, `it` refers to a `TProject` instance, and the template displays its `name` property.
 <2> Registers a pretty printer called `PROJECT_ID`. Since the project ID is a `String`, the template can call its `padLeft()` method.
 
+Assign a named pretty printer to a `Select` with its `prettyPrinter` property:
+
+[source,groovy]
+----
+addField(
+    class: Select,
+    id: 'projectId',
+    optionsFromList: ['12', '356', '7890'],
+    prettyPrinter: 'PROJECT_ID',
+)
+----
+
 === registerTransformer()
 Registers a callback for rendering an instance of a specific _Class_. Assign it explicitly to a control when defining the control.
 

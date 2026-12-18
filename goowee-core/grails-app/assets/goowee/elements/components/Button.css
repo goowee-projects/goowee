@@ -28,11 +28,20 @@ button,
     min-width: 0;
 }
 
-.component-button .component-button-default-action:has(span) {
+.component-button .component-button-default-action:has(> span:not(.component-notification)) {
+    min-width: 0;
+    overflow: visible;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    white-space: nowrap;
+}
+
+.component-button .component-button-default-action > span:not(.component-notification) {
     min-width: 0;
     overflow: hidden;
-    white-space: nowrap;
     text-overflow: ellipsis;
+    white-space: nowrap;
 }
 
 .component-button[disabled] .component-button-default-action:has(.component-notification) {

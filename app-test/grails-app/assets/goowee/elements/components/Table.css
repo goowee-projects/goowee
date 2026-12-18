@@ -163,15 +163,6 @@
     padding-right: .5rem;
 }
 
-.component-table-dataset .component-table-header a:focus-visible {
-    border-radius: var(--bs-border-radius-lg);
-    background-color: rgba(var(--elements-primary-bg-shaded));
-    padding: .25rem .5rem .25rem .5rem;
-    margin-left: -.5rem;
-    box-shadow: none;
-    outline: none;
-}
-
 .component-table-dataset tr {
     vertical-align: middle;
 }

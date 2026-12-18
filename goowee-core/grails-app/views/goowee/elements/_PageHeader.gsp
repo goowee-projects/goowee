@@ -34,6 +34,7 @@
 <style>
     :root {
         --elements-font-size: ${c.fontSize ?: '14'}px;
+        --bs-border-radius-xs: ${c.guiStyle == 'SQUARED' ? '0rem' : '.15rem'}; <%-- Links --%>
         --bs-border-radius-sm: ${c.guiStyle == 'SQUARED' ? '0rem' : '.40rem'}; <%-- Controls --%>
         --bs-border-radius:    ${c.guiStyle == 'SQUARED' ? '0rem' : '.60rem'}; <%-- Buttons --%>
         --bs-border-radius-lg: ${c.guiStyle == 'SQUARED' ? '0rem' : '.60rem'}; <%-- Components --%>

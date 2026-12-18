@@ -57,11 +57,9 @@
 }
 
 .component-label a:focus-visible {
-    border-radius: var(--bs-border-radius-lg);
+    border-radius: var(--bs-border-radius-xs);
     background-color: rgba(var(--elements-primary-bg-shaded));
-    padding: .25rem .5rem .25rem .5rem;
-    margin-left: -.5rem;
-    box-shadow: none;
+    box-shadow: 0 0 0 .25rem rgba(var(--elements-primary-bg-shaded));
     outline: none;
 }
 

@@ -1,5 +1,5 @@
 .component-link span {
-    padding-right: var(--elements-spacing-y);
+    margin-right: var(--elements-spacing-y);
 }
 
 .input-group:has(.component-link[disabled]) {
@@ -8,6 +8,14 @@
 
 .component-link {
     cursor: pointer;
+}
+
+.component-link:focus-visible:not(.component-button .component-link) > span:not(.component-notification),
+.component-link:focus-visible:not(.component-button .component-link) > i {
+    border-radius: var(--bs-border-radius-xs);
+    background-color: rgba(var(--elements-primary-bg-shaded));
+    box-shadow: 0 0 0 .25rem rgba(var(--elements-primary-bg-shaded));
+    outline: none;
 }
 
 .component-link .image-icon[src$=".svg"] {

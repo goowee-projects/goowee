@@ -60,11 +60,46 @@ The following properties are available when configuring an event.
 
 A `Transition` is a set of instructions sent from the server to the browser to update the content currently displayed on the page.
 
+Before setting a property or calling a client-side method, check [components](components.md#transition-api-by-component) or [controls](controls.md#transition-api-by-control) for the properties and methods exposed by the component or control you are updating. Use `t.setValue(id, value)` for a control's value, `t.set(id, property, value)` for a listed property, and `t.call(id, method, args)` for a listed method. The `id` can be a component ID or path.
+
 For example, when the user selects a book from a list, the application can populate a text field with the selected book description. This kind of UI update is implemented with a transition.
 
 > **NOTE:** See [controls](controls.md) and [components](components.md) for the events available on each component.
 
 > **NOTE:** Events can also be triggered programmatically, for example from background jobs or server-side processes.
+
+## Transition methods
+
+These methods are available on the `Transition` object. Methods that take a component use its ID or path; client-side `call` methods and settable properties depend on the target component or control. Check [components](components.md#transition-api-by-component) and [controls](controls.md#transition-api-by-control) before calling them.
+
+| Method | Description |
+| --- | --- |
+| `clear()` | Clears all commands and components added to the transition. |
+| `addComponent(component)` | Adds an existing component to the transition. |
+| `addComponent(clazz, id = null, args = [:])` | Creates a component, adds it to the transition, and returns it. |
+| `addComponent(args)` | Creates a component from an argument map and adds it to the transition. |
+| `redirect(args)` | Redirects to a URL or controller/action. |
+| `renderContent(content)` | Renders page content. |
+| `remove(component)` | Removes a component from the page. |
+| `replace(component, newComponent)` | Replaces a component with another component added to the transition. |
+| `append(parentComponent, newComponent)` | Appends a component under the specified parent. |
+| `loading(show)` | Shows or hides the global loading indicator. |
+| `delay(milliseconds)` | Pauses before running the following transition commands. |
+| `trigger(component, event)` | Triggers an event on a component. |
+| `call(component, method, args = [:])` | Calls a client-side method on a component. |
+| `closeModal()` | Closes the open modal. |
+| `setFocus(component)` | Gives focus to a component. |
+| `scrollTo(component)` | Scrolls to a component. |
+| `addCssClass(component, cssClass)` | Adds a CSS class to a component. |
+| `removeCssClass(component, cssClass)` | Removes a CSS class from a component. |
+| `setValue(component, value, trigger = true)` | Sets a control value and optionally triggers its change event. |
+| `set(component, property, value, valueArgs = [], trigger = true)` | Sets a component property and optionally triggers its change event. |
+| `infoMessage(msg, onClick = null)`<br>`infoMessage(msg, msgArgs, onClick = null)` | Displays an informational message, optionally with interpolation arguments and a click action. |
+| `errorMessage(msg, onClick = null)`<br>`errorMessage(msg, msgArgs, onClick = null)` | Displays an error message, optionally with interpolation arguments and a click action. |
+| `confirmMessage(msg, onClickConfirm)`<br>`confirmMessage(msg, msgArgs, onClickConfirm)` | Displays a confirmation message, optionally with interpolation arguments. |
+| `optionsMessage(msg, onClickCancel, onClickConfirm)`<br>`optionsMessage(msg, msgArgs, onClickCancel, onClickConfirm)` | Displays a message with cancel and confirm actions, optionally with interpolation arguments. |
+
+The examples below show how to create a transition in an event action.
 
 `grails-app/controllers/ReadController.groovy`
 

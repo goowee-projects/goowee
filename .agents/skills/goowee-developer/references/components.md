@@ -29,6 +29,31 @@ Each component extends the base `Component` class and shares the following prope
 | `addControl(Map)` | Adds a child control. See [controls](controls.md). |
 | `on(Map)` | Configures an event. See [events](events.md). |
 
+## Transition API by component
+
+In a transition, update a listed property with `t.set(id, property, value)` and call a listed client-side method with `t.call(id, method, args)`. All components also support the base `Component` properties and CSS-class helpers shown below. A dash means there are no additional component-specific properties or methods.
+
+| Component | Additional properties (`t.set`) | Client methods and transition helpers |
+| --- | --- | --- |
+| `Component` (all components) | `visible`, `display`, `readonly`, `backgroundColor`, `textColor`, `focus` | — |
+| `Component` CSS helpers | — | Use `t.addCssClass(id, cssClass)` and `t.removeCssClass(id, cssClass)` directly. |
+| `Grid` | — | `increment(args)`, `removeColumn(args)`, `addClass(args)`, `removeClass(args)` |
+| `GridColumn` | — | — (server-side descriptor; use the parent `Grid`) |
+| `Header` | `title` | — |
+| `Table` | — | `setValueByIndex(args)`, `setValueByKey(args)`, `setHtmlByKey(args)` |
+| `TableFilters` | `errors` (inherited from `Form`) | `resetErrors()`, `fold()`, `unfold()` |
+| `Form` | `errors` | `resetErrors()` |
+| `FormField` | `label`, `nullable`, `error`, `errorMessage`, `readonly` | — |
+| `Button` | `text`, `icon` | — |
+| `Menu` | — | — (target its child `Link` or `Button`) |
+| `Link` | `text` (inherited from `Label`), `readonly` | — |
+| `Label` | `text`, `icon`, `html`, `notification` | — |
+| `Image` | `tagText` (for an existing tag) | — |
+| `Timer` | `enabled` | — |
+| `Chart`, `BarChart`, `PieChart` | — | — |
+
+These are the component-specific APIs available in transitions. See [controls](controls.md#transition-api-by-control) for control-specific APIs and [events](events.md#transition-methods) for the full `Transition` API.
+
 ## Grid and GridColumn
 
 `Grid` arranges content in responsive Bootstrap columns. Always create a column with `Grid.addColumn(Map)`, then add its components with `GridColumn.addComponent(Map)`. Components in a column render in insertion order; the column does not arrange its children. Add another `Grid` inside the column when its contents need their own layout.

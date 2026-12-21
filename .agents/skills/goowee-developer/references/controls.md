@@ -22,6 +22,33 @@ All controls share the following properties. `null` means that no value is assig
 | `textArgs` | `List` | `null` | Arguments passed to localized text. |
 | `textStyle` | `TextStyle` | `BOLD` | Text style applied by controls that render text. |
 
+## Transition API by control
+
+Controls inherit the base `Component` transition properties and CSS-class helpers from [components](components.md#transition-api-by-component). Set the properties listed below with `t.set(id, property, value)`, set a control value with `t.setValue(id, value)`, and call a listed client-side method with `t.call(id, method, args)`. A dash means there are no additional control-specific transition properties or methods.
+
+| Control | Additional properties (`t.set`) | Value (`t.setValue`) | Methods (`t.call`) |
+| --- | --- | --- | --- |
+| `Control` | `nullable`, `error` | `value` | — |
+| `TextField` | `placeholder`, `icon` | Inherited from `Control` | — |
+| `Select` | `options` | Inherited from `Control` | — |
+| `Checkbox` | `text` | Inherited from `Control` | — |
+| `MultipleCheckbox` | — | `value` | — |
+| `Textarea` | Inherited from `TextField` | Inherited from `Control` | — |
+| `Upload` | — | — | `clear()` |
+| `QuantityField` | Inherited `TextField` properties, `unit` | Inherited from `Control` | `setAvailableUnits(args)` |
+| `MoneyField` | Inherited from `TextField` | `value` | — |
+| `NumberField` | Inherited from `TextField` | `value` | — |
+| `DateField` | `min`, `max` (inherited from `DateTimeField`) | `value` | — |
+| `MonthField` | `min`, `max` (inherited from `DateTimeField`) | `value` | — |
+| `TimeField` | `min`, `max` (inherited from `DateTimeField`) | `value` | — |
+| `DateTimeField` | `min`, `max` | Inherited from `Control` | — |
+| `EmailField`, `TelephoneField`, `UrlField` | Inherited from `TextField` | Inherited from `Control` | — |
+| `PasswordField` | Inherited from `TextField`, `showPassword` | Inherited from `Control` | — |
+| `HiddenField` | — | `value` | — |
+| `ProgressBar` | `min`, `max`, `indefinite`, `percentage` | `value` | `togglePercentage()` |
+
+Check this table before calling a property or method on a specific control. The full `Transition` API is in [events](events.md#transition-methods).
+
 ## TextField
 
 A text field.

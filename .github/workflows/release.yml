@@ -16,6 +16,8 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up JDK
         uses: actions/setup-java@v4
@@ -54,11 +56,23 @@ jobs:
         run: |
           ./gradlew publishToSonatype closeAndReleaseSonatypeStagingRepository
 
+      - name: Generate release notes from commits
+        run: |
+          if previous_tag=$(git describe --tags --abbrev=0 --match 'v[0-9]*' "${GITHUB_SHA}^" 2>/dev/null); then
+            commit_range="${previous_tag}..${GITHUB_SHA}"
+          else
+            commit_range="${GITHUB_SHA}"
+          fi
+
+          git log --format='%h%x09%s' "${commit_range}" |
+            awk -F '\t' '$2 != previous { printf "- `%s` %s\n", $1, $2; previous = $2 }' \
+              > "$RUNNER_TEMP/release-notes.md"
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ github.ref_name }}
           name: "Release ${{ github.ref_name }}"
-          generate_release_notes: true
+          body_path: ${{ runner.temp }}/release-notes.md
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

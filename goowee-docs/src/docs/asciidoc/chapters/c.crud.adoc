@@ -6,7 +6,7 @@ ifeval::["{docname}" != "index"]
 endif::[]
 
 [[crud]]
-== Application API
+== Business Logic
 
 The `MovieController` from xref:{first-application-xref}[First Application] delegates its operations to `MovieService`, which uses Grails Data (GORM). The controller and interface stay the same when the service uses a different backend. The following sections show three ways to implement that service for the same `TMovie` records.
 

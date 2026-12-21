@@ -1013,7 +1013,7 @@ c.table.with {
 |Method|Description
 
 |[.api-method]#addField()#
-|Adds a form field. See <<form-field>> and <<controls>>
+|Adds a form field. See <<form-field,FormField>> and <<controls>>
 |[.api-method]#getValue(String id)#
 |Returns the current value of the named filter after applying its initialization rules. Returns `null` if the filter id is unknown.
 |[.api-method]#setValue(String id, Object value)#
@@ -1055,6 +1055,7 @@ For example, use `t.call('component', 'method', args)`.
 |Unfolds the filters.
 |===
 
+[[form]]
 === Form
 A `Form` lays out <<components>> and <<controls>> in a 12-column grid for arranging form fields horizontally.
 
@@ -1149,7 +1150,7 @@ properties before assigning `optionsFromRecordset`, `optionsFromList`, or
 |[.api-method]#addField()#
 |Adds a form field. Use `addField(Map)` for map-based construction, or
 `addField(Class, String, Closure)` for typed component and field configuration.
-See <<form-field>> and <<controls>>.
+See <<form-field,FormField>> and <<controls>>.
 |===
 
 
@@ -1181,6 +1182,7 @@ For example, use `t.call('component', 'method', args)`.
 |Clears displayed errors.
 |===
 
+[[form-field]]
 === FormField
 A form field wraps a `Control` with a label and places it in the grid. A `FormField` is created automatically whenever you add a field to a `Form` using its `addField()` method.
 
@@ -1216,7 +1218,7 @@ A form field wraps a `Control` with a label and places it in the grid. A `FormFi
 |`nullable`
 |`Boolean`
 |`true` unless inferred from `Form.validate`
-|Whether to display the field as nullable or not. If set will override the form `validate` logic (See <<form>>)
+|Whether to display the field as nullable or not. If set will override the form `validate` logic (See <<form,Form>>)
 |`displayLabel`
 |`Boolean`
 |`true`
@@ -1320,7 +1322,7 @@ c.form.with {
     button.addAction(controller: 'addAuthor')
 }
 ----
-<1> A `Button` can be initialized with the properties of an event (See <<events>>) and `Link` (See <<link>>)
+<1> A `Button` can be initialized with the properties of an event (See <<events>>) and `Link` (See <<link,Link>>)
 
 ==== Properties
 [cols="1,1,1,7a"]
@@ -1428,6 +1430,7 @@ Use a transition to update components and controls on the client; see <<transiti
 |No client methods are available.
 |===
 
+[[link]]
 === Link
 Links appear in `Shell` menus, `Button` actions, and `TextField` or `Select` actions. They can also be used on their own. Links and buttons share the same properties.
 
@@ -1978,6 +1981,7 @@ For example, use `t.set('component', 'property', value)`.
 |No client methods are available.
 |===
 
+[[chart]]
 === Chart (abstract)
 The chart components supplied by `goowee-core` render data with the bundled Chart.js library. `Chart` is their abstract base; use `BarChart` or `PieChart` in an application.
 
@@ -2026,7 +2030,7 @@ Use a transition to update components and controls on the client; see <<transiti
 |===
 
 === BarChart
-A bar chart. Set `values`, `labels`, and optionally `colors` as described for <<chart>>.
+A bar chart. Set `values`, `labels`, and optionally `colors` as described for <<chart,Chart>>.
 
 [source,groovy]
 ----
@@ -2066,7 +2070,7 @@ Use a transition to update components and controls on the client; see <<transiti
 |===
 
 === PieChart
-A pie chart. Set `values`, `labels`, and optionally `colors` as described for <<chart>>. See <<custom-components>> for an example of building a custom component around Chart.js.
+A pie chart. Set `values`, `labels`, and optionally `colors` as described for <<chart,Chart>>. See <<custom-components>> for an example of building a custom component around Chart.js.
 
 
 ==== Transitions

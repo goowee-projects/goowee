@@ -35,7 +35,7 @@ For these cases, the https://grails.apache.org/[Apache Grails,window=_blank] fra
 == Apache Groovy & Grails
 Goowee applications are built with the https://grails.apache.org/[Apache Grails,window=_blank] framework and the https://groovy-lang.org/[Apache Groovy,window=_blank] programming language. The official resources below can help you get started with both.
 
-NOTE: Apache Grails is a web application framework built on https://spring.io/projects/spring-boot[Spring Boot,window=_blank]. Find the latest guides and documentation on the https://grails.apache.org/documentation.html[Grails website,window=_blank].
+NOTE: Apache Grails is a web application framework built on https://spring.io/projects/spring-boot/[Spring Boot,window=_blank]. Find the latest guides and documentation on the https://grails.apache.org/documentation.html[Grails website,window=_blank].
 
 NOTE: Apache Groovy is a JVM language that interoperates with Java. Start with the https://groovy-lang.org/documentation.html[official documentation,window=_blank] and https://groovy-lang.org/learn.html[learning resources,window=_blank].
 

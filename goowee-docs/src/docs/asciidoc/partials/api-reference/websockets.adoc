@@ -13,9 +13,17 @@ The framework provides two services for this purpose:
 * `TransitionService.publish()` sends a transition to all clients subscribed
   to a channel within a specified tenant, while `TransitionService.send()` sends it to one user of a specified tenant.
 
+=== Shell
+
+WebSockets are enabled automatically for pages displayed inside the application `Shell`.
+The shell opens the STOMP connection in the browser, so controllers that display content
+inside it can use `TransitionService.send()` and `TransitionService.publish()` without
+configuring a WebSocket page themselves.
+
 === Page
 
-A page must extend `PageWebsocket` to open the STOMP connection in the browser.
+For a standalone page displayed outside the application `Shell`, extend `PageWebsocket`
+to open the STOMP connection in the browser.
 `PageWebsocket` extends `PageBlank` and provides the standard blank page layout
 with the WebSocket client enabled.
 

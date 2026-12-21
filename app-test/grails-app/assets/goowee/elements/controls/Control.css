@@ -56,6 +56,12 @@
     margin-left: 0 !important;
 }
 
+.input-group .component-link:focus-visible:not(.component-button .component-link) > span:not(.component-notification),
+.input-group .component-link:focus-visible:not(.component-button .component-link) > i {
+    background-color: transparent;
+    box-shadow: none;
+}
+
 .input-group input:focus,
 .input-group input:focus-visible {
     box-shadow: var(--elements-focus-ring) !important;

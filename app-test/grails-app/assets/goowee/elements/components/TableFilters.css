@@ -2,6 +2,12 @@
     margin-bottom: .25rem;
 }
 
+.component-filters .component-link:focus-visible:not(.component-button .component-link) > span:not(.component-notification),
+.component-filters .component-link:focus-visible:not(.component-button .component-link) > i {
+    background-color: transparent;
+    box-shadow: none;
+}
+
 .component-table:not(:has(> .component-header:not(.d-none))) > .component-filters {
     margin-top: .5rem;
 }

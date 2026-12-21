@@ -69,6 +69,12 @@
     color: var(--bs-light-rgb);
 }
 
+#shell-user-menu .nav-item a:focus-visible > span:not(.component-notification),
+#shell-user-menu .nav-item a:focus-visible > i {
+    background-color: transparent;
+    box-shadow: none;
+}
+
 #shell-user-menu .nav-item span {
     padding-left: .25rem;
 }

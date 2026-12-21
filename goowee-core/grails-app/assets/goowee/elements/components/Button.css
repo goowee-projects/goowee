@@ -105,6 +105,12 @@ button:is(:hover, :focus, :active) {
     outline: none;
 }
 
+.dropdown-menu .dropdown-item.component-link:focus-visible:not([disabled]) > span:not(.component-notification),
+.dropdown-menu .dropdown-item.component-link:focus-visible:not([disabled]) > i {
+    background-color: transparent;
+    box-shadow: none;
+}
+
 .dropdown-divider {
     margin: .5rem;
     border-top: .071429rem solid rgba(var(--elements-main-text), .2);

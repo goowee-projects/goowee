@@ -28,11 +28,19 @@ import goowee.security.TUser
 import goowee.tenant.TenantService
 import goowee.utils.LocaleUtils
 import grails.util.GrailsWebMockUtil
+import grails.util.Holders
+import org.mockito.MockedStatic
+import org.mockito.Mockito
 import org.springframework.mock.web.MockServletContext
+import org.springframework.web.context.support.GenericWebApplicationContext
 import org.springframework.web.context.request.RequestContextHolder
+import org.springframework.web.servlet.i18n.SessionLocaleResolver
 import spock.lang.Specification
 
 class GooweeApplicationSpec extends Specification {
+
+    private GenericWebApplicationContext applicationContext
+    private MockedStatic<Holders> holders
 
     void 'explains the required bootstrap setup when onInit is missing'() {
         given:
@@ -73,7 +81,11 @@ class GooweeApplicationSpec extends Specification {
         config.features.user = new Feature([:])
         Shell shell = Stub()
         shell.config >> config
-        GrailsWebMockUtil.bindMockWebRequest()
+        def webRequest = GrailsWebMockUtil.bindMockWebRequest()
+        applicationContext = new GenericWebApplicationContext()
+        applicationContext.refresh()
+        holders = Mockito.mockStatic(Holders, Mockito.CALLS_REAL_METHODS)
+        holders.when({ Holders.applicationContext }).thenReturn(applicationContext)
         ShellUserMenu menu = new ShellUserMenu(id: 'userMenu', shell: shell)
         shell.userMenu >> menu
         TUser user = new TUser(language: 'zh_TW')
@@ -90,12 +102,16 @@ class GooweeApplicationSpec extends Specification {
         languageItems.find { it.params?.id == 'cs' }.image == 'libs/flags/cs_cz.svg'
         languageItems.find { it.params?.id == 'zh_TW' }.image == 'libs/flags/tw.svg'
         menu.items.findAll { it.separator }.size() == 1
-        service.currentLanguage == 'zh_TW'
+        Locale selectedLocale = webRequest.session.getAttribute(SessionLocaleResolver.LOCALE_SESSION_ATTRIBUTE_NAME) as Locale
+        selectedLocale.language == 'zh'
+        selectedLocale.country == 'TW'
         LocaleUtils.getFlagCode('zh_TW') == 'tw'
     }
 
     void cleanup() {
         RequestContextHolder.resetRequestAttributes()
+        holders?.close()
+        applicationContext?.close()
     }
 
 }

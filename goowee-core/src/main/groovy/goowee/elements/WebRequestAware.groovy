@@ -361,7 +361,7 @@ trait WebRequestAware {
     }
 
     String getCurrentLanguage() {
-        locale.language
+        locale.toString()
     }
 
     void setCurrentLanguage(String language) {
@@ -369,7 +369,7 @@ trait WebRequestAware {
             return
         }
 
-        locale = new Locale(language)
+        locale = Locale.forLanguageTag(language.replace('_', '-'))
     }
 
     /**

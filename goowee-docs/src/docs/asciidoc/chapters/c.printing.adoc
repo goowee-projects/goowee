@@ -85,16 +85,16 @@ The service provides these methods:
 |===
 |Method |Description
 
-|`listAvailableTemplates()`
+|[.api-method]#listAvailableTemplates()#
 |Returns the current tenant's available DOCX template names without the
 `.docx` extension. Returns an empty list if the template directory is missing.
 
-|`generateDocument(OutputStream output, DocumentGeneratorData data, String templateName, String language)`
+|[.api-method]#generateDocument(OutputStream output, DocumentGeneratorData data, String templateName, String language)#
 |Writes the generated PDF or DOCX to the supplied stream. The stream remains
 open after the call. Throws `ElementsException` if the stream is null or the
 template is unavailable.
 
-|`generateDocument(String outputFilename, DocumentGeneratorData data, String templateName, String language)`
+|[.api-method]#generateDocument(String outputFilename, DocumentGeneratorData data, String templateName, String language)#
 |Writes the generated PDF or DOCX to the specified file. Its extension must
 match the selected format (`.pdf` or `.docx`).
 |===
@@ -119,73 +119,73 @@ and barcode methods.
 |===
 |Method |Description
 
-|`setFields(Map<String, String> fields)`
+|[.api-method]#setFields(Map<String, String> fields)#
 |Replaces all scalar template fields.
 
-|`addField(String name, String value)`
+|[.api-method]#addField(String name, String value)#
 |Adds or replaces one scalar template field.
 
-|`addTable(String name, List<Map<String, String>> recordset)`
+|[.api-method]#addTable(String name, List<Map<String, String>> recordset)#
 |Adds or replaces a repeating table. Each row maps template field names to values.
 
-|`addImage(String name, String imagePathname, Integer width, Integer height)`
+|[.api-method]#addImage(String name, String imagePathname, Integer width, Integer height)#
 |Loads and resizes an image to the specified dimensions.
 
-|`addImage(String name, String imagePathname, Boolean originalSize = false)`
+|[.api-method]#addImage(String name, String imagePathname, Boolean originalSize = false)#
 |Loads an image from a file. Set `originalSize` to `true` to use its original dimensions.
 
-|`addImage(String name, BufferedImage image, Boolean originalSize = false)`
+|[.api-method]#addImage(String name, BufferedImage image, Boolean originalSize = false)#
 |Adds a `BufferedImage` as PNG data. Set `originalSize` to `true` to use its original dimensions.
 
-|`addImageScaleWidth(String name, String imagePathname, Integer width)`
+|[.api-method]#addImageScaleWidth(String name, String imagePathname, Integer width)#
 |Scales an image to the requested width while preserving its aspect ratio.
 
-|`addImageScaleHeight(String name, String imagePathname, Integer height)`
+|[.api-method]#addImageScaleHeight(String name, String imagePathname, Integer height)#
 |Scales an image to the requested height while preserving its aspect ratio.
 
-|`addImageEAN13(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageEAN13(String name, String code, Integer width, Integer height)#
 |Generates and adds an EAN-13 barcode image.
 
-|`addImageUPCA(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageUPCA(String name, String code, Integer width, Integer height)#
 |Generates and adds a UPC-A barcode image.
 
-|`addImageCode128(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageCode128(String name, String code, Integer width, Integer height)#
 |Generates and adds a Code 128 barcode image.
 
-|`addImageITF(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageITF(String name, String code, Integer width, Integer height)#
 |Generates and adds an ITF barcode image.
 
-|`addImageDataMatrix(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageDataMatrix(String name, String code, Integer width, Integer height)#
 |Generates and adds a Data Matrix barcode image.
 
-|`addImageQRCode(String name, String code, Integer width, Integer height)`
+|[.api-method]#addImageQRCode(String name, String code, Integer width, Integer height)#
 |Generates and adds a QR code image.
 
-|`setTitle(String title)`
+|[.api-method]#setTitle(String title)#
 |Sets the document title metadata.
 
-|`setCreator(String creator)`
+|[.api-method]#setCreator(String creator)#
 |Sets the document creator metadata.
 
-|`setDescription(String description)`
+|[.api-method]#setDescription(String description)#
 |Sets the document description metadata.
 
-|`setSubject(String subject)`
+|[.api-method]#setSubject(String subject)#
 |Sets the document subject metadata.
 
-|`setKeywords(String keywords)`
+|[.api-method]#setKeywords(String keywords)#
 |Sets the document keywords metadata.
 
-|`setCategory(String category)`
+|[.api-method]#setCategory(String category)#
 |Sets the document category metadata.
 
-|`setContentStatus(String contentStatus)`
+|[.api-method]#setContentStatus(String contentStatus)#
 |Sets the document content status metadata.
 
-|`setRevision(String revision)`
+|[.api-method]#setRevision(String revision)#
 |Sets the document revision metadata.
 
-|`getHasMetadata()`
+|[.api-method]#getHasMetadata()#
 |Returns `true` if a metadata setter has been called.
 |===
 

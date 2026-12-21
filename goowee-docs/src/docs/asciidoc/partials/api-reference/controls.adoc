@@ -71,44 +71,51 @@ Each control extends the base class `Control` and shares the following propertie
 |===
 |Method|Description
 
-|`onSubmit(Map)`
+|[.api-method]#onSubmit(Map)#
 |Configures the event used when the control is used as a `Table` filter and its value is submitted. The default event is `enter`; some controls override it.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setVisible(value), setDisplay(value), setBackgroundColor(value), setTextColor(value), setFocus(value) (inherited)`
-|Inherits the shared component property setters; see the Components reference.
+|[.transition-property]#visible# +
+[.transition-property]#display# +
+[.transition-property]#backgroundColor# +
+[.transition-property]#textColor# +
+[.transition-property]#focus#
+|Inherited from `Component`.
 
-|`setValue(value)`
-|Sets the control value with `t.setValue('component', value)`; each concrete control implements value handling.
+|`value`
+|Sets the control value. Each concrete control implements value handling.
 
-|`setNullable(value)`
-|Sets nullable state with `t.set('component', 'nullable', value)`.
+|`nullable`
+|Sets nullable state.
 
-|`setReadonly(value)`
-|Sets readonly state with `t.set('component', 'readonly', value)`.
+|`readonly`
+|Sets readonly state.
 
-|`setError(value)`
-|Sets error state with `t.set('component', 'error', value)`.
+|`error`
+|Sets error state.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === TextField
@@ -205,11 +212,14 @@ c.form.addField(
 |===
 |Method|Description
 
-|`addAction()`
+|[.api-method]#addAction()#
 |Adds an action button at the end of the control. See <<link>>.
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -222,29 +232,31 @@ c.form.addField(
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`placeholder`
+|Sets the placeholder.
 
-|`setPlaceholder(value)`
-|Sets the placeholder with `t.set('component', 'placeholder', value)`.
-
-|`setIcon(value)`
-|Sets the icon with `t.set('component', 'icon', value)`.
+|`icon`
+|Sets the icon.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Select
@@ -345,19 +357,22 @@ Displays a list of options to choose from.
 |===
 |Method|Description
 
-|`Select.optionsFromRecordset(recordset: ...)`
+|[.api-method]#Select.optionsFromRecordset(recordset: ...)#
 |Returns a `Map` of options to be used in a transition. See <<select-server-search>>. Accepts a `Map`, you can set the following arguments: `keys`, `keysSeparator`, `prettyPrinter`, `transformer`, `textPrefix`, `renderTextPrefix`, `locale`.
-|`Select.optionsFromList(list: ...)`
+|[.api-method]#Select.optionsFromList(list: ...)#
 |Returns a `Map` of options to be used in a transition. See <<select-server-search>>. Accepts a `Map`, you can set the above arguments.
-|`Select.optionsFromEnum(enum: ...)`
+|[.api-method]#Select.optionsFromEnum(enum: ...)#
 |Returns a `Map` of options to be used in a transition. See <<select-server-search>>. Accepts a `Map`, you can set the above arguments.
-|`Select.options(options: ...)`
+|[.api-method]#Select.options(options: ...)#
 |Returns a `Map` of options to be used in a transition. See <<select-server-search>>. Accepts a `Map`, you can set the above arguments.
-|`addAction()`
+|[.api-method]#addAction()#
 |Adds an action button at the end of the control. See <<link>>.
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -372,26 +387,28 @@ Displays a list of options to choose from.
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setOptions(value)`
-|Replaces the options with `t.set('component', 'options', value)`.
+|`options`
+|Replaces the options.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 ==== Search on server
@@ -445,8 +462,8 @@ def onChangeActivity() {
 <1> `params.activity` will hold the selected id
 <2> `params.activity` will hold the search string
 
-
 [[checkbox]]
+
 === Checkbox
 A checkbox is a way to interact with `Boolean` values.
 
@@ -494,6 +511,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -504,26 +524,28 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setText(value)`
-|Sets the checkbox label with `t.set('component', 'text', value)`.
+|`text`
+|Sets the checkbox label.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === MultipleCheckbox
@@ -579,26 +601,28 @@ Use this control to manage multiple checkboxes like a `Select` control with mult
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setValue(value)`
-|Sets the selected values using the control value transition `t.setValue('component', value)`.
+|`value`
+|Sets the selected values.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Textarea
@@ -645,6 +669,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -655,25 +682,29 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Upload
@@ -708,9 +739,9 @@ c.form.with {
 |`acceptedFileTypes`
 |`List`
 |`[]`
-|Allowed MIME types. Examples: `application/pdf`, `image/jpeg`, `image/png`, `text/plain`, `text/csv`. +
-Wildcards: `image/&#42;`, `audio/&#42;`, `video/&#42;`, `text/&#42;`, `application/&#42;`. +
-An empty list accepts all file types; Goowee does not define a fixed allowlist.
+|[.transition-property]#Allowed MIME types. Examples: `application/pdf`, `image/jpeg`, `image/png`, `text/plain`, `text/csv`.# +
+[.transition-property]#Wildcards: `image/&#42;`, `audio/&#42;`, `video/&#42;`, `text/&#42;`, `application/&#42;`.# +
+[.transition-property]#An empty list accepts all file types; Goowee does not define a fixed allowlist.#
 |`maxFiles`
 |`Integer`
 |`null`
@@ -728,7 +759,7 @@ An empty list accepts all file types; Goowee does not define a fixed allowlist.
 
 |`Upload.filename`
 |Returns the original filename of the uploaded file.
-|`Upload.save(String path, String newFilename = null)`
+|[.api-method]#Upload.save(String path, String newFilename = null)#
 |Saves the uploaded file to `path`, optionally using `newFilename`.
 |===
 
@@ -737,33 +768,36 @@ An empty list accepts all file types; Goowee does not define a fixed allowlist.
 |===
 |Method|Description
 
-|`Upload.clear()`
-|Removes all files from the client-side control. For example: `t.call('documents', 'clear')`.
+|[.api-method]#Upload.clear()#
+|Removes all files from the client-side control.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
-|No additional control-specific property setters are available through `t.set()`.
+|No additional control-specific property setters are available.
 
 |===
 
 ===== Methods
 
+For example, use `t.call('control', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`clear()`
-|Removes all uploaded files with `t.call('component', 'clear')`.
+|[.api-method]#clear()#
+|Removes all uploaded files.
 |===
 
 === QuantityField
@@ -821,11 +855,14 @@ c.form.with {
 |===
 |Method|Description
 
-|`QuantityField.setAvailableUnits($element, args)`
-|Updates the client-side selector. `args.units` must be a list of unit strings; each string is used as both the unit value and its label. The current unit is kept if it is still available; otherwise, the first unit is selected. An empty list removes the selector. From a controller transition, call it with `t.call('quantityfield', 'setAvailableUnits', [units: quantityService.listAllUnits()])`.
+|[.api-method]#QuantityField.setAvailableUnits($element, args)#
+|Updates the client-side selector. `args.units` must be a list of unit strings; each string is used as both the unit value and its label. The current unit is kept if it is still available; otherwise, the first unit is selected. An empty list removes the selector.
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -838,28 +875,34 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 
-|`setUnit(value)`
-|Sets the selected unit with `t.set('component', 'unit', value)`.
+|`unit`
+|Sets the selected unit.
 |===
 
 ===== Methods
 
+For example, use `t.call('control', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`setAvailableUnits(args)`
-|Replaces available units; call it with `t.call('component', 'setAvailableUnits', [units: units])`.
+|[.api-method]#setAvailableUnits(args)#
+|Replaces available units.
 |===
 
 === MoneyField
@@ -904,6 +947,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -916,28 +962,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 
-|`setValue(value)`
-|Sets a currency value with `t.setValue('component', value)`; the control formats the value as currency.
+|`value`
+|Sets a currency value. The control formats the value as currency.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === NumberField
@@ -987,6 +1037,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -999,28 +1052,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 
-|`setValue(value)`
-|Sets a number with `t.setValue('component', value)`; the control handles localized numbers.
+|`value`
+|Sets a number. The control handles localized numbers.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === DateField
@@ -1062,6 +1119,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1074,28 +1134,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setMin(value), setMax(value) (inherited)`
-|Inherits minimum and maximum setters from `DateTimeField`.
+|[.transition-property]#min# +
+[.transition-property]#max#
+|Inherited from `DateTimeField`.
 
-|`setValue(value)`
-|Sets a date with `t.setValue('component', value)`.
+|`value`
+|Sets a date.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === MonthField
@@ -1112,6 +1176,9 @@ c.form.with {
 ----
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1124,28 +1191,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setMin(value), setMax(value) (inherited)`
-|Inherits minimum and maximum setters from `DateTimeField`.
+|[.transition-property]#min# +
+[.transition-property]#max#
+|Inherited from `DateTimeField`.
 
-|`setValue(value)`
-|Sets a month with `t.setValue('component', value)`.
+|`value`
+|Sets a month.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === TimeField
@@ -1195,6 +1266,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1207,28 +1281,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setMin(value), setMax(value) (inherited)`
-|Inherits minimum and maximum setters from `DateTimeField`.
+|[.transition-property]#min# +
+[.transition-property]#max#
+|Inherited from `DateTimeField`.
 
-|`setValue(value)`
-|Sets a time with `t.setValue('component', value)`.
+|`value`
+|Sets a time.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === DateTimeField
@@ -1277,6 +1355,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1289,29 +1370,31 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`min`
+|Sets the minimum date or time.
 
-|`setMin(value)`
-|Sets the minimum date or time with `t.set('component', 'min', value)`.
-
-|`setMax(value)`
-|Sets the maximum date or time with `t.set('component', 'max', value)`.
+|`max`
+|Sets the maximum date or time.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === EmailField
@@ -1330,25 +1413,29 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === TelephoneField
@@ -1367,25 +1454,29 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === UrlField
@@ -1404,25 +1495,29 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === PasswordField
@@ -1441,28 +1536,32 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setPlaceholder(value), setIcon(value) (inherited)`
-|Inherits placeholder and icon setters from `TextField`.
+|[.transition-property]#placeholder# +
+[.transition-property]#icon#
+|Inherited from `TextField`.
 
-|`setShowPassword(value)`
-|Shows or hides the password with `t.set('component', 'showPassword', value)`.
+|`showPassword`
+|Shows or hides the password.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === HiddenField
@@ -1482,26 +1581,28 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setValue(value)`
-|Sets the value with `t.setValue('component', value)` without triggering a change event by default.
+|`value`
+|Sets the value without triggering a change event by default.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === ProgressBar
@@ -1551,7 +1652,7 @@ c.form.with {
 |When `true`, displays the animated indefinite indicator. Set it to `false` to show the determinate bar. Changing `max` does not change this property.
 |===
 
-Set the control's initial `value` when adding the field. Update it later with `t.setValue(progressId, value)`. Update `min`, `max`, `indefinite`, or `percentage` with `t.set(progressId, property, value)`. Changes to `min`, `max`, or `value` recalculate the filled portion.
+Set the control's initial `value` when adding the field. Changes to `min`, `max`, or `value` recalculate the filled portion.
 
 [source,groovy]
 ----
@@ -1566,36 +1667,40 @@ def updateProgress() {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('control', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`min`
+|Sets the minimum.
 
-|`setMin(value)`
-|Sets the minimum with `t.set('component', 'min', value)`.
+|`max`
+|Sets the maximum.
 
-|`setMax(value)`
-|Sets the maximum with `t.set('component', 'max', value)`.
+|`value`
+|Sets the progress value.
 
-|`setValue(value)`
-|Sets the progress value with `t.setValue('component', value)`.
+|`indefinite`
+|Switches indefinite mode.
 
-|`setIndefinite(value)`
-|Switches indefinite mode with `t.set('component', 'indefinite', value)`.
-
-|`setPercentage(value)`
-|Shows or hides percentage display with `t.set('component', 'percentage', value)`.
+|`percentage`
+|Shows or hides percentage display.
 |===
 
 ===== Methods
 
+For example, use `t.call('control', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`togglePercentage()`
-|Toggles percentage display with `t.call('component', 'togglePercentage')`.
+|[.api-method]#togglePercentage()#
+|Toggles percentage display.
 |===

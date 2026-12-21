@@ -134,61 +134,64 @@ Call these methods directly on the transition instance, usually named `t` in a c
 |===
 |Method|Description
 
-|`clear()`
+|[.api-method]#clear()#
 |Clears all commands and components currently added to the transition.
 
-|`addComponent(component)`, `addComponent(clazz, id, args)`, `addComponent(args)`
+|[.api-method]#addComponent(component)# +
+[.api-method]#addComponent(clazz, id, args)# +
+[.api-method]#addComponent(args)#
 |Adds a component to the transition so it can be used by `append`, `replace`, or `renderContent`. When passing a class, `id` is optional and defaults to the lower-case class name. An argument map must contain `class` and `id`.
 
-|`redirect(args)`
+|[.api-method]#redirect(args)#
 |Redirects to a URL or controller/action. The map can include `url`, `controller`, `action`, and `params`.
 
-|`renderContent(content)`
+|[.api-method]#renderContent(content)#
 |Renders a `PageContent` instance in the page content area.
 
-|`remove(component)`
+|[.api-method]#remove(component)#
 |Removes the component identified by its path. The component argument follows the path rules above.
 
-|`replace(component, newComponent)`
+|[.api-method]#replace(component, newComponent)#
 |Replaces the component identified by `component` with a component previously added to the transition.
 
-|`append(parentComponent, newComponent)`
+|[.api-method]#append(parentComponent, newComponent)#
 |Appends a component previously added to the transition under the specified parent.
 
-|`loading(show)`
+|[.api-method]#loading(show)#
 |Shows or hides the global loading indicator.
 
-|`delay(milliseconds)`
+|[.api-method]#delay(milliseconds)#
 |Pauses the transition for the specified number of milliseconds before executing the following commands.
 
-|`trigger(component, event)`
+|[.api-method]#trigger(component, event)#
 |Triggers the named event on the specified component. The component argument follows the path rules above.
 
-|`call(component, method, args = [:])`
+|[.api-method]#call(component, method, args = [:])#
 |Calls a client-side method on the specified component, passing the optional argument map. The component argument follows the path rules above.
 
-|`closeModal()`
+|[.api-method]#closeModal()#
 |Closes the currently open modal dialog.
 
-|`setFocus(component)`
+|[.api-method]#setFocus(component)#
 |Gives focus to the specified component. The component argument follows the path rules above.
 
-|`scrollTo(component)`
+|[.api-method]#scrollTo(component)#
 |Scrolls to the specified component. The component argument follows the path rules above.
 
-|`addCssClass(component, cssClass)`
+|[.api-method]#addCssClass(component, cssClass)#
 |Adds a CSS class to the specified component. The component argument follows the path rules above.
 
-|`removeCssClass(component, cssClass)`
+|[.api-method]#removeCssClass(component, cssClass)#
 |Removes a CSS class from the specified component. The component argument follows the path rules above.
 
-|`setValue(component, value, trigger = true)`
+|[.api-method]#setValue(component, value, trigger = true)#
 |Sets the component value. When `trigger` is `true`, triggers its change event. The component argument follows the path rules above.
 
-|`set(component, property, value, valueArgs = [], trigger = true)`
+|[.api-method]#set(component, property, value, valueArgs = [], trigger = true)#
 |Sets a component property. `valueArgs` supplies interpolation arguments for string values; `trigger` controls whether a change event is triggered when setting the value. The component argument follows the path rules above.
 
-|`infoMessage(msg, onClick = null)`, `infoMessage(msg, msgArgs, onClick = null)`
+|[.api-method]#infoMessage(msg, onClick = null)# +
+[.api-method]#infoMessage(msg, msgArgs, onClick = null)#
 |Displays an informational message, optionally with interpolation arguments. The `onClick` `InvocationDefinition` runs when the user clicks the message. For example:
 +
 [source,groovy]
@@ -204,10 +207,12 @@ def onClick = new InvocationDefinition(
 t.infoMessage('You will be redirected to "CRUD View"', onClick)
 ----
 
-|`errorMessage(msg, onClick = null)`, `errorMessage(msg, msgArgs, onClick = null)`
+|[.api-method]#errorMessage(msg, onClick = null)# +
+[.api-method]#errorMessage(msg, msgArgs, onClick = null)#
 |Displays an error message, optionally with interpolation arguments and an `InvocationDefinition` to run when it is clicked.
 
-|`confirmMessage(msg, onClickConfirm)`, `confirmMessage(msg, msgArgs, onClickConfirm)`
+|[.api-method]#confirmMessage(msg, onClickConfirm)# +
+[.api-method]#confirmMessage(msg, msgArgs, onClickConfirm)#
 |Displays a confirmation message with an optional interpolation argument list. The `onClickConfirm` `InvocationDefinition` runs after the user confirms. For example:
 +
 [source,groovy]
@@ -228,6 +233,7 @@ t.confirmMessage(
 )
 ----
 
-|`optionsMessage(msg, onClickCancel, onClickConfirm)`, `optionsMessage(msg, msgArgs, onClickCancel, onClickConfirm)`
+|[.api-method]#optionsMessage(msg, onClickCancel, onClickConfirm)# +
+[.api-method]#optionsMessage(msg, msgArgs, onClickCancel, onClickConfirm)#
 |Displays a message with cancel and confirm actions, with optional interpolation arguments and corresponding `InvocationDefinition` objects.
 |===

@@ -74,43 +74,43 @@ to write a property must match the type used to read it.
 |Type | Getter and setter | Typical use
 
 |`BOOL`
-|`getBoolean()` / `setBoolean()`
+|[.api-method]#getBoolean()# / [.api-method]#setBoolean()#
 |Feature flags and switches
 
 |`NUMBER`
-|`getNumber()` / `setNumber()`
+|[.api-method]#getNumber()# / [.api-method]#setNumber()#
 |Limits, sizes and numeric settings
 
 |`STRING`
-|`getString()` / `setString()`
+|[.api-method]#getString()# / [.api-method]#setString()#
 |Labels, codes and general text
 
 |`PASSWORD`
-|`getPassword()` / `setPassword()` (`TenantPropertyService`)
+|[.api-method]#getPassword()# / [.api-method]#setPassword()# (`TenantPropertyService`)
 |Sensitive tenant-specific values; stored encrypted
 
 |`DATE`
-|`getDate()` / `setDate()`
+|[.api-method]#getDate()# / [.api-method]#setDate()#
 |Calendar dates
 
 |`TIME`
-|`getTime()` / `setTime()`
+|[.api-method]#getTime()# / [.api-method]#setTime()#
 |Times of day
 
 |`DATETIME`
-|`getDateTime()` / `setDateTime()`
+|[.api-method]#getDateTime()# / [.api-method]#setDateTime()#
 |Date and time values
 
 |`FILENAME`
-|`getFilename()` / `setFilename()`
+|[.api-method]#getFilename()# / [.api-method]#setFilename()#
 |A path to an existing file
 
 |`DIRECTORY`
-|`getDirectory()` / `setDirectory()`
+|[.api-method]#getDirectory()# / [.api-method]#setDirectory()#
 |A path to an existing directory
 
 |`URL`
-|`getUrl()` / `setUrl()`
+|[.api-method]#getUrl()# / [.api-method]#setUrl()#
 |HTTP and HTTPS addresses
 |===
 

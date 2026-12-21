@@ -61,54 +61,59 @@ Each component extends the base class `Component`, so all components share the f
 |===
 |Method|Description
 
-|`addComponent(Map)`
+|[.api-method]#addComponent(Map)#
 |Adds a component as children. See <<components>>.
-|`addControl(Map)`
+|[.api-method]#addControl(Map)#
 |Adds a control as children. See <<controls>>.
-|`on(Map)`
+|[.api-method]#on(Map)#
 |Configures an event. See <<events>>.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setVisible(value)`
-|Sets visibility with `t.set('component', 'visible', value)`.
+|`visible`
+|Sets visibility.
 
-|`setDisplay(value)`
-|Sets layout display with `t.set('component', 'display', value)`.
+|`display`
+|Sets layout display.
 
-|`setReadonly(value)`
-|Sets readonly state with `t.set('component', 'readonly', value)`.
+|`readonly`
+|Sets readonly state.
 
-|`setBackgroundColor(value)`
-|Sets the background color with `t.set('component', 'backgroundColor', value)`.
+|`backgroundColor`
+|Sets the background color.
 
-|`setTextColor(value)`
-|Sets the text color with `t.set('component', 'textColor', value)`.
+|`textColor`
+|Sets the text color.
 
-|`setFocus(value)`
-|Sets focus with `t.set('component', 'focus', value)`; `t.setFocus('component')` is a shortcut to focus it.
+|`focus`
+|Sets focus.
 |===
 
 ===== Methods
 
+For example, use `t.call('component', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`addCssClass(value)`
-|Adds `value` to the target component's CSS classes. Use it directly with `t.addCssClass('component', value)`.
+|[.api-method]#addCssClass(value)#
+|Adds `value` to the target component's CSS classes.
 
-|`removeCssClass(value)`
-|Removes `value` from the target component's CSS classes. Use it directly with `t.removeCssClass('component', value)`.
+|[.api-method]#removeCssClass(value)#
+|Removes `value` from the target component's CSS classes.
 |===
 
 === Grid
@@ -205,7 +210,12 @@ Here, the click event belongs to the outer `cardColumn`, so clicks on either com
 |`Boolean`
 |`false`
 |Whether each grid column is styled as a card, with a background, rounded corners, and a shadow. The column background defaults to the grid's main foreground color and can be overridden with `backgroundColor` in `addColumn(Map)`.
-|`xs`, `sm`, `md`, `lg`, `xl`, `xxl`
+|[.transition-property]#xs# +
+[.transition-property]#sm# +
+[.transition-property]#md# +
+[.transition-property]#lg# +
+[.transition-property]#xl# +
+[.transition-property]#xxl#
 |`Integer`
 |`null` (each breakpoint)
 |The default column span at each Bootstrap breakpoint. An unset breakpoint inherits the applicable wider-breakpoint behavior.
@@ -216,43 +226,46 @@ Here, the click event belongs to the outer `cardColumn`, so clicks on either com
 |===
 |Method|Description
 
-|`addColumn(Map)`
+|[.api-method]#addColumn(Map)#
 |Adds a `GridColumn` and returns it. The map sets its ID, breakpoint spans, click event, and scroll behavior. `cols` is an alias for `sm`, `colsSmall` for `xs`, and `rows` sets the column's height using the configured row count.
-|`setBreakpoints(Integer xs, Integer sm, Integer md, Integer lg, Integer xl, Integer xxl)`
+|[.api-method]#setBreakpoints(Integer xs, Integer sm, Integer md, Integer lg, Integer xl, Integer xxl)#
 |Sets all default column spans. With no arguments, the values are `12`, `6`, `4`, `4`, `3`, and `2` respectively.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
-|No additional component-specific property setters are available through `t.set()`.
+|No additional component-specific property setters are available.
 
 |===
 
 ===== Methods
 
+For example, use `t.call('component', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`increment(args)`
+|[.api-method]#increment(args)#
 |Adds or updates columns from a transition payload; `args.component` identifies the incoming column.
 
-|`removeColumn(args)`
+|[.api-method]#removeColumn(args)#
 |Removes the column identified by `args.id`; `args.timeout` optionally delays removal.
 
-|`addClass(args)`
+|[.api-method]#addClass(args)#
 |Adds `args.cssClass` to the column identified by `args.id`; `args.timeout` optionally delays the change.
 
-|`removeClass(args)`
+|[.api-method]#removeClass(args)#
 |Removes `args.cssClass` from the column identified by `args.id`; `args.timeout` optionally delays the change.
 |===
 
@@ -264,7 +277,12 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds its child components 
 |===
 |Property|Type|Default|Description
 
-|`xs`, `sm`, `md`, `lg`, `xl`, `xxl`
+|[.transition-property]#xs# +
+[.transition-property]#sm# +
+[.transition-property]#md# +
+[.transition-property]#lg# +
+[.transition-property]#xl# +
+[.transition-property]#xxl#
 |`Integer`
 |`null` (each breakpoint)
 |Column span at the corresponding Bootstrap breakpoint. A value set on the column overrides the same breakpoint on its parent grid.
@@ -279,6 +297,9 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds its child components 
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="1,7a"]
 |===
 |Event|Description
@@ -289,12 +310,13 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds its child components 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
 |`GridColumn` is a server-side column descriptor and has no client-side transition methods of its own. Use the parent `Grid` methods to add, update, or remove columns.
@@ -304,10 +326,10 @@ A `GridColumn` is returned by `Grid.addColumn()` and holds its child components 
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Header
@@ -380,39 +402,41 @@ formContent.form.addField(
 |===
 |Method|Description
 
-|`addBackButton(Map)`
+|[.api-method]#addBackButton(Map)#
 |Add the backButton. Accepts the arguments of <<button>>. Defaults its hotkey to `Hotkey.BACKSPACE`.
-|`removeBackButton()`
+|[.api-method]#removeBackButton()#
 |Removes the backButton. Does nothing if no backButton has been added.
-|`addNextButton(Map)`
+|[.api-method]#addNextButton(Map)#
 |Add the nextButton. Accepts the arguments of <<button>>
-|`removeNextButton()`
+|[.api-method]#removeNextButton()#
 |Removes the nextButton. Does nothing if no nextButton has been added.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setTitle(value)`
-|Sets the title with `t.set('component', 'title', value)`.
+|`title`
+|Sets the title.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Table
@@ -634,7 +658,9 @@ c.table.with {
 |Component|Access|Role
 
 |`TableRowset`
-|`header`, `body`, `footer`
+|[.transition-property]#header# +
+[.transition-property]#body# +
+[.transition-property]#footer#
 |Holds the table's column headings, data rows, or footer rows. Assign recordsets through these properties; use `body.eachRow` to configure individual rows.
 |`TableRow`
 |The `row` argument of `body.eachRow`
@@ -718,13 +744,13 @@ Map fetchParams = c.table.fetchParams
 ----
 Map filters = c.table.filterParams
 ----
-|`getFilter(String id)`
+|[.api-method]#getFilter(String id)#
 |Returns the current value of the named filter. The value is initialized from the request, action session, default value, or a filter reset when needed. Returns `null` if the filter id is unknown.
-|`setFilter(String id, Object value)`
+|[.api-method]#setFilter(String id, Object value)#
 |Sets the named filter value and synchronizes it with the filter control, action session, and request parameters.
-|`resetFilters()`
+|[.api-method]#resetFilters()#
 |Clears the saved filter values from the action session. It does not change the table's pagination.
-|`resetPagination()`
+|[.api-method]#resetPagination()#
 |Resets the offset to `0` and the page size to `20`, retaining filter values. Explicit pagination values in the current request take precedence.
 |`eachRow`
 |This closure gets called for each row displayed by the table. Don't execute slow code here since it will slow down the whole table rendering.
@@ -884,33 +910,38 @@ c.table.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
-|No additional component-specific property setters are available through `t.set()`.
+|No additional component-specific property setters are available.
 
 |===
 
 ===== Methods
 
+For example, use `t.call('component', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`setValueByIndex(args)`
-|Updates a cell using `args.row`, `args.column`, and `args.value`; call it with `t.call`.
+|[.api-method]#setValueByIndex(args)#
+|Updates a cell using `args.row`, `args.column`, and `args.value`.
 
-|`setValueByKey(args)`
-|Updates a cell using `args.keyName`, `args.keyValue`, `args.column`, and `args.value`; call it with `t.call`.
+|[.api-method]#setValueByKey(args)#
+|Updates a cell using `args.keyName`, `args.keyValue`, `args.column`, and `args.value`.
 
-|`setHtmlByKey(args)`
-|Updates a cell's HTML using the same arguments as `setValueByKey`; call it with `t.call`.
+|[.api-method]#setHtmlByKey(args)#
+|Updates a cell's HTML using the same arguments as `setValueByKey`.
 |===
+
+[[table-filters]]
 
 === TableFilters
 Each table can have its own search `Form` to filter results. When the filters are submitted, the action that contains them is reloaded, and their values are available in the Grails `params` map.
@@ -981,42 +1012,47 @@ c.table.with {
 |===
 |Method|Description
 
-|`addField()`
+|[.api-method]#addField()#
 |Adds a form field. See <<form-field>> and <<controls>>
-|`getValue(String id)`
+|[.api-method]#getValue(String id)#
 |Returns the current value of the named filter after applying its initialization rules. Returns `null` if the filter id is unknown.
-|`setValue(String id, Object value)`
+|[.api-method]#setValue(String id, Object value)#
 |Sets the filter control's value and synchronizes it with the action session and request parameters. The parent `Table` exposes these operations as `getFilter()` and `setFilter()`.
 |===
 
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setErrors(value) (inherited)`
-|Inherits the error setter from `Form`.
+|`errors`
+|Inherited from `Form`.
 |===
 
 ===== Methods
 
+For example, use `t.call('component', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`resetErrors()`
-|Clears displayed errors with `t.call('component', 'resetErrors')`.
+|[.api-method]#resetErrors()#
+|Clears displayed errors.
 
-|`fold()`
-|Folds the filters with `t.call('component', 'fold')`.
+|[.api-method]#fold()#
+|Folds the filters.
 
-|`unfold()`
-|Unfolds the filters with `t.call('component', 'unfold')`.
+|[.api-method]#unfold()#
+|Unfolds the filters.
 |===
 
 === Form
@@ -1110,7 +1146,7 @@ properties before assigning `optionsFromRecordset`, `optionsFromList`, or
 |===
 |Method|Description
 
-|`addField()`
+|[.api-method]#addField()#
 |Adds a form field. Use `addField(Map)` for map-based construction, or
 `addField(Class, String, Closure)` for typed component and field configuration.
 See <<form-field>> and <<controls>>.
@@ -1119,26 +1155,30 @@ See <<form-field>> and <<controls>>.
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setErrors(value)`
-|Displays the errors in `value.errors`; call it with `t.set('component', 'errors', value)`.
+|`errors`
+|Displays the errors in `value.errors`.
 |===
 
 ===== Methods
 
+For example, use `t.call('component', 'method', args)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
-|`resetErrors()`
-|Clears displayed errors with `t.call('component', 'resetErrors')`.
+|[.api-method]#resetErrors()#
+|Clears displayed errors.
 |===
 
 === FormField
@@ -1163,7 +1203,7 @@ A form field wraps a `Control` with a label and places it in the grid. A `FormFi
 |A list of objects to pass to the localized message (Eg. when using `{0}` in `message.properties`)
 |`help`
 |`String`
-|`''` when created by `Form.addField()`
+|`''` when created by [.api-method]#Form.addField()#
 |A help message
 |`helpArgs`
 |`List`
@@ -1214,39 +1254,43 @@ A form field wraps a `Control` with a label and places it in the grid. A `FormFi
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`label`
+|Sets the label.
 
-|`setLabel(value)`
-|Sets the label with `t.set('component', 'label', value)`.
+|`nullable`
+|Sets nullable state.
 
-|`setNullable(value)`
-|Sets nullable state with `t.set('component', 'nullable', value)`.
+|`error`
+|Sets the error state.
 
-|`setError(value)`
-|Sets the error state with `t.set('component', 'error', value)`.
+|`errorMessage`
+|Sets the error message.
 
-|`setErrorMessage(value)`
-|Sets the error message with `t.set('component', 'errorMessage', value)`.
-
-|`setReadonly(value)`
-|Sets readonly state with `t.set('component', 'readonly', value)`.
+|`readonly`
+|Sets readonly state.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
+
+[[button]]
 
 === Button
 Buttons let users trigger actions in the GUI. A `Button` can expose multiple actions.
@@ -1314,6 +1358,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1324,29 +1371,31 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`text`
+|Sets button text.
 
-|`setText(value)`
-|Sets button text with `t.set('component', 'text', value)`.
-
-|`setIcon(value)`
-|Sets the icon with `t.set('component', 'icon', value)`.
+|`icon`
+|Sets the icon.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Menu
@@ -1357,12 +1406,13 @@ This component is meant for internal use only.
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
 |`Menu` has no client-side transition methods. Target its `Link` or `Button` components instead.
@@ -1372,10 +1422,10 @@ This component is meant for internal use only.
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Link
@@ -1519,6 +1569,9 @@ c.form.with {
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1529,29 +1582,37 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setText(value), setIcon(value), setHtml(value), setNotification(value) (inherited)`
-|Inherits text, icon, HTML, and notification setters from `Label`.
+|[.transition-property]#text# +
+[.transition-property]#icon# +
+[.transition-property]#html# +
+[.transition-property]#notification#
+|Inherited from `Label`.
 
-|`setReadonly(value)`
-|Enables or disables the link with `t.set('component', 'readonly', value)`.
+|`readonly`
+|Enables or disables the link.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
+
+[[label]]
 
 === Label
 A `Label` is a canvas for text and custom HTML.
@@ -1656,27 +1717,29 @@ c.form.with {
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
+|`text`
+|Sets the text.
 
-|`setText(value)`
-|Sets the text with `t.set('component', 'text', value)`.
+|`icon`
+|Sets the icon.
 
-|`setIcon(value)`
-|Sets the icon with `t.set('component', 'icon', value)`.
+|`html`
+|Sets raw HTML.
 
-|`setHtml(value)`
-|Sets raw HTML with `t.set('component', 'html', value)`.
+|`notification`
+|Sets notification text.
 
-|`setNotification(value)`
-|Sets notification text with `t.set('component', 'notification', value)`.
-
-|`setReadonly(value)`
+|`readonly`
 |This method is a no-op for `Label`.
 |===
 
@@ -1684,10 +1747,10 @@ c.form.with {
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Image
@@ -1818,6 +1881,9 @@ When `keepAspectRatio` is `true`, `fit` selects how the image fills the field; s
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="1,7a"]
 |===
 |Event|Description
@@ -1828,26 +1894,28 @@ When `keepAspectRatio` is `true`, `fit` selects how the image fills the field; s
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-
-|`setTagText(value)`
-|Updates text in an existing tag with `t.set('component', 'tagText', value)`. The image must already have a tag position set.
+|`tagText`
+|Updates text in an existing tag. The image must already have a tag position set.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Timer
@@ -1873,6 +1941,9 @@ A `Timer` is a link that triggers an `interval` event at a fixed interval.
 |===
 
 ==== Events
+
+For event configuration details, see <<events>>.
+
 [cols="2,8a"]
 |===
 |Event|Description
@@ -1883,25 +1954,28 @@ A `Timer` is a link that triggers an `interval` event at a fixed interval.
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
+For example, use `t.set('component', 'property', value)`.
+
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
-|`setEnabled(value)`
-|Enables or disables the timer with `t.set('component', 'enabled', value)`.
+|`enabled`
+|Enables or disables the timer.
 |===
 
 ===== Methods
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === Chart (abstract)
@@ -1929,12 +2003,13 @@ The chart components supplied by `goowee-core` render data with the bundled Char
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
 |`Chart` is an abstract base and has no client-side transition methods. Concrete charts inherit the shared `Component` methods.
@@ -1944,10 +2019,10 @@ The chart components supplied by `goowee-core` render data with the bundled Char
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === BarChart
@@ -1967,15 +2042,16 @@ c.addComponent(
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
-|No additional component-specific property setters are available through `t.set()`.
+|No additional component-specific property setters are available.
 
 |===
 
@@ -1983,10 +2059,10 @@ c.addComponent(
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===
 
 === PieChart
@@ -1995,15 +2071,16 @@ A pie chart. Set `values`, `labels`, and optionally `colors` as described for <<
 
 ==== Transitions
 
+Use a transition to update components and controls on the client; see <<transitions>> for details.
 
 ===== Properties
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Property|Description
 
 |—
-|No additional component-specific property setters are available through `t.set()`.
+|No additional component-specific property setters are available.
 
 |===
 
@@ -2011,8 +2088,8 @@ A pie chart. Set `values`, `labels`, and optionally `colors` as described for <<
 
 [cols="2,8a"]
 |===
-|Metodo|Descrizione
+|Method|Description
 
 |—
-|No client methods are available through `t.call()`.
+|No client methods are available.
 |===

@@ -20,19 +20,26 @@ import groovy.transform.CompileStatic
 import groovy.util.logging.Slf4j
 
 import javax.sql.DataSource
+import java.util.regex.Pattern
 
 /**
  * Utility class for performing CRUD (Create, Read, Update, Delete) operations
  * on a relational database using a {@link DataSource}.
  * <p>
- * Provides methods for simple queries, inserts, updates, deletes, and counting records.
+ * Values are passed to Groovy SQL as prepared-statement parameters. Table and
+ * column names cannot be bound as parameters, so they are restricted to plain
+ * SQL identifiers. These identifiers should still come from trusted application
+ * code.
+ * Custom SQL methods that accept a parameter list require a {@code ?} placeholder
+ * in the query for each value. Use the overload without parameters only for
+ * trusted, static SQL text.
  * </p>
  *
  * <h3>Example usage:</h3>
  * <pre>
  * DataSource ds = ...
  * GroovyRowResult row = SqlUtils.get(ds, "person", [id: 1])
- * List<GroovyRowResult> people = SqlUtils.list(ds, "person", [name: "John"])
+ * List&lt;GroovyRowResult&gt; people = SqlUtils.list(ds, "person", [name: "John"])
  * </pre>
  *
  * Author: Gianluca Sartori
@@ -41,256 +48,416 @@ import javax.sql.DataSource
 @CompileStatic
 class SqlUtils {
 
+    private static final Pattern IDENTIFIER_PATTERN = Pattern.compile('[A-Za-z_][A-Za-z0-9_]*(\\.[A-Za-z_][A-Za-z0-9_]*)*')
+
     /**
-     * Retrieves a single row from a table using the specified key values.
+     * Retrieves the first row matching the supplied key values.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param keys a map of column names to values used as keys
-     * @return a {@link GroovyRowResult} representing the first matching row
+     * <p>Each map key is treated as a column identifier. Values are bound as
+     * prepared-statement parameters; a {@code null} value matches SQL
+     * {@code NULL}.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param table the table name, optionally schema-qualified
+     * @param keys column names and values used to filter the row
+     * @return the first matching row, or {@code null} if no row matches
+     * @throws IllegalArgumentException if the table or a column name is not a valid SQL identifier
      */
     static GroovyRowResult get(DataSource dataSource, String table, Map keys) {
         Sql sql = new Sql(dataSource)
-        String query = generateSelect(false, table, [], keys)
-        log.trace(query)
-        List<GroovyRowResult> results = sql.rows(query)
-        sql.close()
-        return results[0]
+        try {
+            Query query = generateSelect(false, table, [], keys)
+            log.trace(query.text)
+            List<GroovyRowResult> results = sql.rows(query.text, query.params)
+            return results ? results[0] : null
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Retrieves a list of rows from a table using optional filter and fetch parameters.
+     * Retrieves rows matching optional filters, with optional sorting and pagination.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param filterParams optional map of column names to filter values
-     * @param fetchParams optional map with pagination and sorting parameters
-     * @return a list of {@link GroovyRowResult} objects
+     * <p>Filter values are bound as prepared-statement parameters. A collection
+     * value matches any of its members, with {@code null} members matching SQL
+     * {@code NULL}; an empty collection matches no rows. {@code fetchParams}
+     * supports integer {@code offset} and {@code max} values, plus a {@code sort}
+     * map of column names to {@code ASC} or {@code DESC} directions.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param table the table name, optionally schema-qualified
+     * @param filterParams optional column names and values used to filter rows
+     * @param fetchParams optional sorting and pagination options
+     * @return matching rows, or an empty list if no rows match
+     * @throws IllegalArgumentException if a table, column, or sort direction is invalid
      */
     static List<GroovyRowResult> list(DataSource dataSource, String table, Map filterParams = [:], Map fetchParams = [:]) {
         return list(dataSource, table, [], filterParams, fetchParams)
     }
 
     /**
-     * Retrieves a list of rows from a table using optional filters and LIKE fields.
+     * Retrieves rows matching optional filters, with selected filters using a
+     * substring {@code LIKE} match and optional sorting and pagination.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param fieldsInLike list of columns that should use LIKE matching
-     * @param filterParams map of column names to filter values
-     * @param fetchParams map of pagination/sorting parameters
-     * @return a list of {@link GroovyRowResult} objects
+     * <p>Every name in {@code fieldsInLike} that also appears in
+     * {@code filterParams} uses {@code LIKE '%value%'}. All filter values are
+     * bound as prepared-statement parameters. {@code fetchParams} may contain
+     * {@code offset} and {@code max} integer values, and {@code sort}, a map of
+     * column names to {@code ASC} or {@code DESC} directions.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param table the table name, optionally schema-qualified
+     * @param fieldsInLike column names whose filters should use substring matching
+     * @param filterParams optional column names and values used to filter rows
+     * @param fetchParams optional sorting and pagination options
+     * @return matching rows, or an empty list if no rows match
+     * @throws IllegalArgumentException if a table, column, or sort direction is invalid
      */
     static List<GroovyRowResult> list(DataSource dataSource, String table, List fieldsInLike, Map filterParams = [:], Map fetchParams = [:]) {
         Sql sql = new Sql(dataSource)
-        String query = generateSelect(false, table, fieldsInLike, filterParams, fetchParams)
-        log.trace(query)
-        List<GroovyRowResult> results = sql.rows(query, fetchParams.offset as Integer ?: 0, fetchParams.max as Integer ?: 0)
-        sql.close()
-        return results
+        try {
+            Query query = generateSelect(false, table, fieldsInLike, filterParams, fetchParams)
+            log.trace(query.text)
+            Integer offset = fetchParams.offset as Integer ?: 0
+            Integer maxRows = fetchParams.max as Integer ?: 0
+            return sql.rows(query.text, query.params, offset, maxRows)
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Counts the number of rows in a table that match the specified filters.
+     * Counts rows matching the supplied filters.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param filterParams optional map of column names to filter values
+     * <p>Filter values are bound as prepared-statement parameters. A collection
+     * value matches any of its members, with {@code null} members matching SQL
+     * {@code NULL}; an empty collection matches no rows.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param table the table name, optionally schema-qualified
+     * @param filterParams optional column names and values used to filter rows
      * @return the number of matching rows
+     * @throws IllegalArgumentException if the table or a column name is not a valid SQL identifier
      */
     static Integer count(DataSource dataSource, String table, Map filterParams = [:]) {
         Sql sql = new Sql(dataSource)
-        String query = generateSelect(true, table, [], filterParams)
-        log.trace(query)
-        List<GroovyRowResult> results = sql.rows(query)
-        sql.close()
-        return results[0][0] as Integer
+        try {
+            Query query = generateSelect(true, table, [], filterParams)
+            log.trace(query.text)
+            List<GroovyRowResult> results = sql.rows(query.text, query.params)
+            return results[0][0] as Integer
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Inserts a new row into the specified table.
+     * Inserts a row using the supplied column names and values.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param values a map of column names to values to insert
-     * @return a list of generated keys
+     * <p>Column names are validated SQL identifiers; values, including
+     * {@code null}, are bound as prepared-statement parameters.</p>
+     *
+     * @param dataSource the data source used to execute the insert
+     * @param table the table name, optionally schema-qualified
+     * @param values column names and values to insert; must contain at least one entry
+     * @return generated key rows returned by Groovy SQL; the list may be empty when the database returns no keys
+     * @throws IllegalArgumentException if the table or a column name is invalid, or {@code values} is empty
      */
     static List<List<Object>> create(DataSource dataSource, String table, Map values) {
         Sql sql = new Sql(dataSource)
-        String query = generateInsert(table, values)
-        log.trace(query)
-        List results = sql.executeInsert(query)
-        sql.close()
-        return results
+        try {
+            Query query = generateInsert(table, values)
+            log.trace(query.text)
+            return sql.executeInsert(query.text, query.params)
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Updates rows in the specified table matching the given keys.
+     * Updates rows matching the supplied key values.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param keys map of column names to match rows
-     * @param values map of column names to new values
+     * <p>Update values and key values are bound as prepared-statement parameters.
+     * A {@code null} key matches SQL {@code NULL}. If {@code keys} is empty, all
+     * rows in the table are updated.</p>
+     *
+     * @param dataSource the data source used to execute the update
+     * @param table the table name, optionally schema-qualified
+     * @param keys column names and values used to select rows to update
+     * @param values column names and replacement values; must contain at least one entry
      * @return the number of rows updated
+     * @throws IllegalArgumentException if a table or column name is invalid, or {@code values} is empty
      */
     static Integer update(DataSource dataSource, String table, Map keys, Map values) {
         Sql sql = new Sql(dataSource)
-        String query = generateUpdate(table, keys, values)
-        log.trace(query)
-        sql.executeUpdate(query)
-        sql.close()
-        return sql.updateCount
+        try {
+            Query query = generateUpdate(table, keys, values)
+            log.trace(query.text)
+            return sql.executeUpdate(query.text, query.params)
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Deletes rows in the specified table matching the given keys.
+     * Deletes rows matching the supplied key values.
      *
-     * @param dataSource the data source to query
-     * @param table the table name
-     * @param keys map of column names to match rows
+     * <p>Key values are bound as prepared-statement parameters. A {@code null}
+     * key matches SQL {@code NULL}. If {@code keys} is empty, all rows in the
+     * table are deleted.</p>
+     *
+     * @param dataSource the data source used to execute the delete
+     * @param table the table name, optionally schema-qualified
+     * @param keys column names and values used to select rows to delete
      * @return the number of rows deleted
+     * @throws IllegalArgumentException if the table or a column name is not a valid SQL identifier
      */
     static Integer delete(DataSource dataSource, String table, Map keys) {
         Sql sql = new Sql(dataSource)
-        String query = generateDelete(table, keys)
-        log.trace(query)
-        sql.execute(query)
-        sql.close()
-        return sql.updateCount
+        try {
+            Query query = generateDelete(table, keys)
+            log.trace(query.text)
+            return sql.executeUpdate(query.text, query.params)
+        } finally {
+            sql.close()
+        }
     }
 
     /**
-     * Executes a SELECT query with optional fetch parameters (pagination).
+     * Executes trusted, static SELECT SQL without bound values, with optional
+     * pagination.
      *
-     * @param dataSource the data source to query
-     * @param query the SQL query string
-     * @param fetchParams optional map with offset and max for pagination
-     * @return a list of {@link GroovyRowResult} objects
+     * <p>For query text containing values from outside the application, use
+     * {@link #select(DataSource, String, List, Map)} and provide a {@code ?}
+     * placeholder for each value.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param query trusted SQL SELECT text
+     * @param fetchParams optional {@code offset} and {@code max} integer values
+     * @return the selected rows, or an empty list if no rows match
      */
     static List<GroovyRowResult> select(DataSource dataSource, String query, Map fetchParams = [:]) {
-        Sql sql = new Sql(dataSource)
-        log.trace(query)
-        List<GroovyRowResult> results = sql.rows(query, fetchParams.offset as Integer ?: 0, fetchParams.max as Integer ?: 0)
-        sql.close()
-        return results
+        return select(dataSource, query, [], fetchParams)
     }
 
     /**
-     * Executes an arbitrary SQL statement.
+     * Executes a SELECT query with bound values and optional pagination.
      *
-     * @param dataSource the data source to query
-     * @param query the SQL statement
-     * @return true if the statement executed successfully
+     * <p>The query must contain a {@code ?} placeholder for each item in
+     * {@code params}. Values are bound by Groovy SQL and are not interpreted as
+     * SQL syntax.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param query SQL SELECT text containing parameter placeholders
+     * @param params values bound to the query placeholders, in order
+     * @param fetchParams optional {@code offset} and {@code max} integer values
+     * @return the selected rows, or an empty list if no rows match
+     */
+    static List<GroovyRowResult> select(DataSource dataSource, String query, List params, Map fetchParams = [:]) {
+        Sql sql = new Sql(dataSource)
+        try {
+            log.trace(query)
+            Integer offset = fetchParams.offset as Integer ?: 0
+            Integer maxRows = fetchParams.max as Integer ?: 0
+            return sql.rows(query, params, offset, maxRows)
+        } finally {
+            sql.close()
+        }
+    }
+
+    /**
+     * Executes trusted, static SQL without bound values.
+     *
+     * <p>For query text containing values from outside the application, use
+     * {@link #execute(DataSource, String, List)} and provide a {@code ?}
+     * placeholder for each value.</p>
+     *
+     * @param dataSource the data source used to execute the statement
+     * @param query trusted SQL statement text
+     * @return {@code true} if the statement produced a result set; {@code false} otherwise
      */
     static Boolean execute(DataSource dataSource, String query) {
-        Sql sql = new Sql(dataSource)
-        log.trace(query)
-        Boolean result = sql.execute(query)
-        sql.close()
-        return result
+        return execute(dataSource, query, [])
     }
 
     /**
-     * Executes a SELECT query and returns the resulting rows.
+     * Executes a SQL statement with bound values.
      *
-     * @param dataSource the data source to query
-     * @param query the SQL SELECT query
-     * @return a list of {@link GroovyRowResult} objects
+     * <p>The query must contain a {@code ?} placeholder for each item in
+     * {@code params}. Values are bound by Groovy SQL and are not interpreted as
+     * SQL syntax.</p>
+     *
+     * @param dataSource the data source used to execute the statement
+     * @param query SQL statement text containing parameter placeholders
+     * @param params values bound to the query placeholders, in order
+     * @return {@code true} if the statement produced a result set; {@code false} otherwise
+     */
+    static Boolean execute(DataSource dataSource, String query, List params) {
+        Sql sql = new Sql(dataSource)
+        try {
+            log.trace(query)
+            return sql.execute(query, params)
+        } finally {
+            sql.close()
+        }
+    }
+
+    /**
+     * Executes trusted, static SELECT SQL without bound values.
+     *
+     * <p>For query text containing values from outside the application, use
+     * {@link #executeSelect(DataSource, String, List)} and provide a {@code ?}
+     * placeholder for each value.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param query trusted SQL SELECT text
+     * @return the selected rows, or an empty list if no rows match
      */
     static List<GroovyRowResult> executeSelect(DataSource dataSource, String query) {
-        Sql sql = new Sql(dataSource)
-        log.trace(query)
-        List<GroovyRowResult> results = sql.rows(query)
-        sql.close()
-        return results
+        return executeSelect(dataSource, query, [])
     }
 
-    // --- Private helper methods ---
+    /**
+     * Executes a SELECT query with bound values and returns the resulting rows.
+     *
+     * <p>The query must contain a {@code ?} placeholder for each item in
+     * {@code params}. Values are bound by Groovy SQL and are not interpreted as
+     * SQL syntax.</p>
+     *
+     * @param dataSource the data source used to execute the query
+     * @param query SQL SELECT text containing parameter placeholders
+     * @param params values bound to the query placeholders, in order
+     * @return the selected rows, or an empty list if no rows match
+     */
+    static List<GroovyRowResult> executeSelect(DataSource dataSource, String query, List params) {
+        Sql sql = new Sql(dataSource)
+        try {
+            log.trace(query)
+            return sql.rows(query, params)
+        } finally {
+            sql.close()
+        }
+    }
 
-    private static String generateWhere(Map<String, Object> filterParams, List<String> fieldsInLike = []) {
+    private static Query generateWhere(Map filterParams, List fieldsInLike = []) {
         String query = ''
+        List<Object> params = []
         if (filterParams) {
-            query += " WHERE "
             List<String> conditions = []
-            for (Map.Entry<String, Object> entry : filterParams.entrySet()) {
-                String field = entry.getKey()
-                Object value = entry.getValue()
-                if (field in fieldsInLike) {
-                    conditions.add("$field LIKE '%$value%'".toString())
+            for (Object rawEntry : filterParams.entrySet()) {
+                Map.Entry entry = (Map.Entry) rawEntry
+                String field = validateIdentifier(entry.key as String)
+                Object value = entry.value
 
-                } else if (value instanceof List) {
-                    String result = "(1 = 0 "
-                    for (Object item : (List) value) {
-                        result += " OR (${field} = ${item})"
-                    }
-                    result += ')'
-                    conditions.add(result)
-
-                } else if (value == null) {
+                if (value == null) {
                     conditions.add("$field IS NULL".toString())
-
+                } else if (fieldsInLike.contains(entry.key)) {
+                    conditions.add("$field LIKE ?".toString())
+                    params.add("%${value}%".toString())
+                } else if (value instanceof Collection) {
+                    Collection items = (Collection) value
+                    if (items.isEmpty()) {
+                        conditions.add('1 = 0')
+                    } else {
+                        List<String> alternatives = []
+                        for (Object item : items) {
+                            if (item == null) {
+                                alternatives.add("$field IS NULL".toString())
+                            } else {
+                                alternatives.add("$field = ?".toString())
+                                params.add(item)
+                            }
+                        }
+                        conditions.add("(${alternatives.join(' OR ')})".toString())
+                    }
                 } else {
-                    conditions.add("$field = '$value'".toString())
+                    conditions.add("$field = ?".toString())
+                    params.add(value)
                 }
             }
-            query += conditions.join(" AND ")
+            query = " WHERE ${conditions.join(' AND ')}"
         }
-        return query
+        return new Query(query, params)
     }
 
-    private static String generateSelect(Boolean count, String table, List fieldsInLike = [], Map filterParams = [:], Map fetchParams = [:]) {
-        String query
-        query = count ? "SELECT COUNT(*) " : "SELECT * "
-        query += "FROM $table"
-        query += generateWhere(filterParams, fieldsInLike)
+    private static Query generateSelect(Boolean count, String table, List fieldsInLike = [], Map filterParams = [:], Map fetchParams = [:]) {
+        StringBuilder query = new StringBuilder(count ? 'SELECT COUNT(*) FROM ' : 'SELECT * FROM ')
+        query.append(validateIdentifier(table))
+        Query where = generateWhere(filterParams, fieldsInLike)
+        query.append(where.text)
+
         if (fetchParams.sort) {
-            query += " ORDER BY "
-            query += (fetchParams.sort as Map).collect { "${it.key} ${it.value}" }.join(', ')
+            Map sort = (Map) fetchParams.sort
+            List<String> orderBy = []
+            for (Object rawEntry : sort.entrySet()) {
+                Map.Entry entry = (Map.Entry) rawEntry
+                String field = validateIdentifier(entry.key as String)
+                String direction = (entry.value as String)?.toUpperCase(Locale.ROOT)
+                if (direction != 'ASC' && direction != 'DESC') {
+                    throw new IllegalArgumentException("Invalid sort direction: ${entry.value}")
+                }
+                orderBy.add("$field $direction".toString())
+            }
+            if (orderBy) {
+                query.append(' ORDER BY ').append(orderBy.join(', '))
+            }
         }
-        return query
+        return new Query(query.toString(), where.params)
     }
 
-    private static String generateInsert(String table, Map<String, Object> values) {
-        String vars = values.keySet().join(', ')
-        String vals = values.collect { field, Object value ->
-            if (value == null) {
-                return "null"
-            }
-            if (value in String) {
-                value = (value as String).replace("'", "''")
-            }
-            return (value in Boolean) ? "${value}" : "'${value}'"
-        }.join(", ")
-
-        String query = "INSERT INTO $table ($vars) VALUES ($vals)"
-        return query
+    private static Query generateInsert(String table, Map values) {
+        if (!values) {
+            throw new IllegalArgumentException('At least one value is required for insert')
+        }
+        List<String> fields = []
+        List<String> placeholders = []
+        List<Object> params = []
+        for (Object rawEntry : values.entrySet()) {
+            Map.Entry entry = (Map.Entry) rawEntry
+            fields.add(validateIdentifier(entry.key as String))
+            placeholders.add('?')
+            params.add(entry.value)
+        }
+        String query = "INSERT INTO ${validateIdentifier(table)} (${fields.join(', ')}) VALUES (${placeholders.join(', ')})"
+        return new Query(query, params)
     }
 
-    private static String generateUpdate(String table, Map<String, Object> keys, Map<String, Object> values) {
-        String query
-        query = "UPDATE $table SET "
-        query += values.collect { field, Object value ->
-            if (value == null) {
-                return "${field} = null"
-            }
-            if (value in Boolean) {
-                return "${field} = ${value}"
-            }
-            if (value in String) {
-                value = (value as String).replace("'", "''")
-            }
-            return "${field} = '${value}'"
-        }.join(", ")
+    private static Query generateUpdate(String table, Map keys, Map values) {
+        if (!values) {
+            throw new IllegalArgumentException('At least one value is required for update')
+        }
+        List<String> assignments = []
+        List<Object> params = []
+        for (Object rawEntry : values.entrySet()) {
+            Map.Entry entry = (Map.Entry) rawEntry
+            assignments.add("${validateIdentifier(entry.key as String)} = ?".toString())
+            params.add(entry.value)
+        }
 
-        query += generateWhere(keys)
-        return query
+        Query where = generateWhere(keys)
+        params.addAll(where.params)
+        return new Query("UPDATE ${validateIdentifier(table)} SET ${assignments.join(', ')}${where.text}", params)
     }
 
-    private static String generateDelete(String table, Map keys) {
-        String query
-        query = "DELETE FROM $table "
-        query += generateWhere(keys)
-        return query
+    private static Query generateDelete(String table, Map keys) {
+        Query where = generateWhere(keys)
+        return new Query("DELETE FROM ${validateIdentifier(table)}${where.text}", where.params)
     }
 
+    private static String validateIdentifier(String identifier) {
+        if (!identifier || !IDENTIFIER_PATTERN.matcher(identifier).matches()) {
+            throw new IllegalArgumentException("Invalid SQL identifier: ${identifier}")
+        }
+        return identifier
+    }
+
+    private static class Query {
+        final String text
+        final List<Object> params
+
+        Query(String text, List<Object> params) {
+            this.text = text
+            this.params = params
+        }
+    }
 }

@@ -56,9 +56,9 @@ class GooweeGrailsPlugin extends Plugin {
 
     static final String NAME = 'goowee-core'
 
-    def version = '4.x-SNAPSHOT'
+    def version = '2.x-SNAPSHOT'
     // the version or versions of Grails the plugin is designed for
-    def grailsVersion = "8.0.1  > *"
+    def grailsVersion = "9.0.0  > *"
     // resources that are excluded from plugin packaging
     def pluginExcludes = [
         'grails-app/views/error.gsp'

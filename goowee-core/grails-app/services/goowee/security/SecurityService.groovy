@@ -647,8 +647,9 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
             return ''
         }
 
-        if (isSuperAdmin())
+        if (isSuperAdmin()) {
             return ''
+        }
 
         TRoleGroup currentUserGroup = currentUser.defaultGroup
 

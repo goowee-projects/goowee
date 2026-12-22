@@ -380,40 +380,27 @@ class MovieController implements ElementsController {
 ----
 <1> The service implementation above is injected here.
 
-=== URL Path
-You can serve the Goowee shell under a path within your site. In this example, the shell is available at `http://localhost:8080/admin`, while the website remains at `/`. Set `SHELL_URL_MAPPING` to `/admin` and configure the landing paths users should reach after signing in and out.
+=== Context Path
+By default, after signing in, users are redirected to the Goowee shell at `/shell`. You can serve the shell under another path within your site. In this example, the shell is available at `http://localhost:8080/admin`, while the website remains at `/`. Set `SHELL_URL_MAPPING` to `/admin` and configure the landing paths users should reach after signing in and out.
 
-Add the tenant properties to the existing `BootStrap.groovy`, alongside the `onInit` closure that registers the movie feature:
+[NOTE]
+====
+To serve the shell at the website root instead, set the tenant property `SHELL_URL_MAPPING` to `/`. Remove Grails' default root mapping `"/"(view: 'index')` from `UrlMappings.groovy` so that it does not handle `/` instead of the shell.
+====
+
+Set the tenant properties in the `onTenantInstall` closure in `BootStrap.groovy`:
 
 .grails-app/init/BootStrap.groovy
 [source,groovy]
 ----
-import goowee.security.SecurityService
-
 class BootStrap {
 
     GooweeApplication gooweeApplication
     TenantPropertyService tenantPropertyService
-    SecurityService securityService
 
     def init = {
 
-        gooweeApplication.onInit {
-            registerFeature(
-                controller: 'movie',
-                icon: 'fa-film',
-                favourite: true,
-                authorities: ['ROLE_CAN_EDIT_MOVIES'],
-            )
-        }
-
         gooweeApplication.onTenantInstall { String tenantId ->
-            securityService.createAuthority('ROLE_CAN_EDIT_MOVIES')
-            securityService.createGroup(
-                tenantId: tenantId,
-                name: 'MOVIE_EDITORS',
-                authorities: ['ROLE_CAN_EDIT_MOVIES'],
-            )
             tenantPropertyService.setString('SHELL_URL_MAPPING', '/admin')
             tenantPropertyService.setString('LOGIN_LANDING_URL', '/') // <1>
             tenantPropertyService.setString('LOGOUT_LANDING_URL', '/') // <2>

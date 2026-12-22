@@ -44,7 +44,7 @@
         <div class="recipe-content">
             <section aria-labelledby="prerequisites-title">
                 <h2 id="prerequisites-title">Initialize the project</h2>
-                <p>Install a <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener noreferrer"><strong>Java Development Kit (JDK), version 21 or later</strong></a>. Then open <a href="https://grails.apache.org/start/" target="_blank" rel="noopener noreferrer">Grails Forge</a> and generate a <strong>Web Application using Grails 9 or later</strong>, with Java 21 or later selected. Download the generated application, then open the project in your IDE.</p>
+                <p>Install a <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener noreferrer">Java Development Kit (JDK), version 21 or later</a>. Then open <a href="https://grails.apache.org/start/" target="_blank" rel="noopener noreferrer">Grails Forge</a> and generate a Web Application using Grails 9 or later, with Java 21 or later selected. Download the generated application, then open the project in your IDE.</p>
             </section>
 
             <section aria-labelledby="dependency-title">
@@ -70,8 +70,6 @@
         }
     }
 }</code></pre>
-                <p>In <code>grails-app/controllers/&lt;your-package&gt;/UrlMappings.groovy</code>, remove the generated root mapping to <code>/index</code>:</p>
-                <pre class="recipe-code"><code><span class="hljs-string">"/"</span>(view: <span class="hljs-string">"/index"</span>) <span class="hljs-comment">// Delete this mapping</span></code></pre>
             </section>
 
             <section aria-labelledby="run-title">

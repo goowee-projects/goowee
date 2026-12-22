@@ -25,10 +25,13 @@ class DocumentGeneratorImage {
 
     /** Image field name used by the document template. */
     String name
+
     /** Encoded image content. */
     byte[] imageBytes
+
     /** Optional rendered width. */
     Integer width
+
     /** Optional rendered height. */
     Integer height
 

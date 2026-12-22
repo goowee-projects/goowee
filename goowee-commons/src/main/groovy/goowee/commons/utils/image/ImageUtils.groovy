@@ -438,9 +438,14 @@ class ImageUtils {
      * </pre>
      */
     static BufferedImage previewPdf(String pathname, RenderQuality renderQuality = RenderQuality.LOW) {
-        PDDocument pd = PDDocument.load(new File(pathname))
-        PDFRenderer pr = new PDFRenderer(pd)
-        return pr.renderImageWithDPI(0, renderQuality.dpi)
+        PDDocument pd = null
+        try {
+            pd = PDDocument.load(new File(pathname))
+            PDFRenderer pr = new PDFRenderer(pd)
+            return pr.renderImageWithDPI(0, renderQuality.dpi)
+        } finally {
+            pd?.close()
+        }
     }
 
     /**

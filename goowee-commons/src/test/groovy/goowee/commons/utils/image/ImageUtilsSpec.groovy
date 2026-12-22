@@ -15,12 +15,15 @@
  */
 package goowee.commons.utils.image
 
+import org.apache.pdfbox.pdmodel.PDDocument
+import org.apache.pdfbox.pdmodel.PDPage
 import spock.lang.Specification
 import spock.lang.TempDir
 import spock.lang.Unroll
 
 import javax.imageio.ImageIO
 import java.awt.image.BufferedImage
+import java.nio.file.Files
 import java.util.zip.CRC32
 
 class ImageUtilsSpec extends Specification {
@@ -140,6 +143,28 @@ class ImageUtilsSpec extends Specification {
 
         then:
         thrown(IOException)
+    }
+
+    def 'previewPdf releases the source file after rendering'() {
+        given:
+        File file = new File(directory, 'document.pdf')
+        PDDocument document = new PDDocument()
+        try {
+            document.addPage(new PDPage())
+            document.save(file)
+        } finally {
+            document.close()
+        }
+
+        when:
+        BufferedImage preview = ImageUtils.previewPdf(file.path)
+        File movedFile = new File(directory, 'renamed.pdf')
+        Files.move(file.toPath(), movedFile.toPath())
+
+        then:
+        preview.width > 0
+        preview.height > 0
+        movedFile.exists()
     }
 
     private static BufferedImage sampleImage(boolean alpha = false) {

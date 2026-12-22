@@ -32,10 +32,10 @@ import org.apache.poi.openxml4j.opc.PackageProperties
 import org.apache.poi.xwpf.usermodel.XWPFDocument
 import org.apache.poi.xwpf.usermodel.XWPFParagraph
 import org.apache.poi.xwpf.usermodel.XWPFRun
+import org.apache.poi.xwpf.usermodel.XWPFPicture
 import org.apache.poi.xwpf.usermodel.XWPFTable
 import org.apache.poi.xwpf.usermodel.XWPFTableCell
 import org.apache.poi.xwpf.usermodel.XWPFTableRow
-import org.apache.poi.xwpf.usermodel.XWPFPicture
 import org.apache.xmlbeans.impl.xb.xmlschema.SpaceAttribute
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTBookmark
 import org.openxmlformats.schemas.wordprocessingml.x2006.main.CTDrawing
@@ -48,9 +48,10 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * Static helpers for rendering Word templates to DOCX and PDF files.
+ * Builds documents from DOCX templates using FreeMarker fields, repeating tables and images.
+ * The generated result can be written as DOCX, PDF or both formats.
+ *
  * @author Gianluca Sartori
- * @author Francesco Piceghello
  */
 @CompileStatic
 class DocumentGenerator {
@@ -59,14 +60,15 @@ class DocumentGenerator {
     }
 
     /**
-     * Renders a DOCX template with the supplied fields to both DOCX and PDF.
-     * Values in the map are converted to strings before they are inserted.
+     * Creates DOCX and PDF versions of a template, filling its scalar placeholders from {@code fields}.
+     * Each non-null value is converted with {@link Object#toString()} before insertion.
      *
-     * @param templateFile DOCX template to render
-     * @param fields scalar template fields; names and values must not be null
-     * @param wordFile destination DOCX file
-     * @param pdfFile destination PDF file
-     * @throws IllegalArgumentException if the template, fields, or output paths are invalid
+     * @param templateFile existing DOCX template containing the placeholders
+     * @param fields placeholder names and values; neither keys nor values may be null
+     * @param wordFile destination for the generated DOCX file
+     * @param pdfFile destination for the generated PDF file
+     * @throws IllegalArgumentException if an input is invalid, an output directory is missing, an extension is
+     *                                  incorrect, or either output path refers to the template or the other output
      */
     static void generateWordAndPdf(File templateFile, Map<String, ?> fields, File wordFile, File pdfFile) {
         DocumentGeneratorData documentData = new DocumentGeneratorData()
@@ -75,38 +77,38 @@ class DocumentGenerator {
     }
 
     /**
-     * Renders a DOCX template with the supplied data to both DOCX and PDF.
+     * Produces both supported formats using all values in {@code documentData}, including fields, tables, images
+     * and metadata.
      *
-     * @param templateFile DOCX template to render
-     * @param documentData fields, tables, images, format settings, and metadata for the document
-     * @param wordFile destination DOCX file
-     * @param pdfFile destination PDF file
-     * @throws IllegalArgumentException if the template, data, or output paths are invalid
+     * @param templateFile existing DOCX template to populate
+     * @param documentData values and metadata to apply to the generated document
+     * @param wordFile path for the DOCX result; its parent directory must already exist
+     * @param pdfFile path for the PDF result; its parent directory must already exist
+     * @throws IllegalArgumentException if the template or data is invalid, an extension is wrong, a parent directory
+     *                                  is missing, or an output path matches the template or the other output path
      */
     static void generateWordAndPdf(File templateFile, DocumentGeneratorData documentData, File wordFile, File pdfFile) {
         validateTemplate(templateFile)
         validateData(documentData)
         validateOutput(wordFile, '.docx', templateFile)
         validateOutput(pdfFile, '.pdf', templateFile)
-        if (wordFile.toPath().toAbsolutePath().normalize() == pdfFile.toPath().toAbsolutePath().normalize()) {
-            throw new IllegalArgumentException('Word and PDF output files must be different')
-        }
+        validateDifferentOutputs(wordFile, pdfFile)
 
         ByteArrayOutputStream renderedDocx = renderDocx(templateFile, documentData)
-        ByteArrayOutputStream finalDocx = documentData.hasMetadata
-                ? setDocxMetadata(renderedDocx, documentData)
-                : renderedDocx
-        Files.write(wordFile.toPath(), finalDocx.toByteArray())
+        ByteArrayOutputStream finalDocx = addDocxMetadata(renderedDocx, documentData)
+        writeDocx(finalDocx, wordFile)
         renderPdf(finalDocx, documentData, pdfFile)
     }
 
     /**
-     * Renders a DOCX template in the format selected by {@code documentData.pdf}.
+     * Generates one file in the format selected by {@code documentData.pdf}: PDF when true, DOCX when false.
+     * Metadata supplied in {@code documentData} is written to the selected format where supported.
      *
-     * @param templateFile DOCX template to render
-     * @param documentData fields, tables, images, format settings, and metadata for the document
-     * @param outputFile destination file with a {@code .pdf} or {@code .docx} extension matching the selected format
-     * @throws IllegalArgumentException if the template, data, or output path is invalid
+     * @param templateFile existing DOCX template to populate
+     * @param documentData values, output-format selection and optional document metadata
+     * @param outputFile destination path; the extension must match the selected format and its parent must exist
+     * @throws IllegalArgumentException if the template or data is invalid, the extension does not match the format,
+     *                                  the output directory is missing, or the output path refers to the template
      */
     static void generateDocument(File templateFile, DocumentGeneratorData documentData, File outputFile) {
         validateTemplate(templateFile)
@@ -116,10 +118,7 @@ class DocumentGenerator {
         if (documentData.pdf) {
             renderPdf(renderedDocx, documentData, outputFile)
         } else {
-            ByteArrayOutputStream finalDocx = documentData.hasMetadata
-                    ? setDocxMetadata(renderedDocx, documentData)
-                    : renderedDocx
-            Files.write(outputFile.toPath(), finalDocx.toByteArray())
+            writeDocx(addDocxMetadata(renderedDocx, documentData), outputFile)
         }
     }
 
@@ -135,30 +134,9 @@ class DocumentGenerator {
         FieldsMetadata metadata = report.createFieldsMetadata()
         IContext context = report.createContext()
 
-        for (Map.Entry<String, String> field in documentData.fields.entrySet()) {
-            context.put(field.key, StringEscapeUtils.escapeXml10(field.value))
-        }
-
-        for (Map.Entry<String, List<Map<String, String>>> table in documentData.tables.entrySet()) {
-            if (!table.value) {
-                continue
-            }
-            List<Map<String, String>> escapedRecords = new ArrayList<Map<String, String>>()
-            for (Map<String, String> record in table.value) {
-                Map<String, String> escapedRecord = new LinkedHashMap<String, String>()
-                for (Map.Entry<String, String> field in record.entrySet()) {
-                    escapedRecord.put(field.key, StringEscapeUtils.escapeXml10(field.value))
-                    metadata.addFieldAsList("${table.key}.${field.key}")
-                }
-                escapedRecords.add(escapedRecord)
-            }
-            context.put(table.key, escapedRecords)
-        }
-
-        for (Map.Entry<String, DocumentGeneratorImage> image in documentData.images.entrySet()) {
-            metadata.addFieldAsImage(image.key)
-            context.put(image.key, getImageProvider(image.value))
-        }
+        addScalarFields(context, documentData.fields)
+        addTables(context, metadata, documentData.tables)
+        addImages(context, metadata, documentData.images)
 
         report.setTemplateEngine(new FreemarkerTemplateEngine())
         report.setFieldsMetadata(metadata)
@@ -167,6 +145,39 @@ class DocumentGenerator {
         report.process(context, renderedDocx)
 
         return renderedDocx
+    }
+
+    private static void addScalarFields(IContext context, Map<String, String> fields) {
+        for (Map.Entry<String, String> field in fields.entrySet()) {
+            context.put(field.key, StringEscapeUtils.escapeXml10(field.value))
+        }
+    }
+
+    private static void addTables(IContext context, FieldsMetadata metadata, Map<String, List<Map<String, String>>> tables) {
+        for (Map.Entry<String, List<Map<String, String>>> table in tables.entrySet()) {
+            if (!table.value) {
+                continue
+            }
+
+            List<Map<String, String>> escapedRows = new ArrayList<Map<String, String>>()
+            for (Map<String, String> row in table.value) {
+                Map<String, String> escapedRow = new LinkedHashMap<String, String>()
+                for (Map.Entry<String, String> field in row.entrySet()) {
+                    escapedRow.put(field.key, StringEscapeUtils.escapeXml10(field.value))
+                    metadata.addFieldAsList("${table.key}.${field.key}")
+                }
+                escapedRows.add(escapedRow)
+            }
+
+            context.put(table.key, escapedRows)
+        }
+    }
+
+    private static void addImages(IContext context, FieldsMetadata metadata, Map<String, DocumentGeneratorImage> images) {
+        for (Map.Entry<String, DocumentGeneratorImage> image in images.entrySet()) {
+            metadata.addFieldAsImage(image.key)
+            context.put(image.key, getImageProvider(image.value))
+        }
     }
 
     private static ByteArrayOutputStream processTemplateFile(File inputFile) {
@@ -207,14 +218,37 @@ class DocumentGenerator {
             OPCPackage pkg = document.getPackage()
             PackageProperties props = pkg.getPackageProperties()
 
-            if (data.title) props.setTitleProperty(data.title)
-            if (data.creator) props.setCreatorProperty(data.creator)
-            if (data.description) props.setDescriptionProperty(data.description)
-            if (data.subject) props.setSubjectProperty(data.subject)
-            if (data.keywords) props.setKeywordsProperty(data.keywords)
-            if (data.category) props.setCategoryProperty(data.category)
-            if (data.contentStatus) props.setContentStatusProperty(data.contentStatus)
-            if (data.revision) props.setRevisionProperty(data.revision)
+            if (data.title) {
+                props.setTitleProperty(data.title)
+            }
+
+            if (data.creator) {
+                props.setCreatorProperty(data.creator)
+            }
+
+            if (data.description) {
+                props.setDescriptionProperty(data.description)
+            }
+
+            if (data.subject) {
+                props.setSubjectProperty(data.subject)
+            }
+
+            if (data.keywords) {
+                props.setKeywordsProperty(data.keywords)
+            }
+
+            if (data.category) {
+                props.setCategoryProperty(data.category)
+            }
+
+            if (data.contentStatus) {
+                props.setContentStatusProperty(data.contentStatus)
+            }
+
+            if (data.revision) {
+                props.setRevisionProperty(data.revision)
+            }
 
             document.write(output)
             return output
@@ -252,14 +286,37 @@ class DocumentGenerator {
         try {
             PDDocumentInformation info = document.getDocumentInformation()
 
-            if (data.title) info.setTitle(data.title)
-            if (data.creator) info.setCreator(data.creator)
-            if (data.description) info.setCustomMetadataValue('Description', data.description)
-            if (data.subject) info.setSubject(data.subject)
-            if (data.keywords) info.setKeywords(data.keywords)
-            if (data.category) info.setCustomMetadataValue('Category', data.category)
-            if (data.contentStatus) info.setCustomMetadataValue('ContentStatus', data.contentStatus)
-            if (data.revision) info.setCustomMetadataValue('Revision', data.revision)
+            if (data.title) {
+                info.setTitle(data.title)
+            }
+
+            if (data.creator) {
+                info.setCreator(data.creator)
+            }
+
+            if (data.description) {
+                info.setCustomMetadataValue('Description', data.description)
+            }
+
+            if (data.subject) {
+                info.setSubject(data.subject)
+            }
+
+            if (data.keywords) {
+                info.setKeywords(data.keywords)
+            }
+
+            if (data.category) {
+                info.setCustomMetadataValue('Category', data.category)
+            }
+
+            if (data.contentStatus) {
+                info.setCustomMetadataValue('ContentStatus', data.contentStatus)
+            }
+
+            if (data.revision) {
+                info.setCustomMetadataValue('Revision', data.revision)
+            }
 
             document.save(output)
         } finally {
@@ -271,11 +328,13 @@ class DocumentGenerator {
         if (fields == null) {
             throw new IllegalArgumentException('Document fields must not be null')
         }
+
         Map<String, String> result = new LinkedHashMap<String, String>()
         for (Map.Entry<String, ?> field in fields.entrySet()) {
             if (field.key == null || field.value == null) {
                 throw new IllegalArgumentException('Document field names and values must not be null')
             }
+
             result.put(field.key, field.value.toString())
         }
         return result
@@ -286,6 +345,7 @@ class DocumentGenerator {
         if (image.width && image.height) {
             provider.setSize(image.width, image.height)
         }
+
         return provider
     }
 
@@ -296,22 +356,29 @@ class DocumentGenerator {
 
         for (int i = 0; i < runs.size(); i++) {
             String text = runs.get(i).text()
-            if (text == null) continue
+            if (text == null) {
+                continue
+            }
+
             merged.append(text)
             if (text.contains('${') || text.contains('[#') || start >= 0) {
-                if (start == -1) start = i
+                if (start == -1) {
+                    start = i
+                }
+
                 if (text.contains('}') || text.contains('/#')) {
                     String placeholder = merged.toString().trim()
                     XWPFRun sourceRun = runs.get(start)
                     for (int j = start; j <= i; j++) {
                         runs.get(j).setText('', 0)
                     }
+
                     if (mergeField) {
                         insertMergeField(paragraph, start, placeholder, sourceRun)
                         break
-                    } else {
-                        runs.get(start).setText(placeholder, 0)
                     }
+
+                    runs.get(start).setText(placeholder, 0)
                     merged.setLength(0)
                     start = -1
                 }
@@ -354,6 +421,7 @@ class DocumentGenerator {
         if (fontSize) {
             target.setFontSize(fontSize.intValue())
         }
+
         target.setTextPosition(source.getTextPosition())
     }
 
@@ -362,7 +430,9 @@ class DocumentGenerator {
         for (int i = 0; i < runs.size(); i++) {
             XWPFRun run = runs.get(i)
             List<XWPFPicture> pictures = run.getEmbeddedPictures()
-            if (pictures.isEmpty()) continue
+            if (pictures.isEmpty()) {
+                continue
+            }
 
             imageNumber++
             CTP ctp = paragraph.getCTP()
@@ -387,6 +457,7 @@ class DocumentGenerator {
         if (templateFile == null || !templateFile.isFile()) {
             throw new IllegalArgumentException('The DOCX template file must exist')
         }
+
         if (!templateFile.name.toLowerCase(Locale.ROOT).endsWith('.docx')) {
             throw new IllegalArgumentException('The template file must have a .docx extension')
         }
@@ -402,12 +473,34 @@ class DocumentGenerator {
         if (outputFile == null || !outputFile.name.toLowerCase(Locale.ROOT).endsWith(extension)) {
             throw new IllegalArgumentException("The output file must have a ${extension} extension")
         }
+
         if (outputFile.toPath().toAbsolutePath().normalize() == templateFile.toPath().toAbsolutePath().normalize()) {
             throw new IllegalArgumentException('Output file must be different from the template file')
         }
+
         Path parent = outputFile.toPath().toAbsolutePath().normalize().parent
         if (parent == null || !Files.isDirectory(parent)) {
             throw new IllegalArgumentException('The output directory must exist')
         }
+    }
+
+    private static void validateDifferentOutputs(File firstOutput, File secondOutput) {
+        Path firstPath = firstOutput.toPath().toAbsolutePath().normalize()
+        Path secondPath = secondOutput.toPath().toAbsolutePath().normalize()
+        if (firstPath == secondPath) {
+            throw new IllegalArgumentException('Word and PDF output files must be different')
+        }
+    }
+
+    private static ByteArrayOutputStream addDocxMetadata(ByteArrayOutputStream docx, DocumentGeneratorData data) {
+        if (data.hasMetadata) {
+            return setDocxMetadata(docx, data)
+        }
+
+        return docx
+    }
+
+    private static void writeDocx(ByteArrayOutputStream docx, File outputFile) {
+        Files.write(outputFile.toPath(), docx.toByteArray())
     }
 }

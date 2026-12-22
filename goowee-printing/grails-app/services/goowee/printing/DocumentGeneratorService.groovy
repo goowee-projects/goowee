@@ -23,8 +23,8 @@ import groovy.transform.CompileStatic
 import java.nio.file.Files
 
 /**
- * Generates DOCX and PDF documents from templates stored for the current tenant.
- * Template rendering and document metadata are handled by {@link DocumentGenerator}.
+ * Selects document templates from the current tenant's private directory and delegates rendering to
+ * {@link DocumentGenerator}.
  */
 @CompileStatic
 class DocumentGeneratorService {
@@ -32,7 +32,7 @@ class DocumentGeneratorService {
     TenantService tenantService
 
     /**
-     * Lists the available DOCX templates for the current tenant.
+     * Finds the DOCX templates available to the current tenant.
      *
      * @return template names without the {@code .docx} extension; an empty list if the template directory is missing
      */
@@ -44,23 +44,25 @@ class DocumentGeneratorService {
 
         List<String> templates = new ArrayList<String>()
         for (File file in files) {
-            if (file.isFile() && file.name.endsWith('.docx')) {
-                templates.add(file.name.substring(0, file.name.length() - 5))
+            String filename = file.name
+            if (file.isFile() && filename.endsWith('.docx')) {
+                templates.add(filename.substring(0, filename.length() - '.docx'.length()))
             }
         }
+
         return templates
     }
 
     /**
-     * Generates a document and writes it to the supplied stream. The stream remains open after this method returns.
-     * A localized template named {@code <templateName>_<language>.docx} is selected when present; otherwise the base
-     * template is used.
+     * Renders the selected template to a temporary file, copies the result to {@code output} and flushes the stream.
+     * When a localized {@code <templateName>_<language>.docx} exists, it is used in place of the base template.
      *
-     * @param output destination stream for the generated document
-     * @param data document fields, tables, images, format, and metadata
-     * @param templateName template name without the {@code .docx} extension
-     * @param language language suffix to use for a localized template, or {@code en} for the base template
-     * @throws ElementsException if the stream or selected template is invalid
+     * @param output destination stream; it remains open after this method returns
+     * @param data values, format choice and optional metadata for the document
+     * @param templateName available template name without its {@code .docx} suffix
+     * @param language suffix used to look for a localized template; {@code en} selects the base template
+     * @throws ElementsException if {@code output} is null or the requested template is unavailable
+     * @throws IllegalArgumentException if the document data or selected output path is invalid
      */
     void generateDocument(OutputStream output, DocumentGeneratorData data, String templateName, String language) {
         if (output == null) {
@@ -80,14 +82,15 @@ class DocumentGeneratorService {
     }
 
     /**
-     * Generates a document at the specified output path. The file extension must match the format selected in
-     * {@code data}.
+     * Renders a document directly to the given path. The output suffix must agree with the format selected in
+     * {@code data}; localized templates are preferred when available for {@code language}.
      *
-     * @param outputFilename destination path for the generated document
-     * @param data document fields, tables, images, format, and metadata
-     * @param templateName template name without the {@code .docx} extension
-     * @param language language suffix to use for a localized template, or {@code en} for the base template
-     * @throws ElementsException if the selected template is unavailable
+     * @param outputFilename destination path for the generated PDF or DOCX file
+     * @param data values, format choice and optional metadata for the document
+     * @param templateName available template name without its {@code .docx} suffix
+     * @param language suffix used to look for a localized template; {@code en} selects the base template
+     * @throws ElementsException if the requested template is unavailable
+     * @throws IllegalArgumentException if the document data, output suffix or destination path is invalid
      */
     void generateDocument(String outputFilename, DocumentGeneratorData data, String templateName, String language) {
         File templateFile = resolveTemplateFile(templateName, language)
@@ -113,4 +116,5 @@ class DocumentGeneratorService {
     private File getTemplatesDirectory() {
         return new File(tenantService.currentTenantPrivateDir, 'document/templates')
     }
+
 }

@@ -34,20 +34,28 @@ class DocumentGeneratorData {
     protected Map<String, DocumentGeneratorImage> images = [:]
 
     private Boolean hasMetadata = false
+
     /** Document title written to DOCX and PDF metadata. */
     String title
+
     /** Document creator written to DOCX and PDF metadata. */
     String creator
+
     /** Document description written to DOCX and PDF metadata. */
     String description
+
     /** Document subject written to DOCX and PDF metadata. */
     String subject
+
     /** Document keywords written to DOCX and PDF metadata. */
     String keywords
+
     /** Document category written to DOCX and PDF metadata. */
     String category
+
     /** Document content status written to DOCX and PDF metadata. */
     String contentStatus
+
     /** Document revision written to DOCX and PDF metadata. */
     String revision
 
@@ -76,6 +84,7 @@ class DocumentGeneratorData {
         if (value == null) {
             throw new IllegalArgumentException("Field '${name}' must not be null")
         }
+
         fields[name] = value
     }
 
@@ -98,8 +107,9 @@ class DocumentGeneratorData {
         if (values == null) {
             throw new IllegalArgumentException('Document values must not be null')
         }
-        for (Map.Entry<String, String> item in values.entrySet()) {
-            if (item.key == null || item.value == null) {
+
+        for (Map.Entry<String, String> field in values.entrySet()) {
+            if (field.key == null || field.value == null) {
                 throw new IllegalArgumentException('Document field names and values must not be null')
             }
         }
@@ -234,6 +244,7 @@ class DocumentGeneratorData {
         if (originalSize) {
             documentImage.setSize(image.width, image.height)
         }
+
         images[name] = documentImage
     }
 

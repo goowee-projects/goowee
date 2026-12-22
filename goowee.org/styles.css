@@ -2076,10 +2076,63 @@ html[data-theme="dark"] .recipe-detail {
     font-size: clamp(24px, 3vw, 30px);
 }
 
+.recipe-content h3 {
+    margin: 20px 0 4px;
+    font-size: 20px;
+}
+
+.recipe-content h3 + p {
+    margin-top: 0;
+}
+
+.recipe-table-wrap {
+    margin: 20px 0 24px;
+    overflow-x: auto;
+}
+
+.recipe-table {
+    width: 100%;
+    min-width: 620px;
+    border-collapse: collapse;
+    color: var(--ink);
+    font-size: 15px;
+}
+
+.recipe-table caption {
+    padding: 0 0 8px;
+    color: var(--muted);
+    text-align: left;
+}
+
+.recipe-table th,
+.recipe-table td {
+    padding: 11px 13px;
+    border: 1px solid var(--soft-border);
+    text-align: left;
+    vertical-align: top;
+}
+
+.recipe-table thead th {
+    background: var(--code-bg);
+    font-weight: 700;
+}
+
+.recipe-table tbody th {
+    font-weight: 650;
+}
+
 .recipe-content p {
     color: var(--muted);
     font-size: 17px;
     line-height: 1.7;
+}
+
+.recipe-content :not(pre) > code {
+    padding: 0.12em 0.35em;
+    border-radius: 4px;
+    background: var(--code-bg);
+    color: inherit;
+    font-size: 0.9em;
 }
 
 .recipe-content a:not(.quickstart-link) {

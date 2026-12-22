@@ -1,0 +1,179 @@
+<!doctype html>
+<!--
+  Licensed to the Apache Software Foundation (ASF) under one
+  or more contributor license agreements. See the NOTICE file
+  distributed with this work for additional information
+  regarding copyright ownership. The ASF licenses this file
+  to you under the Apache License, Version 2.0 (the
+  "License"); you may not use this file except in compliance
+  with the License. You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+  Unless required by applicable law or agreed to in writing,
+  software distributed under the License is distributed on an
+  "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+  KIND, either express or implied. See the License for the
+  specific language governing permissions and limitations
+  under the License.
+-->
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try { const savedChoice = localStorage.getItem('goowee-theme'); if (['system', 'light', 'dark'].includes(savedChoice)) choice = savedChoice; } catch (error) { /* Use system preference if storage is unavailable. */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useSystemTheme = window.matchMedia('(max-width: 760px)').matches || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Create a Grails 9 application, add Goowee, and explore its built-in enterprise features."/>
+    <title>Your First Goowee App — Goowee</title>
+    <link rel="icon" type="image/png" href="../images/brand/avatar.png"/>
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="../styles.css"/>
+</head>
+<body class="cookbook-page recipe-page">
+<div class="page-background" aria-hidden="true"></div>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="Goowee home"><img src="../images/brand/avatar.png" alt="Goowee" class="brand-mark"/><span class="brand-name">goowee</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="../start/"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Start</a>
+            <a href="../learn/"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
+            <a href="../connect/"><i class="fa-solid fa-users" aria-hidden="true"></i> Connect</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true"><i class="fa-solid fa-desktop" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <article class="editorial-page recipe-detail" aria-labelledby="page-title">
+        <p class="eyebrow"><a href="index.html">Where Should I Click?</a> / 01</p>
+        <header class="editorial-hero"><h1 id="page-title">Your First Goowee App</h1></header>
+        <div class="recipe-content">
+            <section aria-labelledby="prerequisites-title">
+                <h2 id="prerequisites-title">Initialize the project</h2>
+                <p>Install a <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener noreferrer"><strong>Java Development Kit (JDK), version 21 or later</strong></a>. Then open <a href="https://grails.apache.org/start/" target="_blank" rel="noopener noreferrer">Grails Forge</a> and generate a <strong>Web Application using Grails 9 or later</strong>, with Java 21 or later selected. Download the generated application, then open the project in your IDE.</p>
+            </section>
+
+            <section aria-labelledby="dependency-title">
+                <h2 id="dependency-title">Add Goowee</h2>
+                <p>In <code>build.gradle</code>, add the Goowee core plugin to the existing <code>dependencies</code> block. Replace <code>&lt;goowee-version&gt;</code> with the current version shown in the <a href="https://www.goowee.org/docs/index.html#first-application" target="_blank" rel="noopener noreferrer">First Application guide</a>.</p>
+                <pre class="recipe-code"><code><span class="hljs-title">dependencies</span> {
+    <span class="hljs-keyword">implementation</span> <span class="hljs-string">"org.goowee:goowee-core:&lt;goowee-version&gt;"</span>
+}</code></pre>
+            </section>
+
+            <section aria-labelledby="bootstrap-title">
+                <h2 id="bootstrap-title">Initialize Goowee</h2>
+                <p>In <code>grails-app/init/&lt;your-package&gt;/BootStrap.groovy</code>, inject <code>GooweeApplication</code> and call <code>onInit</code> from the startup closure. Leave the callback empty for now: it is required, even when you have no application-specific setup.</p>
+                <pre class="recipe-code"><code><span class="hljs-keyword">import</span> goowee.application.<span class="hljs-title">GooweeApplication</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-title">BootStrap</span> {
+
+    <span class="hljs-title">GooweeApplication</span> gooweeApplication
+
+    <span class="hljs-keyword">def</span> init = {
+        gooweeApplication.<span class="hljs-title">onInit</span> {
+            <span class="hljs-comment">// Add your application features here later.</span>
+        }
+    }
+}</code></pre>
+                <p>In <code>grails-app/controllers/&lt;your-package&gt;/UrlMappings.groovy</code>, remove the generated root mapping to <code>/index</code>:</p>
+                <pre class="recipe-code"><code><span class="hljs-string">"/"</span>(view: <span class="hljs-string">"/index"</span>) <span class="hljs-comment">// Delete this mapping</span></code></pre>
+            </section>
+
+            <section aria-labelledby="run-title">
+                <h2 id="run-title">Run and explore</h2>
+                <p>Start the application from its root directory:</p>
+                <pre class="recipe-code"><code><span class="hljs-built_in">./gradlew</span> <span class="hljs-title">bootRun</span></code></pre>
+                <p>On the first startup, Goowee installs the application and creates its default tenant. Open <a href="http://localhost:8080/"><code>http://localhost:8080/</code></a>, then use one of these development accounts:</p>
+                <div class="recipe-table-wrap" role="region" aria-label="Default development login accounts" tabindex="0">
+                    <table class="recipe-table">
+                        <caption>Development login accounts</caption>
+                        <thead><tr><th scope="col">Role</th><th scope="col">Username</th><th scope="col">Password</th><th scope="col">Access</th></tr></thead>
+                        <tbody>
+                            <tr><th scope="row">Superadmin</th><td><code>super</code></td><td><code>super</code></td><td>Administers the entire application.</td></tr>
+                            <tr><th scope="row">Admin</th><td><code>admin</code></td><td><code>admin</code></td><td>Manages the tenant selected at login.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p>You’re now ready to explore your first Goowee application and discover what it provides out of the box.</p>
+            </section>
+
+            <section aria-labelledby="interface-title">
+                <h2 id="interface-title">A familiar interface</h2>
+                <p>Goowee applications share a consistent shell, navigation, controls, and interaction patterns. Users who know one Goowee application can recognize the same structure in another, while each app supplies its own features.</p>
+                <h3>Touch by Design</h3>
+                <p>Goowee’s UI is touch-native, with controls and interactions designed to work naturally with both a mouse and a finger on phones and tablets.</p>
+                <h3>Keyboard navigation</h3>
+                <p>Keyboard navigation and configurable hotkeys are part of this shared experience. They support users accustomed to keyboard-driven systems such as AS/400, and let components expose shortcuts for common actions. Hold <code>Command</code> on macOS or <code>AltGr</code> on Windows and Linux to display the available hotkey hints.</p>
+                <h3>Scale Without Limits</h3>
+                <p>Goowee’s interface is fully vector-based, so it scales cleanly at any zoom level. In User Profile, people can choose separate desktop and mobile font sizes to suit their screen and task. For example, a warehouse app on a handheld used with gloves can use larger mobile text to make the interface easier to read and operate.</p>
+                <h3>Shape Every Screen</h3>
+                <p>Build tables, forms, and custom pages with Goowee’s UX language. Reusable components handle the GUI details, so you can focus on workflows and business logic, bringing the AS/400 development mindset to modern web applications.</p>
+            </section>
+
+            <section aria-labelledby="tenant-management-title">
+                <h2 id="tenant-management-title">Tenant Management</h2>
+                <h3>Users</h3>
+                <p>Create and maintain user accounts, update personal details, enable or disable access, and assign each person to groups. User records can also hold sign-in settings such as password and session duration.</p>
+                <h3>Groups</h3>
+                <p>Organize users into groups and grant each group authorities, which determine which protected features its members can access. A group can also define the landing page users see after signing in.</p>
+                <h3>Authentication Providers</h3>
+                <p>Choose and configure the sign-in methods available to a tenant. Goowee supports local credentials, physical badges or tokens, LDAP and Active Directory, IBM i, and OpenID Connect. External providers need their own connection details and credentials.</p>
+                <h3>Audit Logs</h3>
+                <p>Track tenant activity by date, user, and operation, and verify the integrity of audit records. Successful logins and logouts are recorded automatically; other supported events appear when the application explicitly records them. Each record has an HMAC-SHA-256 integrity fingerprint.</p>
+                <h3>Tenant Properties</h3>
+                <p>View and configure typed settings for the current tenant, such as appearance, login text, and other application options. Properties can include a description, validation rules, and a default value, keeping tenant-specific configuration together.</p>
+            </section>
+
+            <section aria-labelledby="application-management-title">
+                <h2 id="application-management-title">Application Management</h2>
+                <h3>Tenants</h3>
+                <p>Create and maintain different tenants, including their identifier, description, host name, and database connection. Goowee uses the configured host name to resolve the tenant for incoming requests.</p>
+                <h3>Connection Sources</h3>
+                <p>Inspect the application's database connections and their JDBC URLs, or configure a named connection with its driver, URL, and schema options. Changes to connection sources require an application restart to take effect.</p>
+                <h3>Application Properties</h3>
+                <p>Manage typed settings shared across the application, with descriptions, validation, and defaults. These properties hold global configuration such as application directories, interface options, and defaults used when tenants are initialized.</p>
+                <h3>System Monitoring</h3>
+                <p>Open the monitoring dashboard to inspect runtime and application performance information while diagnosing an issue.</p>
+                <h3>System Information</h3>
+                <p>Review details about the running environment, Goowee and framework versions, server, JVM, operating system, hardware, uptime, and memory use.</p>
+            </section>
+
+            <section aria-labelledby="user-menu-title">
+                <h2 id="user-menu-title">User Menu</h2>
+                <h3>User Profile</h3>
+                <p>Update your profile and preferences, including contact details, password when permitted, language, date and number formats, font size, and interface appearance.</p>
+                <h3>Sign Out</h3>
+                <p>End the current session from the user menu. Goowee asks you to confirm before signing out.</p>
+            </section>
+
+            <section aria-labelledby="development-tools-title">
+                <h2 id="development-tools-title">In-App Development Tools</h2>
+                <p>These tools are visible to all users in development. In production, they are available to members of the <code>DEVELOPERS</code> group; superadmins also have access through their inherited developer authority.</p>
+                <h3>Toggle Logs</h3>
+                <p>Developers can turn client-side error and debug logging on or off. When enabled, messages are available in the browser developer console; logging is enabled by default in development and disabled in other environments.</p>
+                <h3>Toggle Hints</h3>
+                <p>Show implementation hints in the interface, including component and field types and IDs, required-field markers, and table keys. Request details are also written to the server console.</p>
+                <h3>Data Explorer and SQL Console</h3>
+                <p>Browse GORM domain classes and records at runtime, and create, edit, or delete records. The SQL Console can run queries against a connection source. These tools operate directly on application data; superadmins can select a tenant, while other developers are limited to their current tenant.</p>
+                <h3>H2 Console</h3>
+                <p>In the development environment, open the H2 Console to inspect a database. Find its JDBC URL under Application Management → Connection Sources.</p>
+            </section>
+
+        </div>
+    </article>
+    <footer class="site-footer"><a class="footer-brand" href="../index.html"><img src="../images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a><a href="#page-title">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></footer>
+</main>
+<script src="../theme.js" defer></script>
+</body>
+</html>

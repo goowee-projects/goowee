@@ -679,7 +679,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         String loginLandingPage = userLandingPage
         String urlLandingPage = requestParams.landingPage
 
-        return urlLandingPage ?: loginLandingPage ?: shellUrlMapping ?: '/'
+        return urlLandingPage ?: loginLandingPage ?: shellUrlMapping ?: '/shell'
     }
 
     /**

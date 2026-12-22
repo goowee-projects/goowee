@@ -62,8 +62,7 @@ class AuthenticationController implements ElementsController {
             return
         }
 
-        def tenantId = tenantService.getTenantIdByRequest(request)
-            ?: tenantService.defaultTenantId
+        def tenantId = tenantService.getTenantIdByRequest(request) ?: tenantService.defaultTenantId
         List<TAuthenticationProvider> authenticationProviders = authenticationProviderService.list()
         List<Map> oidcProviders = authenticationProviders
             .findAll { it.enabled && it.providerType.isOidcProvider() }

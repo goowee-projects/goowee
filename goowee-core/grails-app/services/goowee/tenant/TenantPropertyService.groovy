@@ -52,7 +52,7 @@ class TenantPropertyService extends PropertyService {
         setBoolean('LOG_TRACE', false)
 
         // System
-        setString('SHELL_URL_MAPPING', '/')
+        setString('SHELL_URL_MAPPING', '')
 
         // GUI icons style (Font Awesome)
         setString('ICON_STYLE', 'fa-solid', 'fa-solid')

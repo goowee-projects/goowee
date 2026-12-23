@@ -172,5 +172,5 @@ such as `target` and message dialogs, apply to `Link` events.
 |`scroll`
 |`String`
 |
-|Scroll behavior to apply after rendering the destination content.
+|Scroll behavior to apply after rendering the destination content. Can be `reset` (scrolls instantly to the top), `top` (scrolls to the top), `bottom` (scrolls to the bottom), or a component ID (scrolls to that component).
 |===

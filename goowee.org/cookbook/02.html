@@ -1,0 +1,140 @@
+<!--
+Licensed to the Apache Software Foundation (ASF) under one
+or more contributor license agreements. See the NOTICE file
+distributed with this work for additional information
+regarding copyright ownership. The ASF licenses this file
+to you under the Apache License, Version 2.0 (the
+"License"); you may not use this file except in compliance
+with the License. You may obtain a copy of the License at
+
+  http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing,
+software distributed under the License is distributed on an
+"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+KIND, either express or implied. See the License for the
+specific language governing permissions and limitations
+under the License.
+-->
+<!doctype html>
+<html lang="en">
+<head>
+    <!-- Google Tag Manager -->
+    <script src="../analytics.js" defer></script>
+    <meta charset="UTF-8"/>
+    <script>
+        (() => {
+            let choice = 'system';
+            try { const savedChoice = localStorage.getItem('goowee-theme'); if (['system', 'light', 'dark'].includes(savedChoice)) choice = savedChoice; } catch (error) { /* Use system preference if storage is unavailable. */ }
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            const useSystemTheme = window.matchMedia('(max-width: 760px)').matches || choice === 'system';
+            document.documentElement.dataset.themeChoice = choice;
+            document.documentElement.dataset.theme = useSystemTheme ? (prefersDark ? 'dark' : 'light') : choice;
+        })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+    <meta name="description" content="Register an Inventory feature, create an authority, and protect its controller."/>
+    <title>Register a Feature — Goowee</title>
+    <link rel="icon" type="image/png" href="../images/brand/avatar.png"/>
+    <link rel="stylesheet" href="../assets/fontawesome/css/all.min.css"/>
+    <link rel="stylesheet" href="../styles.css"/>
+</head>
+<body class="cookbook-page recipe-page">
+<div class="page-background" aria-hidden="true"></div>
+<main class="goowee-site">
+    <header class="site-header">
+        <a class="brand" href="../index.html" aria-label="Goowee home"><img src="../images/brand/avatar.png" alt="Goowee" class="brand-mark"/><span class="brand-name">goowee</span></a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="../start/"><i class="fa-solid fa-rocket" aria-hidden="true"></i> Start</a>
+            <a href="../learn/"><i class="fa-solid fa-book" aria-hidden="true"></i> Learn</a>
+            <a href="../connect/"><i class="fa-solid fa-users" aria-hidden="true"></i> Connect</a>
+            <a class="nav-cta" href="https://github.com/goowee-projects" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github" aria-hidden="true"></i> GitHub</a>
+        </nav>
+        <div class="theme-switch" role="group" aria-label="Color theme">
+            <button type="button" data-theme-choice="system" aria-label="Use system color scheme" title="System" aria-pressed="true"><i class="fa-solid fa-desktop" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="light" aria-label="Use light theme" title="Light" aria-pressed="false"><i class="fa-solid fa-sun" aria-hidden="true"></i></button>
+            <button type="button" data-theme-choice="dark" aria-label="Use dark theme" title="Dark" aria-pressed="false"><i class="fa-solid fa-moon" aria-hidden="true"></i></button>
+        </div>
+    </header>
+    <article class="editorial-page recipe-detail" aria-labelledby="page-title">
+        <p class="eyebrow"><a href="index.html">Where Should I Click?</a> / 02</p>
+        <header class="editorial-hero"><h1 id="page-title">Register a Feature</h1></header>
+        <div class="recipe-content">
+            <p>A feature is a menu item that opens a screen in your app. Let’s add an Inventory page, then give access to people who need it. We’ll create an authority, put it in a tenant group, and use it to protect both the menu item and its controller.</p>
+
+            <section aria-labelledby="bootstrap-title">
+                <h2 id="bootstrap-title">Create the authority and register the feature</h2>
+                <p>In <code>BootStrap.groovy</code>, create an authority called <code>ROLE_INVENTORY_EDITOR</code> and add it to the <code>INVENTORY EDITORS</code> group. Authority names must start with <code>ROLE_</code>. Goowee runs this install callback for the default tenant and for tenants created later.</p>
+                <p>The <code>onTenantDevInstall</code> callback below creates a sample user in the group for development. It does not create this demo account in production.</p>
+                <p>Then register the feature inside <code>onInit</code>. Goowee connects the name <code>inventory</code> to <code>InventoryController</code> and only shows the menu item to users with the new authority.</p>
+                <pre class="recipe-code"><code><span class="hljs-keyword">import</span> <span class="hljs-include">goowee.application</span>.<span class="hljs-class">GooweeApplication</span>
+<span class="hljs-keyword">import</span> <span class="hljs-include">goowee.security</span>.<span class="hljs-class">SecurityService</span>
+
+<span class="hljs-keyword">class</span> <span class="hljs-class">BootStrap</span> {
+
+    <span class="hljs-class">GooweeApplication</span> gooweeApplication
+    <span class="hljs-class">SecurityService</span> securityService
+
+    <span class="hljs-keyword">def</span> init = {
+        gooweeApplication.<span class="hljs-function">onTenantInstall</span> { String tenantId ->
+            securityService.<span class="hljs-function">createAuthority</span>(<span class="hljs-string">'ROLE_INVENTORY_EDITOR'</span>)
+            securityService.<span class="hljs-function">createGroup</span>(
+                <span class="hljs-attr">tenantId</span>: tenantId,
+                <span class="hljs-attr">name</span>: <span class="hljs-string">'INVENTORY EDITORS'</span>,
+                <span class="hljs-attr">authorities</span>: [<span class="hljs-string">'ROLE_INVENTORY_EDITOR'</span>],
+            )
+        }
+
+        gooweeApplication.<span class="hljs-function">onTenantDevInstall</span> { String tenantId ->
+            securityService.<span class="hljs-function">createUser</span>(
+                <span class="hljs-attr">tenantId</span>: tenantId,
+                <span class="hljs-attr">username</span>: <span class="hljs-string">'user'</span>,
+                <span class="hljs-attr">password</span>: <span class="hljs-string">'user'</span>,
+                <span class="hljs-attr">firstname</span>: <span class="hljs-string">'Inventory'</span>,
+                <span class="hljs-attr">lastname</span>: <span class="hljs-string">'Editor'</span>,
+                <span class="hljs-attr">groups</span>: [<span class="hljs-string">'INVENTORY EDITORS'</span>],
+            )
+        }
+
+        gooweeApplication.<span class="hljs-function">onInit</span> {
+            <span class="hljs-function">registerFeature</span>(
+                <span class="hljs-attr">controller</span>: <span class="hljs-string">'inventory'</span>,
+                <span class="hljs-attr">icon</span>: <span class="hljs-string">'fa-box'</span>,
+                <span class="hljs-attr">favourite</span>: <span class="hljs-literal">true</span>,
+                <span class="hljs-attr">authorities</span>: [<span class="hljs-string">'ROLE_INVENTORY_EDITOR'</span>],
+            )
+        }
+    }
+}</code></pre>
+            </section>
+
+            <section aria-labelledby="controller-title">
+                <h2 id="controller-title">Protect the controller</h2>
+                <p>Create <code>InventoryController.groovy</code> in your application's controllers package. Use the same authority on the controller; this also blocks direct requests to its URL.</p>
+                <pre class="recipe-code"><code><span class="hljs-keyword">import</span> <span class="hljs-include">goowee.elements</span>.<span class="hljs-class">ElementsController</span>
+<span class="hljs-keyword">import</span> <span class="hljs-include">grails.plugin.springsecurity.annotation</span>.<span class="hljs-class">Secured</span>
+
+<span class="hljs-meta">@Secured</span>([<span class="hljs-string">'ROLE_INVENTORY_EDITOR'</span>])
+<span class="hljs-keyword">class</span> <span class="hljs-class">InventoryController</span> <span class="hljs-keyword">implements</span> <span class="hljs-class">ElementsController</span> {
+
+    <span class="hljs-keyword">def</span> <span class="hljs-function">index</span>() {
+        <span class="hljs-keyword">def</span> c = <span class="hljs-function">createContent</span>()
+        c.header.text = <span class="hljs-string">'Inventory'</span>
+        c.header.removeNextButton()
+
+        <span class="hljs-function">display</span> <span class="hljs-attr">content</span>: c
+    }
+}</code></pre>
+            </section>
+
+            <section aria-labelledby="try-it-title">
+                <h2 id="try-it-title">Try It Out</h2>
+                <p>Restart the app and, in development, sign in with <code>user</code> / <code>user</code> to try the feature. Inventory appears in the menu and opens the controller's default <code>index</code> action. Users without the authority will not see the menu item, and the controller protects direct access too. To give other users access, sign in as the tenant admin with <code>admin</code> / <code>admin</code>, then open <strong>Tenant Management → Users</strong> and add them to <code>INVENTORY EDITORS</code>.</p>
+            </section>
+        </div>
+    </article>
+    <footer class="site-footer"><a class="footer-brand" href="../index.html"><img src="../images/brand/avatar.png" alt=""/> <span class="brand-name">goowee</span></a><a href="#page-title">Back to top <i class="fa-solid fa-arrow-up" aria-hidden="true"></i></a></footer>
+</main>
+<script src="../theme.js" defer></script>
+</body>
+</html>

@@ -2172,7 +2172,7 @@ html[data-theme="dark"] .recipe-detail {
     border: 1px solid var(--soft-border);
     border-radius: 12px;
     background: var(--code-bg);
-    color: var(--ink);
+    color: #000;
     font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
     font-size: 14px;
     line-height: 1.7;
@@ -2183,46 +2183,98 @@ html[data-theme="dark"] .recipe-detail {
     font: inherit;
 }
 
-.recipe-code .hljs-keyword,
+.recipe-code .hljs-keyword {
+    color: #000;
+}
+
 .recipe-code .hljs-literal {
-    color: #8250df;
-    font-weight: 650;
+    color: teal;
 }
 
 .recipe-code .hljs-string {
-    color: #0a3069;
+    color: #d20;
 }
 
 .recipe-code .hljs-number {
-    color: #0550ae;
+    color: #099;
 }
 
-.recipe-code .hljs-title,
+.recipe-code .hljs-class {
+    color: #458;
+}
+
+.recipe-code .hljs-function {
+    color: #900;
+}
+
+.recipe-code .hljs-title {
+    color: #458;
+}
+
 .recipe-code .hljs-built_in {
-    color: #116329;
+    color: #369;
+}
+
+.recipe-code .hljs-attr {
+    color: #808;
+}
+
+.recipe-code .hljs-meta {
+    color: #007;
+}
+
+.recipe-code .hljs-include {
+    color: #555;
 }
 
 .recipe-code .hljs-comment {
-    color: #6e7781;
+    color: #998;
     font-style: italic;
 }
 
-html[data-theme="dark"] .recipe-code .hljs-keyword,
+html[data-theme="dark"] .recipe-code {
+    color: var(--ink);
+}
+
+html[data-theme="dark"] .recipe-code .hljs-keyword {
+    color: #f0f0f0;
+}
+
 html[data-theme="dark"] .recipe-code .hljs-literal {
-    color: #ff7b72;
+    color: #7ee0c3;
 }
 
 html[data-theme="dark"] .recipe-code .hljs-string {
-    color: #a5d6ff;
+    color: #ff9a8b;
 }
 
 html[data-theme="dark"] .recipe-code .hljs-number {
-    color: #79c0ff;
+    color: #67d4d4;
 }
 
-html[data-theme="dark"] .recipe-code .hljs-title,
+html[data-theme="dark"] .recipe-code .hljs-class,
+html[data-theme="dark"] .recipe-code .hljs-title {
+    color: #9eb4ff;
+}
+
+html[data-theme="dark"] .recipe-code .hljs-function {
+    color: #ff8f9c;
+}
+
 html[data-theme="dark"] .recipe-code .hljs-built_in {
+    color: #8ab4f8;
+}
+
+html[data-theme="dark"] .recipe-code .hljs-attr {
     color: #d2a8ff;
+}
+
+html[data-theme="dark"] .recipe-code .hljs-meta {
+    color: #a5a5ff;
+}
+
+html[data-theme="dark"] .recipe-code .hljs-include {
+    color: #b7c0cc;
 }
 
 html[data-theme="dark"] .recipe-code .hljs-comment {

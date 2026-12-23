@@ -42,8 +42,7 @@
         <p class="eyebrow"><a href="index.html">Where Should I Click?</a> / 01</p>
         <header class="editorial-hero"><h1 id="page-title">Your First Goowee App</h1></header>
         <div class="recipe-content">
-            <section aria-labelledby="prerequisites-title">
-                <h2 id="prerequisites-title">Initialize the project</h2>
+            <section>
                 <p>Install a <a href="https://adoptium.net/temurin/releases/?version=21" target="_blank" rel="noopener noreferrer">Java Development Kit (JDK), version 21 or later</a>. Then open <a href="https://grails.apache.org/start/" target="_blank" rel="noopener noreferrer">Grails Forge</a> and generate a Web Application using Grails 9 or later, with Java 21 or later selected. Download the generated application, then open the project in your IDE.</p>
             </section>
 
@@ -73,17 +72,38 @@
             </section>
 
             <section aria-labelledby="run-title">
-                <h2 id="run-title">Run and explore</h2>
+                <h2 id="run-title">Run</h2>
                 <p>Start the application from its root directory:</p>
                 <pre class="recipe-code"><code><span class="hljs-built_in">./gradlew</span> <span class="hljs-title">bootRun</span></code></pre>
-                <p>On the first startup, Goowee installs the application and creates its default tenant. Open <a href="http://localhost:8080/"><code>http://localhost:8080/</code></a>, then use one of these development accounts:</p>
+                <p>On the first startup, Goowee installs the application and creates its default tenant. It also creates a data folder with the same name as your app. You’ll find runtime and tenant files there:</p>
+                <pre class="recipe-code"><code>my-app/
+├── java-melody/
+├── logs/
+│   └── archive/
+├── tenants/
+│   └── &lt;tenant-id&gt;/
+│       ├── private/
+│       └── public/
+└── tomcat/</code></pre>
+                <p>Grails Forge configures H2 in memory by default, so there’s no database file in this folder and the database is reset when the app stops. If you configure H2 to use a file, for example with <code>url: jdbc:h2:file:./my-app/my-app</code> in <code>application.yml</code>, H2 creates <code>my-app.mv.db</code> inside <code>my-app/</code> and keeps the data between restarts.</p>
+                <aside class="recipe-info" role="note">
+                    <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+                    <div>
+                        <p>To run the installation from scratch, stop the app and delete the entire <code>&lt;app-name&gt;/</code> data folder. This removes tenant files and, if you configured H2 to use a file, its database too. The next startup recreates the folder and installs the app again.</p>
+                    </div>
+                </aside>
+            </section>
+
+            <section aria-labelledby="explore-title">
+                <h2 id="explore-title">Explore</h2>
+                <p>Open <strong><a href="http://localhost:8080/"><code>http://localhost:8080/</code></a></strong>, then use one of these development accounts:</p>
                 <div class="recipe-table-wrap" role="region" aria-label="Default development login accounts" tabindex="0">
                     <table class="recipe-table">
                         <caption>Development login accounts</caption>
-                        <thead><tr><th scope="col">Role</th><th scope="col">Username</th><th scope="col">Password</th><th scope="col">Access</th></tr></thead>
+                        <thead><tr><th scope="col">Role</th><th scope="col">Access</th><th scope="col">Username</th><th scope="col">Password</th></tr></thead>
                         <tbody>
-                            <tr><th scope="row">Superadmin</th><td><code>super</code></td><td><code>super</code></td><td>Administers the entire application.</td></tr>
-                            <tr><th scope="row">Admin</th><td><code>admin</code></td><td><code>admin</code></td><td>Manages the tenant selected at login.</td></tr>
+                            <tr><th scope="row">Superadmin</th><td>Administers the entire application.</td><td><code>super</code></td><td><code>super</code></td></tr>
+                            <tr><th scope="row">Admin</th><td>Manages the tenant selected at login.</td><td><code>admin</code></td><td><code>admin</code></td></tr>
                         </tbody>
                     </table>
                 </div>

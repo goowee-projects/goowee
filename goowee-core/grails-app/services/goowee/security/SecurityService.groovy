@@ -112,6 +112,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         String defaultTenantId = tenantService.defaultTenantId
         createGroup(failOnError: true, ignoreGroupNameCollisions: true, tenantId: defaultTenantId, name: GROUP_USERS, authorities: [ROLE_USER], deletable: false)
         createGroup(failOnError: true, ignoreGroupNameCollisions: true, tenantId: defaultTenantId, name: GROUP_SUPERADMINS, authorities: [ROLE_SUPERADMIN], deletable: false)
+        createAuthority(ROLE_DEVELOPER)
         createAuthority(ROLE_USER_MANAGER)
 
         createSystemUser(
@@ -159,7 +160,7 @@ class SecurityService implements WebRequestAware, LinkGeneratorAware {
         tenantPropertyService.setString('LOGOUT_LANDING_URL', '')
         tenantPropertyService.setString('LOGIN_REGISTRATION_URL', '')
         tenantPropertyService.setString('LOGIN_PASSWORD_RECOVERY_URL', '')
-        tenantPropertyService.setString('LOGIN_COPY', 'Copyright &copy; <a href="https://goowee.org" target="_blank">Goowee</a><br/>All rights reserved')
+        tenantPropertyService.setString('LOGIN_COPY', 'app.login.copy')
 
         tenantPropertyService.setString('LOGIN_BACKGROUND_IMAGE', linkPublicResource(tenantId, '/brand/login-background.jpg', false))
         tenantPropertyService.setString('LOGIN_LOGO', linkPublicResource(tenantId, '/brand/login-logo.png', false))

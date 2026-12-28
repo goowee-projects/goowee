@@ -55,19 +55,23 @@ To create a CRUD, create the following:
 
 ## Create a Controller
 - [ ] Follow the `controllers` reference.
+- [ ] Follow the `i18n` reference.
 - [ ] For domain properties typed `Money` or `Quantity` that appear in a form, use `MoneyField` or `QuantityField`, respectively.
 - [ ] IMPORTANT: Verify with the Compliance Checklist and correct if needed
 
 ### Contents
 - [ ] Follow the `contents` reference.
+- [ ] Follow the `i18n` reference when adding or changing translated text.
 - [ ] IMPORTANT: Verify with the Compliance Checklist and correct if needed
 
 ### Components
 - [ ] Follow the `components` reference.
+- [ ] Follow the `i18n` reference.
 - [ ] IMPORTANT: Verify with the Compliance Checklist and correct if needed
 
 ### Controls
 - [ ] Follow the `controls` reference.
+- [ ] Follow the `i18n` reference.
 - [ ] IMPORTANT: Verify with the Compliance Checklist and correct if needed
 
 ### Events & Actions
@@ -81,3 +85,4 @@ To create a CRUD, create the following:
 Verify each of the following steps before proceeding:
 
 - [ ] Format code following the specific template code style and the general `coding-style` reference
+- [ ] Verify that all relevant references are followed

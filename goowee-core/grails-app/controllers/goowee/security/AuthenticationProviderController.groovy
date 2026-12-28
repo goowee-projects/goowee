@@ -126,7 +126,14 @@ class AuthenticationProviderController implements ElementsController {
                 optionsFromEnum: AuthenticationProviderType,
                 textPrefix: 'authenticationProvider.providerType',
                 readonly: true,
-                cols: 9,
+                cols: 6,
+            )
+            addField(
+                class: Label,
+                id: 'tag',
+                label: 'authenticationProvider.tag',
+                text: obj.providerType.name(),
+                cols: 3,
             )
             addField(
                 class: TextField,

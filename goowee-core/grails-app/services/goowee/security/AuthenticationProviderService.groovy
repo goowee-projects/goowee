@@ -89,6 +89,7 @@ class AuthenticationProviderService implements WebRequestAware {
                 sequence                  : 5,
                 enabled                   : false,
                 discoveryUri              : 'https://accounts.google.com/.well-known/openid-configuration',
+                redirectUri               : 'https://app.example.com/authentication/oidc/OIDC_GOOGLE',
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_POST,
                 scopes                    : 'openid email profile',
             ],
@@ -97,6 +98,7 @@ class AuthenticationProviderService implements WebRequestAware {
                 sequence                  : 6,
                 enabled                   : false,
                 discoveryUri              : 'https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration',
+                redirectUri               : 'https://app.example.com/authentication/oidc/OIDC_MS_ENTRA',
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_POST,
                 scopes                    : 'openid email profile',
             ],
@@ -105,6 +107,7 @@ class AuthenticationProviderService implements WebRequestAware {
                 sequence                  : 7,
                 enabled                   : false,
                 discoveryUri              : 'https://your-tenant.accounts.ondemand.com/.well-known/openid-configuration',
+                redirectUri               : 'https://app.example.com/authentication/oidc/OIDC_SAP_IAS',
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_BASIC,
                 scopes                    : 'openid email profile',
             ],
@@ -112,6 +115,7 @@ class AuthenticationProviderService implements WebRequestAware {
                 providerType              : AuthenticationProviderType.OIDC_GENERIC,
                 sequence                  : 8,
                 enabled                   : false,
+                redirectUri               : 'https://app.example.com/authentication/oidc/OIDC_GENERIC',
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_BASIC,
                 scopes                    : 'openid email profile',
             ],
@@ -152,6 +156,9 @@ class AuthenticationProviderService implements WebRequestAware {
                 }
                 if (!provider.discoveryUri && values.discoveryUri) {
                     provider.discoveryUri = values.discoveryUri as String
+                }
+                if (!provider.redirectUri?.trim() && values.redirectUri) {
+                    provider.redirectUri = values.redirectUri as String
                 }
                 if (!provider.clientAuthenticationMethod && values.clientAuthenticationMethod) {
                     provider.clientAuthenticationMethod = values.clientAuthenticationMethod as OidcAuthenticationMethod

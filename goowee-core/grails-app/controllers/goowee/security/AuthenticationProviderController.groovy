@@ -118,7 +118,13 @@ class AuthenticationProviderController implements ElementsController {
                 id: 'tenant',
                 optionsFromRecordset: securityService.isSuperAdmin() ? tenantService.list() : [obj.tenant],
                 readonly: true,
-                cols: 12,
+                cols: 6,
+            )
+            addField(
+                class: Checkbox,
+                id: 'enabled',
+                readonly: obj.providerType == AuthenticationProviderType.LOCAL,
+                cols: 6,
             )
             addField(
                 class: Select,
@@ -129,10 +135,10 @@ class AuthenticationProviderController implements ElementsController {
                 cols: 6,
             )
             addField(
-                class: Label,
+                class: TextField,
                 id: 'tag',
-                label: 'authenticationProvider.tag',
-                text: obj.providerType.name(),
+                value: obj.providerType.name(),
+                readonly: true,
                 cols: 3,
             )
             addField(
@@ -140,12 +146,6 @@ class AuthenticationProviderController implements ElementsController {
                 id: 'sequence',
                 readonly: true,
                 cols: 3,
-            )
-            addField(
-                class: Checkbox,
-                id: 'enabled',
-                readonly: obj.providerType == AuthenticationProviderType.LOCAL,
-                cols: 12,
             )
 
             if (obj.providerType == AuthenticationProviderType.LOCAL) {

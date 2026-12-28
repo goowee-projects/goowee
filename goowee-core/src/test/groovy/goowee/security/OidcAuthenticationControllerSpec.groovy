@@ -40,16 +40,20 @@ class OidcAuthenticationControllerSpec extends Specification {
         ['GOOGLE', 'MS_ENTRA', 'SAP_IAS', 'OIDC'].every { !AuthenticationProviderType.fromName(it) }
     }
 
-    void 'keeps server response bodies unchanged in response details'() {
+    void 'redacts tokens and user profile data in server response details'() {
         given:
         OidcAuthenticationController controller = new OidcAuthenticationController()
         Method formatResponse = OidcAuthenticationController.getDeclaredMethod('formatResponse', Map)
         formatResponse.accessible = true
-        String body = '{"error":"invalid_grant","error_description":"Code expired"}'
+        String body = '{"error":"invalid_grant","error_description":"Code expired",' +
+            '"access_token":"access-secret","id_token":"id-secret","email":"alice@example.org"}'
         Map serverResponse = [
             status : 400,
             uri    : 'https://issuer.example.org/token',
-            headers: ['content-type': ['application/json']],
+            headers: [
+                'content-type': ['application/json'],
+                'set-cookie': ['session-secret'],
+            ],
             body   : body,
         ]
 
@@ -57,7 +61,13 @@ class OidcAuthenticationControllerSpec extends Specification {
         String details = formatResponse.invoke(controller, serverResponse) as String
 
         then:
-        details == "HTTP 400 from https://issuer.example.org/token\nHeaders:\ncontent-type: application/json\nBody:\n${body}"
+        details.contains('"error": "invalid_grant"')
+        details.contains('"error_description": "Code expired"')
+        details.contains('[REDACTED]')
+        !details.contains('access-secret')
+        !details.contains('id-secret')
+        !details.contains('alice@example.org')
+        !details.contains('session-secret')
     }
 
     void 'formats response bodies as readable and escaped HTML'() {
@@ -65,7 +75,8 @@ class OidcAuthenticationControllerSpec extends Specification {
         OidcAuthenticationController controller = new OidcAuthenticationController()
         Method responseDetailsHtml = OidcAuthenticationController.getDeclaredMethod('responseDetailsHtml', String, List)
         responseDetailsHtml.accessible = true
-        String body = '{"error":"<script>alert(1)</script>"}'
+        String body = '{"error":"<script>alert(1)</script>","id_token":"id-secret",' +
+            '"email":"alice@example.org"}'
         Map serverResponse = [
             status : 400,
             uri    : 'https://issuer.example.org/token',
@@ -86,6 +97,9 @@ class OidcAuthenticationControllerSpec extends Specification {
         html.contains('Response body')
         html.contains('\n')
         html.contains('&quot;error&quot;: &quot;&lt;script&gt;alert(1)&lt;/script&gt;')
+        html.contains('[REDACTED]')
+        !html.contains('id-secret')
+        !html.contains('alice@example.org')
         !html.contains('<script>')
     }
 }

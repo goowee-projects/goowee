@@ -195,6 +195,45 @@ class AuthenticationUserProvisioningServiceSpec extends Specification implements
         TUserAuthenticationIdentity.get(identity.id).lastAccess > previousAccess
     }
 
+    void 'links a newly created OIDC user without reloading it from the current transaction'() {
+        given:
+        TUser user = createTestUser()
+        TTenant tenant = user.tenant
+        TAuthenticationProvider provider = new TAuthenticationProvider(
+            tenant: tenant,
+            providerType: AuthenticationProviderType.OIDC_GOOGLE,
+            sequence: 1,
+            enabled: true,
+        ).save(failOnError: true)
+        TenantService tenants = Mock()
+        SecurityService security = Mock()
+        UserDetails expectedDetails = Stub()
+        UserDetailsService userDetailsService = Stub(UserDetailsService) {
+            loadUserByUsername('alice@example.org') >> expectedDetails
+        }
+        AuthenticationUserProvisioningService service = new AuthenticationUserProvisioningService(
+            tenantService: tenants,
+            securityService: security,
+            userDetailsService: userDetailsService,
+        )
+
+        when:
+        UserDetails details = service.ensureOidcUser(
+            provider,
+            'https://accounts.google.com',
+            'google-subject',
+            [email: 'Alice@Example.org', given_name: 'Alice', family_name: 'Example'],
+        )
+
+        then:
+        1 * security.getUserByTenantIdAndUsername('TEST', 'alice@example.org') >> null
+        1 * tenants.withTenant('TEST', _) >> { String tenantId, Closure createUser -> createUser.call() }
+        1 * security.generatePassword() >> 'generated-local-password'
+        1 * security.createUser(_ as Map) >> user
+        details.is(expectedDetails)
+        TUserAuthenticationIdentity.findByUser(user)?.subject == 'google-subject'
+    }
+
     private TUser createTestUser() {
         TConnectionSource connectionSource = new TConnectionSource(
             name: 'test',

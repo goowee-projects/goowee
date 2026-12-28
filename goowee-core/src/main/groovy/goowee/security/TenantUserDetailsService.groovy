@@ -38,10 +38,28 @@ class TenantUserDetailsService extends GormUserDetailsService implements WebRequ
     @Inject
     TenantService tenantService
 
+    /**
+     * Standard Spring Security entry point. Reloads the user in its own transaction so that
+     * freshly provisioned users and their authorities are visible immediately.
+     */
+    @Override
+    @Transactional(readOnly = true, propagation = Propagation.REQUIRES_NEW, noRollbackFor = [IllegalArgumentException, UsernameNotFoundException])
+    UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
+        return loadTenantUserByUsername(username, true)
+    }
+
+    /**
+     * Grails Spring Security SPI adapter for callers that choose whether to load roles.
+     */
     @Override
     @CompileDynamic
-    @Transactional(readOnly = true, propagation = Propagation.REQUIRES_NEW, noRollbackFor = [IllegalArgumentException, UsernameNotFoundException])
+    @Transactional(readOnly = true, noRollbackFor = [IllegalArgumentException, UsernameNotFoundException])
     UserDetails loadUserByUsername(String username, boolean loadRoles) throws UsernameNotFoundException {
+        return loadTenantUserByUsername(username, loadRoles)
+    }
+
+    @CompileDynamic
+    private UserDetails loadTenantUserByUsername(String username, boolean loadRoles) throws UsernameNotFoundException {
         TTenant tenant = SecurityService.USERNAME_SUPERADMIN.equalsIgnoreCase(username)
             ? tenantService.getByTenantId(TenantService.defaultTenantId)
             : resolveTenant()

@@ -169,7 +169,7 @@ class AuthenticationUserProvisioningService implements WebRequestAware {
             return userDetailsService.loadUserByUsername(identity.user.username)
         }
 
-        UserDetails details = loadOrCreateUser(
+        Map provisionedUser = loadOrCreateUser(
             username,
             tenant.tenantId,
             [
@@ -178,11 +178,8 @@ class AuthenticationUserProvisioningService implements WebRequestAware {
                 email    : email,
             ],
         )
-
-        TUser user = securityService.getUserByTenantIdAndUsername(tenant.tenantId, username)
-        if (!user) {
-            throw new UsernameNotFoundException('Unable to load the provisioned OIDC user')
-        }
+        UserDetails details = provisionedUser.details as UserDetails
+        TUser user = provisionedUser.user as TUser
 
         new TUserAuthenticationIdentity(
             user: user,
@@ -204,7 +201,7 @@ class AuthenticationUserProvisioningService implements WebRequestAware {
      * @throws UsernameNotFoundException if the username is missing
      */
     @CompileDynamic
-    private UserDetails loadOrCreateUser(String username, String tenantId, Map profile) {
+    private Map loadOrCreateUser(String username, String tenantId, Map profile) {
         if (!username) {
             throw new UsernameNotFoundException('Authenticated identity has no username')
         }
@@ -218,25 +215,28 @@ class AuthenticationUserProvisioningService implements WebRequestAware {
             lastname = null
         }
 
-        UserDetails details
-        try {
-            details = userDetailsService.loadUserByUsername(username)
-        } catch (UsernameNotFoundException ignored) {
-            securityService.createUser(
-                tenantId: tenantId,
-                username: username,
-                password: securityService.generatePassword(),
-                firstname: firstname,
-                lastname: lastname,
-                email: profile.email,
-                telephone: profile.telephone,
-                note: profile.note,
-                failOnError: true,
-            )
-
-            details = userDetailsService.loadUserByUsername(username)
+        TUser user = securityService.getUserByTenantIdAndUsername(tenantId, username)
+        if (!user) {
+            tenantService.withTenant(tenantId) {
+                user = securityService.createUser(
+                    tenantId: tenantId,
+                    username: username,
+                    password: securityService.generatePassword(),
+                    firstname: firstname,
+                    lastname: lastname,
+                    email: profile.email,
+                    telephone: profile.telephone,
+                    note: profile.note,
+                    failOnError: true,
+                )
+            }
         }
 
-        return details
+        if (!user) {
+            throw new UsernameNotFoundException('Unable to load the provisioned OIDC user')
+        }
+
+        UserDetails details = userDetailsService.loadUserByUsername(username)
+        return [user: user, details: details]
     }
 }

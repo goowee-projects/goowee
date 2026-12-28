@@ -52,6 +52,12 @@ class OidcAuthenticationController implements ElementsController {
     SecurityContextRepository securityContextRepository
 
     private static final String FLOW_SESSION_KEY = 'goowee.oidc.flows'
+    private static final Set<String> SENSITIVE_RESPONSE_FIELDS = [
+        'access_token', 'refresh_token', 'id_token', 'client_secret', 'client_assertion',
+        'code', 'code_verifier', 'nonce', 'sub', 'email', 'email_verified', 'name',
+        'given_name', 'family_name', 'picture', 'preferred_username', 'upn', 'phone',
+        'phone_number', 'telephone', 'address', 'birthdate',
+    ] as Set<String>
 
     def start() {
         AuthenticationProviderType providerType = AuthenticationProviderType.fromName(params.providerType as String)
@@ -351,7 +357,7 @@ class OidcAuthenticationController implements ElementsController {
             status : response.statusCode(),
             uri    : response.uri().toString(),
             headers: response.headers().map(),
-            body   : response.body(),
+            body   : safeResponseBody(response.body()),
         ]
         serverResponses << serverResponse
         if (EnvUtils.isDevelopment()) {
@@ -372,13 +378,42 @@ class OidcAuthenticationController implements ElementsController {
     private String formatResponse(Map serverResponse) {
         return "HTTP ${serverResponse.status} from ${serverResponse.uri}\n" +
             "Headers:\n${formatResponseHeaders(serverResponse.headers as Map)}\n" +
-            "Body:\n${serverResponse.body}"
+            "Body:\n${safeResponseBody(serverResponse.body as String)}"
     }
 
     private String formatResponseHeaders(Map headers) {
         return headers.collectMany { String name, List<String> values ->
-            values.collect { String value -> """${name}: ${value}""" }
+            String safeValue = name.toLowerCase(Locale.ROOT) =~ /(authorization|cookie|token|secret)/
+                ? '[REDACTED]'
+                : values.join(', ')
+            ["""${name}: ${safeValue}"""]
         }.join('\n')
+    }
+
+    private String safeResponseBody(String body) {
+        try {
+            Object response = new JsonSlurper().parseText(body)
+            Object sanitized = redactSensitiveResponseFields(response)
+            return JsonOutput.prettyPrint(JsonOutput.toJson(sanitized))
+        } catch (Exception ignored) {
+            return '[non-JSON response body omitted]'
+        }
+    }
+
+    private Object redactSensitiveResponseFields(Object value) {
+        if (value instanceof Map) {
+            return (value as Map).collectEntries { Object key, Object nested ->
+                String fieldName = key.toString().toLowerCase(Locale.ROOT)
+                Object safeValue = SENSITIVE_RESPONSE_FIELDS.contains(fieldName)
+                    ? '[REDACTED]'
+                    : redactSensitiveResponseFields(nested)
+                [(key): safeValue]
+            }
+        }
+        if (value instanceof List) {
+            return (value as List).collect { Object item -> redactSensitiveResponseFields(item) }
+        }
+        return value
     }
 
     private void rejectLogin(String message) {
@@ -426,12 +461,7 @@ class OidcAuthenticationController implements ElementsController {
     }
 
     private String prettyResponseBody(String body) {
-        try {
-            Object json = new JsonSlurper().parseText(body)
-            return JsonOutput.prettyPrint(JsonOutput.toJson(json))
-        } catch (Exception ignored) {
-            return body
-        }
+        return safeResponseBody(body)
     }
 
 }

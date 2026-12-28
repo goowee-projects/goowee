@@ -222,41 +222,11 @@ class AuthenticationProviderController implements ElementsController {
                 addField(
                     class: TextField,
                     id: 'searchFilter',
-                    cols: 12,
+                    cols: 6,
                 )
                 addField(
                     class: Checkbox,
                     id: 'searchSubtree',
-                    cols: 6,
-                )
-                addField(
-                    class: Checkbox,
-                    id: 'retrieveGroupRoles',
-                    cols: 6,
-                )
-                addField(
-                    class: TextField,
-                    id: 'groupSearchBase',
-                    cols: 4,
-                )
-                addField(
-                    class: TextField,
-                    id: 'groupSearchFilter',
-                    cols: 4,
-                )
-                addField(
-                    class: TextField,
-                    id: 'groupRoleAttribute',
-                    cols: 4,
-                )
-                addField(
-                    class: Checkbox,
-                    id: 'retrieveDatabaseRoles',
-                    cols: 6,
-                )
-                addField(
-                    class: TextField,
-                    id: 'defaultRole',
                     cols: 6,
                 )
             }
@@ -275,16 +245,6 @@ class AuthenticationProviderController implements ElementsController {
                 addField(
                     class: Checkbox,
                     id: 'ibmUseSsl',
-                    cols: 6,
-                )
-                addField(
-                    class: Checkbox,
-                    id: 'retrieveDatabaseRoles',
-                    cols: 6,
-                )
-                addField(
-                    class: TextField,
-                    id: 'defaultRole',
                     cols: 6,
                 )
             }

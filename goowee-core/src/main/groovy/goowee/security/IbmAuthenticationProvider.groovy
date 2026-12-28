@@ -30,8 +30,6 @@ import org.springframework.security.authentication.DisabledException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.authentication.AccountStatusUserDetailsChecker
 import org.springframework.security.core.Authentication
-import org.springframework.security.core.GrantedAuthority
-import org.springframework.security.core.authority.SimpleGrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 
 import java.beans.PropertyVetoException
@@ -99,14 +97,7 @@ class IbmAuthenticationProvider implements AuthenticationProvider {
 
         UserDetails details = authenticationUserProvisioningService.ensureIbmUser(username, [email: email])
         new AccountStatusUserDetailsChecker().check(details)
-        Set<GrantedAuthority> authorities = new LinkedHashSet<>()
-        if (provider.retrieveDatabaseRoles) authorities.addAll(details.authorities)
-        if (provider.defaultRole?.trim()) {
-            String role = provider.defaultRole.trim().replace(' ', '_').toUpperCase(Locale.ROOT)
-            if (!role.startsWith('ROLE_')) role = 'ROLE_' + role
-            authorities.add(new SimpleGrantedAuthority(role))
-        }
-        return new UsernamePasswordAuthenticationToken(details, password, authorities)
+        return new UsernamePasswordAuthenticationToken(details, password, details.authorities)
     }
 
     private String retrieveEmail(AS400 system, String username) {

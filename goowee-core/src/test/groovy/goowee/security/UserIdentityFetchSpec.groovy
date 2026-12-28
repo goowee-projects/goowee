@@ -106,7 +106,7 @@ class UserIdentityFetchSpec extends Specification implements DataTest {
         TUser updatedUser = createUser(tenant, group, 'bob')
         TAuthenticationProvider provider = new TAuthenticationProvider(
             tenant: tenant,
-            providerType: AuthenticationProviderType.GOOGLE,
+            providerType: AuthenticationProviderType.OIDC_GOOGLE,
             sequence: 1,
             enabled: true,
         ).save(failOnError: true)
@@ -199,12 +199,12 @@ class UserIdentityFetchSpec extends Specification implements DataTest {
     private static TAuthenticationProvider createProvider(TTenant tenant) {
         TAuthenticationProvider provider = TAuthenticationProvider.findByTenantAndProviderType(
             tenant,
-            AuthenticationProviderType.GOOGLE,
+            AuthenticationProviderType.OIDC_GOOGLE,
         )
         if (!provider) {
             provider = new TAuthenticationProvider(
                 tenant: tenant,
-                providerType: AuthenticationProviderType.GOOGLE,
+                providerType: AuthenticationProviderType.OIDC_GOOGLE,
                 sequence: 1,
                 enabled: true,
             ).save(failOnError: true)

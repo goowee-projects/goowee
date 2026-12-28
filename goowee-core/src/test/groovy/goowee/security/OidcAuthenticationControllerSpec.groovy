@@ -22,6 +22,24 @@ import java.lang.reflect.Method
 
 class OidcAuthenticationControllerSpec extends Specification {
 
+    void 'recognizes OIDC-prefixed provider tags'() {
+        expect:
+        AuthenticationProviderType.fromName(tag) == providerType
+        providerType.isOidcProvider()
+
+        where:
+        tag             | providerType
+        'OIDC_GOOGLE'   | AuthenticationProviderType.OIDC_GOOGLE
+        'OIDC_MS_ENTRA' | AuthenticationProviderType.OIDC_MS_ENTRA
+        'OIDC_SAP_IAS'  | AuthenticationProviderType.OIDC_SAP_IAS
+        'OIDC_GENERIC'  | AuthenticationProviderType.OIDC_GENERIC
+    }
+
+    void 'does not recognize unprefixed OIDC provider tags'() {
+        expect:
+        ['GOOGLE', 'MS_ENTRA', 'SAP_IAS', 'OIDC'].every { !AuthenticationProviderType.fromName(it) }
+    }
+
     void 'keeps server response bodies unchanged in response details'() {
         given:
         OidcAuthenticationController controller = new OidcAuthenticationController()

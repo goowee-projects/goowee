@@ -70,13 +70,12 @@ class AuthenticationProviderService implements WebRequestAware {
                 providerType         : AuthenticationProviderType.LDAP,
                 sequence             : 3,
                 enabled              : false,
-                searchFilter         : '(sAMAccountName={0})',
+                server               : 'ldap://ldap.forumsys.com:389',
+                managerDn            : 'cn=read-only-admin,dc=example,dc=com',
+                managerPassword      : 'password',
+                searchBase           : 'dc=example,dc=com',
+                searchFilter         : '(uid={0})',
                 searchSubtree        : true,
-                retrieveGroupRoles   : true,
-                groupSearchFilter    : '(member={0})',
-                groupRoleAttribute   : 'cn',
-                retrieveDatabaseRoles: true,
-                defaultRole          : 'ROLE_USER',
             ],
             [
                 providerType         : AuthenticationProviderType.IBM,
@@ -84,11 +83,9 @@ class AuthenticationProviderService implements WebRequestAware {
                 ibmSystemName        : 'https://pub400.com/',
                 enabled              : false,
                 ibmUseSsl            : true,
-                retrieveDatabaseRoles: true,
-                defaultRole          : 'ROLE_USER',
             ],
             [
-                providerType              : AuthenticationProviderType.GOOGLE,
+                providerType              : AuthenticationProviderType.OIDC_GOOGLE,
                 sequence                  : 5,
                 enabled                   : false,
                 discoveryUri              : 'https://accounts.google.com/.well-known/openid-configuration',
@@ -96,7 +93,7 @@ class AuthenticationProviderService implements WebRequestAware {
                 scopes                    : 'openid email profile',
             ],
             [
-                providerType              : AuthenticationProviderType.MS_ENTRA,
+                providerType              : AuthenticationProviderType.OIDC_MS_ENTRA,
                 sequence                  : 6,
                 enabled                   : false,
                 discoveryUri              : 'https://login.microsoftonline.com/common/v2.0/.well-known/openid-configuration',
@@ -104,14 +101,15 @@ class AuthenticationProviderService implements WebRequestAware {
                 scopes                    : 'openid email profile',
             ],
             [
-                providerType              : AuthenticationProviderType.SAP_IAS,
+                providerType              : AuthenticationProviderType.OIDC_SAP_IAS,
                 sequence                  : 7,
                 enabled                   : false,
+                discoveryUri              : 'https://your-tenant.accounts.ondemand.com/.well-known/openid-configuration',
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_BASIC,
                 scopes                    : 'openid email profile',
             ],
             [
-                providerType              : AuthenticationProviderType.OIDC,
+                providerType              : AuthenticationProviderType.OIDC_GENERIC,
                 sequence                  : 8,
                 enabled                   : false,
                 clientAuthenticationMethod: OidcAuthenticationMethod.CLIENT_SECRET_BASIC,
@@ -134,6 +132,21 @@ class AuthenticationProviderService implements WebRequestAware {
 
             } else {
                 provider.sequence = values.sequence as Integer
+                if (provider.providerType == AuthenticationProviderType.LDAP) {
+                    String defaultServer = values.server as String
+                    if (!provider.server?.trim() || provider.server == defaultServer) {
+                        if (!provider.server?.trim()) provider.server = defaultServer
+                        if (!provider.managerDn?.trim()) provider.managerDn = values.managerDn as String
+                        if (!provider.managerPassword?.trim()) provider.managerPassword = values.managerPassword as String
+                        if (!provider.searchBase?.trim()) provider.searchBase = values.searchBase as String
+                        if ((!provider.searchFilter?.trim() || provider.searchFilter == '(sAMAccountName={0})') && values.searchFilter) {
+                            provider.searchFilter = values.searchFilter as String
+                        }
+                        if (provider.searchSubtree == null) {
+                            provider.searchSubtree = values.searchSubtree as Boolean
+                        }
+                    }
+                }
                 if (!provider.ibmSystemName && values.ibmSystemName) {
                     provider.ibmSystemName = values.ibmSystemName as String
                 }
@@ -142,6 +155,9 @@ class AuthenticationProviderService implements WebRequestAware {
                 }
                 if (!provider.clientAuthenticationMethod && values.clientAuthenticationMethod) {
                     provider.clientAuthenticationMethod = values.clientAuthenticationMethod as OidcAuthenticationMethod
+                }
+                if (!provider.scopes?.trim() && values.scopes) {
+                    provider.scopes = values.scopes as String
                 }
                 if (provider.sessionDuration == null && values.sessionDuration != null) {
                     provider.sessionDuration = values.sessionDuration as Integer

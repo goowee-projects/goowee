@@ -35,7 +35,6 @@ class IbmAuthenticationProviderSpec extends Specification {
     AuthenticationUserProvisioningService provisioning = Mock()
     TAuthenticationProvider configuration = new TAuthenticationProvider(
         enabled: true, ibmSystemName: 'ibmi.example.org', ibmUseSsl: true,
-        retrieveDatabaseRoles: true, defaultRole: 'operator',
     )
     IbmAuthenticationProvider provider = new IbmAuthenticationProvider() {
         @Override
@@ -56,10 +55,9 @@ class IbmAuthenticationProviderSpec extends Specification {
         configurations.getByProviderTypeForCurrentTenant(AuthenticationProviderType.IBM) >> configuration
     }
 
-    void 'authenticates and provisions the normalized profile with configured roles'() {
+    void 'authenticates and provisions the normalized profile with application roles'() {
         given:
         def details = User.withUsername('ALICE').password('').roles('USER').build()
-        configuration.retrieveDatabaseRoles = databaseRoles
 
         when:
         def result = provider.authenticate(new UsernamePasswordAuthenticationToken(' alice ', 'secret'))
@@ -75,12 +73,7 @@ class IbmAuthenticationProviderSpec extends Specification {
         1 * provisioning.ensureIbmUser('ALICE', [email: null]) >> details
         result.authenticated
         result.principal.is(details)
-        result.authorities*.authority == expectedRoles
-
-        where:
-        databaseRoles | expectedRoles
-        true          | ['ROLE_USER', 'ROLE_OPERATOR']
-        false         | ['ROLE_OPERATOR']
+        result.authorities*.authority == ['ROLE_USER']
     }
 
     void 'retrieves SMTP email for the authenticated IBM profile'() {
@@ -215,10 +208,7 @@ class IbmAuthenticationProviderSpec extends Specification {
         thrown(AuthenticationServiceException)
     }
 
-    void 'rejects disabled local accounts even without database roles'() {
-        given:
-        configuration.retrieveDatabaseRoles = false
-
+    void 'rejects disabled local accounts'() {
         when:
         provider.authenticate(new UsernamePasswordAuthenticationToken('alice', 'secret'))
 

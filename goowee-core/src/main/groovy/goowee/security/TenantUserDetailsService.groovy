@@ -27,6 +27,7 @@ import jakarta.inject.Inject
 import org.springframework.security.core.GrantedAuthority
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.core.userdetails.UsernameNotFoundException
+import org.springframework.transaction.annotation.Propagation
 
 /**
  * Loads the local user identified by the request tenant and username.
@@ -39,7 +40,7 @@ class TenantUserDetailsService extends GormUserDetailsService implements WebRequ
 
     @Override
     @CompileDynamic
-    @Transactional(readOnly = true, noRollbackFor = [IllegalArgumentException, UsernameNotFoundException])
+    @Transactional(readOnly = true, propagation = Propagation.REQUIRES_NEW, noRollbackFor = [IllegalArgumentException, UsernameNotFoundException])
     UserDetails loadUserByUsername(String username, boolean loadRoles) throws UsernameNotFoundException {
         TTenant tenant = SecurityService.USERNAME_SUPERADMIN.equalsIgnoreCase(username)
             ? tenantService.getByTenantId(TenantService.defaultTenantId)

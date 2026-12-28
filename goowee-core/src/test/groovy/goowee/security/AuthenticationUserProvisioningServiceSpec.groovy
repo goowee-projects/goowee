@@ -144,7 +144,7 @@ class AuthenticationUserProvisioningServiceSpec extends Specification implements
 
         when:
         TAuthenticationProvider provider = new TAuthenticationProvider(
-            providerType: AuthenticationProviderType.GOOGLE,
+            providerType: AuthenticationProviderType.OIDC_GOOGLE,
         )
         service.ensureOidcUser(
             provider,
@@ -164,7 +164,7 @@ class AuthenticationUserProvisioningServiceSpec extends Specification implements
         TTenant tenant = user.tenant
         TAuthenticationProvider provider = new TAuthenticationProvider(
             tenant: tenant,
-            providerType: AuthenticationProviderType.GOOGLE,
+            providerType: AuthenticationProviderType.OIDC_GOOGLE,
             sequence: 1,
             enabled: true,
         ).save(failOnError: true)

@@ -44,12 +44,6 @@ class TAuthenticationProvider implements GormEntity, Serializable {
     String searchBase
     String searchFilter
     Boolean searchSubtree
-    Boolean retrieveGroupRoles
-    String groupSearchBase
-    String groupSearchFilter
-    String groupRoleAttribute
-    Boolean retrieveDatabaseRoles
-    String defaultRole
 
     // IBM i
     String ibmSystemName

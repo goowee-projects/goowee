@@ -21,9 +21,6 @@ import org.springframework.security.authentication.AuthenticationProvider
 import org.springframework.security.authentication.BadCredentialsException
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken
 import org.springframework.security.core.Authentication
-import org.springframework.security.core.GrantedAuthority
-import org.springframework.security.core.authority.SimpleGrantedAuthority
-import org.springframework.security.core.userdetails.User
 import org.springframework.security.core.userdetails.UserDetails
 import org.springframework.security.authentication.AuthenticationServiceException
 import org.springframework.security.authentication.AccountExpiredException
@@ -82,17 +79,13 @@ class LdapAuthenticationProvider implements AuthenticationProvider {
                 throw new BadCredentialsException('Invalid credentials')
             }
 
-            UserDetails provisionedDetails = loadUserDetails(username, firstname, lastname, email, telephone, note)
-            UserDetails details = provider.retrieveDatabaseRoles
-                ? provisionedDetails
-                : new User(username, '', true, true, true, true, [] as Collection<GrantedAuthority>)
+            UserDetails details = loadUserDetails(username, firstname, lastname, email, telephone, note)
             if (!details.enabled) throw new DisabledException('User is disabled')
             if (!details.accountNonLocked) throw new LockedException('User account is locked')
             if (!details.accountNonExpired) throw new AccountExpiredException('User account has expired')
             if (!details.credentialsNonExpired) throw new CredentialsExpiredException('User credentials have expired')
 
-            Collection<GrantedAuthority> authorities = resolveAuthorities(directoryContext, provider, userDn, details)
-            return new UsernamePasswordAuthenticationToken(details, password, authorities)
+            return new UsernamePasswordAuthenticationToken(details, password, details.authorities)
         } catch (BadCredentialsException | AuthenticationServiceException e) {
             throw e
         } catch (NamingException e) {
@@ -182,44 +175,6 @@ class LdapAuthenticationProvider implements AuthenticationProvider {
             if (value) return value
         }
         return null
-    }
-
-    private Collection<GrantedAuthority> resolveAuthorities(DirContext context, TAuthenticationProvider provider, String userDn, UserDetails details) {
-        Set<GrantedAuthority> authorities = new LinkedHashSet<>()
-        if (provider.retrieveDatabaseRoles) authorities.addAll(details.authorities)
-        if (provider.retrieveGroupRoles && provider.groupSearchBase && provider.groupSearchFilter && provider.groupRoleAttribute) {
-            SearchControls controls = new SearchControls()
-            controls.searchScope = SearchControls.SUBTREE_SCOPE
-            controls.returningAttributes = [provider.groupRoleAttribute] as String[]
-            NamingEnumeration<SearchResult> results = context.search(
-                provider.groupSearchBase,
-                normalizeFilter(provider.groupSearchFilter).replace('{0}', escapeFilter(userDn)),
-                controls,
-            )
-            try {
-                while (results.hasMore()) {
-                    Attributes attributes = results.next().attributes
-                    Attribute roles = attributes?.get(provider.groupRoleAttribute)
-                    if (roles == null) continue
-                    NamingEnumeration<?> values = roles.all
-                    try {
-                        while (values.hasMore()) authorities.add(toAuthority(values.next().toString()))
-                    } finally {
-                        values.close()
-                    }
-                }
-            } finally {
-                results.close()
-            }
-        }
-        if (provider.defaultRole) authorities.add(toAuthority(provider.defaultRole))
-        return authorities
-    }
-
-    private GrantedAuthority toAuthority(String role) {
-        String normalizedRole = role.trim().replace(' ', '_').toUpperCase(Locale.ROOT)
-        if (!normalizedRole.startsWith('ROLE_')) normalizedRole = 'ROLE_' + normalizedRole
-        return new SimpleGrantedAuthority(normalizedRole)
     }
 
     private String escapeFilter(String value) {

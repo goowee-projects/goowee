@@ -372,35 +372,44 @@ To create a tenant, sign in as `super` and select `Application Management -> Ten
 
 Authentication Providers control which sign-in methods are available to each tenant, such as local username and password, LDAP, or OpenID Connect. Administrators can enable providers and configure their connection details. Providers use a default order.
 
-[cols="1,2",options="header"]
+[cols="1,1,2",options="header"]
 |===
-|Provider |Description
+|Provider |Tag |Description
 
-|Local access (`LOCAL`)
+|Local access
+|`LOCAL`
 |Authenticates users with a Goowee username and password.
 
-|Badge/Token access (`PHYSICAL`)
+|Badge/Token access
+|`PHYSICAL`
 |Supports sign-in through a physical badge or token.
 
-|LDAP / Microsoft Active Directory (`LDAP`)
+|LDAP
+|`LDAP`
 |Authenticates users against an LDAP directory, including Microsoft Active Directory.
 
-|IBM i (`IBM`)
+|IBM i
+|`IBM`
 |Authenticates users against IBM i (AS/400, iSeries, System i).
 
-|Google Cloud Identity (`GOOGLE`)
+|Google Cloud Identity
+|`OIDC_GOOGLE`
 |OpenID Connect sign-in with Google.
 
-|Microsoft Entra ID (`MS_ENTRA`)
+|Microsoft Entra ID
+|`OIDC_MS_ENTRA`
 |OpenID Connect sign-in with Microsoft Entra ID.
 
-|SAP Identity Authentication Service (`SAP_IAS`)
+|SAP Identity Authentication Service
+|`OIDC_SAP_IAS`
 |OpenID Connect sign-in with SAP IAS.
 
-|OpenID Connect (`OIDC`)
+|OpenID Connect
+|`OIDC_GENERIC`
 |OpenID Connect sign-in with another compatible identity provider.
 
-|Remember Me (`REMEMBERME`)
+|Remember Me
+|`REMEMBERME`
 |Keeps a user signed in for the configured duration; it complements a sign-in provider.
 |===
 
@@ -414,15 +423,35 @@ When an OpenID Connect provider is enabled, its sign-in button appears on the lo
 
 ==== Multiple Authentication Systems
 
-You can enable multiple authentication providers for a tenant. Goowee uses the user's normalized email address to find and reuse the corresponding local account across providers. LDAP email is read from the first available `mail`, `email`, or `userPrincipalName` attribute. For IBM i, Goowee reads the SMTP user ID and SMTP domain from the user's IBM i directory profile; configure these fields on each IBM i user profile, not on the SMTP server. For OpenID Connect, the provider must return an `email` claim; the default requested scopes include `email`.
+You can enable multiple authentication providers for a tenant. Goowee uses the user's normalized email address to find and reuse the corresponding local account across providers. The table shows where each provider gets this email and what happens when it is unavailable.
 
-If an LDAP or IBM i profile has no email, Goowee falls back to its external user ID and creates or reuses a local account under that identifier, so it cannot match that identity to another provider by email. OpenID Connect requires an email claim and sign-in fails if the claim is missing.
+[cols="1,3,3",options="header"]
+|===
+|Provider |Email source |Behaviour
+
+|LDAP
+|First available `mail`, `email`, or `userPrincipalName` attribute on the directory user.
+a|* If no local user matches the normalized email, Goowee creates a new local user with that email as the username.
+* If email is missing, Goowee uses the LDAP UID as the username, so it cannot match the account to another provider by email.
+
+|IBM i (AS/400)
+|SMTP user ID and SMTP domain on the IBM i user profile. Configure these fields on each profile, not on the SMTP server.
+a|* If no local user matches the normalized email, Goowee creates a new local user with that email as the username.
+* If email is missing, Goowee uses the uppercased IBM i user ID as the username, so it cannot match the account to another provider by email.
+
+|OpenID Connect
+|The provider's `email` claim. The default requested scopes include `email`.
+a|* If no local user matches the email, Goowee creates a new local user with that email as the username.
+* If the email claim is missing, sign-in fails.
+|===
 
 image::images/basisc-authentication-providers.png[Authentication]
 
 === Authorization
 
 Users sign in to a Goowee application with a username and password. A tenant admin manages users and groups under `Tenant Management -> Users` and `Tenant Management -> Groups`.
+
+Each newly provisioned user is assigned to the built-in `USERS` group, which grants the baseline `ROLE_USER`. Configure the user's default group and group memberships in Goowee, and define application permissions on Goowee groups. Authentication providers establish the user's identity; Goowee does not import authorization roles from LDAP groups or IBM i.
 
 ==== Users
 image::images/basisc-users.png[Users]

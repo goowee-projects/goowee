@@ -404,6 +404,20 @@ Authentication Providers control which sign-in methods are available to each ten
 |Keeps a user signed in for the configured duration; it complements a sign-in provider.
 |===
 
+==== LDAP & IBM i (AS/400)
+
+LDAP and IBM i use the standard username/password sign-in form. Goowee sends the submitted credentials to the configured directory or IBM i system for validation and does not save the user's password in its local account. After successful external authentication, Goowee creates a tenant-local user when no matching account exists. This local account stores application settings and profile data returned by the authentication provider.
+
+==== OpenID Connect
+
+When an OpenID Connect provider is enabled, its sign-in button appears on the login screen. Click that button to sign in with the provider. Goowee redirects the browser to the provider's external authentication page and, after successful authentication, the provider redirects the user back to the application to complete sign-in.
+
+==== Multiple Authentication Systems
+
+You can enable multiple authentication providers for a tenant. Goowee uses the user's normalized email address to find and reuse the corresponding local account across providers. LDAP email is read from the first available `mail`, `email`, or `userPrincipalName` attribute. For IBM i, Goowee reads the SMTP user ID and SMTP domain from the user's IBM i directory profile; configure these fields on each IBM i user profile, not on the SMTP server. For OpenID Connect, the provider must return an `email` claim; the default requested scopes include `email`.
+
+If an LDAP or IBM i profile has no email, Goowee falls back to its external user ID and creates or reuses a local account under that identifier, so it cannot match that identity to another provider by email. OpenID Connect requires an email claim and sign-in fails if the claim is missing.
+
 image::images/basisc-authentication-providers.png[Authentication]
 
 === Authorization

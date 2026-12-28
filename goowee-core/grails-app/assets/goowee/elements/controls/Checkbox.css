@@ -5,19 +5,19 @@
     cursor: pointer;
 }
 
+.control-checkbox-simple input.form-check-input[type="checkbox"],
+.control-checkbox .form-switch .form-check-input {
+    border-radius: 2rem;
+    height: 1.3rem;
+}
+
 .control-checkbox-simple input.form-check-input[type="checkbox"] {
     -webkit-appearance: none;
     appearance: none;
-    border-radius: 2rem;
     background-color: rgb(var(--elements-main-bg));
     border: .15rem solid rgb(var(--elements-secondary-bg));
     padding: 0;
     width: 1.3rem;
-    height: 1.3rem;
-}
-
-.control-checkbox-simple .form-check-input:focus {
-    border-radius: 2rem;
 }
 
 .input-group:has(> .control-checkbox-simple .form-check-input:focus):not(.field-highlight, .error-highlight) {
@@ -48,6 +48,7 @@
     text-overflow: ellipsis;
 }
 
+.control-checkbox-simple .form-check-input:focus,
 .control-checkbox .form-switch .form-check-input:hover,
 .control-checkbox .form-switch .form-check-input:focus,
 .control-checkbox .form-switch .form-check-input:active {
@@ -64,14 +65,12 @@
 }
 
 .control-checkbox .form-switch .form-check-input {
-    height: 1.3rem;
     width: 2.6rem;
     margin-top: 0;
     margin-right: .4rem;
     outline: 0;
     box-shadow: none;
     border: none;
-    border-radius: 2rem;
 }
 
 .help .control-checkbox.input-group-text {
@@ -87,10 +86,6 @@
     border-radius: 2rem;
 }
 
-.control-checkbox .form-switch .form-check-input:checked {
-    border: none;
-}
-
 /* COLORS
 */
 .control-checkbox .form-switch .form-check-input:focus,
@@ -104,6 +99,7 @@
     background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba(132,132,132,1)'/></svg>");
 }
 .control-checkbox .form-switch .form-check-input:checked {
+    border: none;
     background-color: rgba(var(--elements-primary-bg), 1);
     background-image: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='-4 -4 8 8'%3e%3ccircle r='3' fill='rgba(255,255,255,1)'/></svg>");
 }

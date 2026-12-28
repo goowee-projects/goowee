@@ -28,7 +28,7 @@
     display: none;
 }
 
-.component-form-field:has(.help-message.collapsing, .help-message.collapse.show) .control-textarea textarea {
-    border-bottom-left-radius: 0 !important;
-    border-bottom-right-radius: 0 !important;
+.component-form-field:has(> .control-focus-group > .component-help) .control-textarea textarea {
+    border-bottom-left-radius: var(--form-field-help-bottom-left-radius) !important;
+    border-bottom-right-radius: var(--form-field-help-bottom-right-radius) !important;
 }

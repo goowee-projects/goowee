@@ -21,27 +21,31 @@
     min-width: 0;
 }
 
-.control-progress-bar.indefinite .progress-bar, .control-progress-bar.indefinite .progress-label {
+.input-group:has(> .control-progress-bar[disabled]):focus-within {
+    box-shadow: none !important;
+}
+
+.control-progress-bar.indefinite .progress-bar,
+.control-progress-bar.indefinite .progress-label,
+.control-progress-bar.definite .progress-line,
+.control-progress-bar.definite .progress-subline {
     display: none;
 }
 
-.control-progress-bar.definite .progress-line, .control-progress-bar.definite .progress-subline {
-    display: none;
+.control-progress-bar .progress-line,
+.control-progress-bar .progress-subline {
+    position: absolute;
+    height: var(--bs-progress-height);
+    top: 0;
 }
 
 .control-progress-bar .progress-line {
-    position: absolute;
     background: none;
     width: 150%;
-    height: var(--bs-progress-height);
-    top: 0;
 }
 
 .control-progress-bar .progress-subline {
-    position: absolute;
     background-color: rgb(var(--elements-primary-bg));
-    height: var(--bs-progress-height);
-    top: 0;
 }
 
 .control-progress-bar .progress-inc {

@@ -65,7 +65,7 @@
     box-shadow: 0 0 0 .125rem rgb(var(--elements-primary-bg-shaded));
 }
 
-.input-group:has(> .control-upload:not([disabled])):focus-within {
+.input-group:has(> .control-upload:not([disabled])):not(:has(.filepond--root[data-disabled])):focus-within {
     box-shadow: var(--elements-focus-ring);
 }
 
@@ -86,7 +86,22 @@
     box-shadow: none !important;
 }
 
-.component-form-field:has(.help-message.collapsing, .help-message.collapse.show) .control-upload .filepond--panel-root {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+.input-group:has(> .control-upload .filepond--root[data-disabled]):focus-within {
+    box-shadow: none !important;
+}
+
+.component-form-field:has(> .control-focus-group > .component-help) .control-upload .filepond--panel-root {
+    border-bottom-left-radius: var(--form-field-help-bottom-left-radius);
+    border-bottom-right-radius: var(--form-field-help-bottom-right-radius);
+}
+
+.control-focus-group:has(.filepond--root[data-disabled]) {
+    --form-field-help-background: rgba(var(--elements-main-bg), .4);
+}
+
+.control-focus-group:has(.filepond--root[data-disabled]) > .component-help,
+.control-focus-group:has(.filepond--root[data-disabled]) > .component-help:hover,
+.control-focus-group:has(.filepond--root[data-disabled]) > .component-help:focus,
+.control-focus-group:has(.filepond--root[data-disabled]) > .component-help:active {
+    background-color: var(--form-field-help-background) !important;
 }

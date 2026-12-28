@@ -451,9 +451,15 @@
     border-top-right-radius: 0;
 }
 
-.component-form-field:has(.help-message.collapsing, .help-message.collapse.show) .control-select .vscomp-toggle-button {
-    border-bottom-left-radius: 0;
-    border-bottom-right-radius: 0;
+.component-form-field:has(> .control-focus-group > .component-help) .control-select .vscomp-toggle-button {
+    border-bottom-left-radius: var(--form-field-help-bottom-left-radius);
+    border-bottom-right-radius: var(--form-field-help-bottom-right-radius);
+}
+
+.component-form-field:has(> .control-focus-group > .component-help) .input-group:has(> .control-select .vscomp-wrapper.focused) {
+    border-top-right-radius: 0 !important;
+    border-bottom-left-radius: var(--form-field-help-bottom-left-radius) !important;
+    border-bottom-right-radius: var(--form-field-help-bottom-right-radius) !important;
 }
 
 .input-group:has(> .control-select) > .component-link:has(+ .component-help) {

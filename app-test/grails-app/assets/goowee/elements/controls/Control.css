@@ -45,6 +45,8 @@
 .input-group-text {
     border: none;
     font-weight: bold;
+    background-color: rgb(var(--elements-main-bg));
+    color: rgba(var(--elements-main-text), .7);
 }
 
 .input-group input ~ a:not(:last-child),
@@ -106,11 +108,6 @@
 .input-group:has([disabled]) > a,
 .input-group:has([disabled]) > button {
     color: rgba(var(--elements-main-text), .7) !important;
-}
-
-.input-group-text {
-    background-color: rgb(var(--elements-main-bg));
-    color: rgba(var(--elements-main-text), .7);
 }
 
 .input-group:has([disabled]) .input-group-text {

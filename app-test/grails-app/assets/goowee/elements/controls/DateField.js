@@ -20,7 +20,7 @@ class DateField extends DateTimeField {
                 },
             },
             localization: {
-                locale: _21_.user.language,
+                locale: DateTimeField.locale,
                 format: dateFormat,
                 startOfTheWeek: startOfTheWeek,
             },

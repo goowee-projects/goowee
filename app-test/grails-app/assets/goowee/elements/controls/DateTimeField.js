@@ -4,6 +4,10 @@ class DateTimeField extends Control {
         return Type.DATETIME;
     }
 
+    static get locale() {
+        return _21_.user.language.replaceAll('_', '-');
+    }
+
     static initialize($element, $root) {
         let properties = Component.getProperties($element);
         let dateFormat = _21_.user.invertedMonth ? 'MM/dd/yyyy' : 'dd/MM/yyyy';
@@ -19,7 +23,7 @@ class DateTimeField extends Control {
                 theme: 'light',
             },
             localization: {
-                locale: _21_.user.language,
+                locale: DateTimeField.locale,
                 format: dateFormat + ' ' + timeFormat,
                 hourCycle: hourCycle,
                 startOfTheWeek: startOfTheWeek,

@@ -21,6 +21,7 @@ class MonthField extends DateTimeField {
                 },
             },
             localization: {
+                locale: DateTimeField.locale,
                 format: dateFormat,
                 startOfTheWeek: startOfTheWeek,
             },

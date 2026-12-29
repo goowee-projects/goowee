@@ -23,7 +23,7 @@ class TimeField extends DateTimeField {
                 },
             },
             localization: {
-                locale: _21_.user.language,
+                locale: DateTimeField.locale,
                 format: timeFormat,
                 hourCycle: hourCycle,
             }

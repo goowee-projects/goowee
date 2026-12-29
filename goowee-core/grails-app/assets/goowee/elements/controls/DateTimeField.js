@@ -1,5 +1,9 @@
 class DateTimeField extends Control {
 
+    static get locale() {
+        return _21_.user.language.replaceAll('_', '-');
+    }
+
     static get valueType() {
         return Type.DATETIME;
     }
@@ -19,7 +23,7 @@ class DateTimeField extends Control {
                 theme: 'light',
             },
             localization: {
-                locale: _21_.user.language,
+                locale: DateTimeField.locale,
                 format: dateFormat + ' ' + timeFormat,
                 hourCycle: hourCycle,
                 startOfTheWeek: startOfTheWeek,

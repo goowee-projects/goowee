@@ -192,8 +192,7 @@ Call these methods directly on the transition instance, usually named `t` in a c
 
 |[.api-method]#infoMessage(msg, onClick = null)# +
 [.api-method]#infoMessage(msg, msgArgs, onClick = null)#
-|Displays an informational message, optionally with interpolation arguments. The `onClick` `InvocationDefinition` runs when the user clicks the message. For example:
-+
+a|Displays an informational message, optionally with interpolation arguments. The `onClick` `InvocationDefinition` runs when the user clicks the message. For example:
 [source,groovy]
 ----
 import goowee.elements.core.InvocationDefinition
@@ -213,8 +212,7 @@ t.infoMessage('You will be redirected to "CRUD View"', onClick)
 
 |[.api-method]#confirmMessage(msg, onClickConfirm)# +
 [.api-method]#confirmMessage(msg, msgArgs, onClickConfirm)#
-|Displays a confirmation message with an optional interpolation argument list. The `onClickConfirm` `InvocationDefinition` runs after the user confirms. For example:
-+
+a|Displays a confirmation message with an optional interpolation argument list. The `onClickConfirm` `InvocationDefinition` runs after the user confirms. For example:
 [source,groovy]
 ----
 import goowee.elements.core.InvocationDefinition

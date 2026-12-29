@@ -33,6 +33,9 @@ Use this skill when the task involves:
 ## Run the application
 - [ ] After creating the application follow the `run` reference.
 
+## Tenant and application properties
+- [ ] Whenever code calls a setter on `TenantPropertyService` or `ApplicationPropertyService`, add a description for the property to every supported `goowee-core` i18n bundle. Use `tenant.property.<PROPERTY_NAME>` for tenant properties and `application.property.<PROPERTY_NAME>` for application properties. Follow the `i18n` reference.
+
 ## Features
 - [ ] Follow the `features` reference.
 - [ ] IMPORTANT: Verify with the Compliance Checklist and correct if needed

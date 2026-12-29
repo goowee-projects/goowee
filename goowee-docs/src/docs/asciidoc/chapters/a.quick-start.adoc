@@ -491,15 +491,17 @@ image::images/basics-tenant-properties.png[Tenant Properties]
 
 The tenant administration interfaces and the printing plugin are translated into the following officially supported languages. Translating an application's own interface is the responsibility of its developers, who provide the corresponding `messages*.properties` files.
 
-[cols="1,1,1,1,1"]
+[options="header",cols="1,1,1"]
 |===
-|image:images/flags/gb.svg[English,20,20]pass:[&nbsp;]English |image:images/flags/hi.svg[Hindi,20,20]pass:[&nbsp;]Hindi |image:images/flags/it.svg[Italian,20,20]pass:[&nbsp;]Italian |image:images/flags/jp.svg[Japanese,20,20]pass:[&nbsp;]Japanese |image:images/flags/ko.svg[Korean,20,20]pass:[&nbsp;]Korean
-|image:images/flags/br.svg[Portuguese Brazil,20,20]pass:[&nbsp;]Portuguese (Brazil) |image:images/flags/pt.svg[Portuguese Portugal,20,20]pass:[&nbsp;]Portuguese (Portugal) |image:images/flags/ru.svg[Russian,20,20]pass:[&nbsp;]Russian |image:images/flags/cn.svg[Simplified Chinese,20,20]pass:[&nbsp;]Simplified Chinese |
+3+^.^|Supported Languages
+|[.nowrap]#image:images/flags/gb.svg[English,20,20]pass:[&nbsp;]English# |[.nowrap]#image:images/flags/hi.svg[Hindi,20,20]pass:[&nbsp;]Hindi# |[.nowrap]#image:images/flags/it.svg[Italian,20,20]pass:[&nbsp;]Italian#
+|[.nowrap]#image:images/flags/jp.svg[Japanese,20,20]pass:[&nbsp;]Japanese# |[.nowrap]#image:images/flags/ko.svg[Korean,20,20]pass:[&nbsp;]Korean# |[.nowrap]#image:images/flags/br.svg[Brazilian Portuguese,20,20]pass:[&nbsp;]Brazilian Portuguese#
+|[.nowrap]#image:images/flags/pt.svg[Portuguese,20,20]pass:[&nbsp;]Portuguese# |[.nowrap]#image:images/flags/ru.svg[Russian,20,20]pass:[&nbsp;]Russian# |[.nowrap]#image:images/flags/cn.svg[Simplified Chinese,20,20]pass:[&nbsp;]Simplified Chinese#
 |===
 
 [NOTE]
 ====
-**Application Management** is available only in English. Goowee assumes application managers know English.
+Application Management is available only in English.
 ====
 
 ==== Application

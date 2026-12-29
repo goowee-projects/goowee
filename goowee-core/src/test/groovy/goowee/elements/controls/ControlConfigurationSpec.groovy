@@ -20,6 +20,7 @@ import goowee.elements.components.FormField
 import goowee.elements.core.PrettyPrinter
 import goowee.types.QuantityUnit
 import goowee.types.Type
+import grails.converters.JSON
 import grails.core.DefaultGrailsApplication
 import grails.util.GrailsWebMockUtil
 import grails.util.Holders
@@ -28,6 +29,7 @@ import org.springframework.context.support.GenericApplicationContext
 import org.springframework.context.support.StaticMessageSource
 import org.springframework.web.context.request.RequestContextHolder
 import org.grails.core.support.GrailsApplicationDiscoveryStrategy
+import org.grails.web.converters.marshaller.json.MapMarshaller
 import spock.lang.Specification
 
 import java.time.LocalDate
@@ -36,6 +38,10 @@ import java.time.LocalTime
 class ControlConfigurationSpec extends Specification {
 
     GenericApplicationContext applicationContext
+
+    def setupSpec() {
+        JSON.registerObjectMarshaller(new MapMarshaller())
+    }
 
     def setup() {
         def webRequest = GrailsWebMockUtil.bindMockWebRequest()

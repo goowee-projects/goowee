@@ -24,6 +24,10 @@ import spock.lang.Specification
 
 class GridSpec extends Specification {
 
+    def setupSpec() {
+        JSON.registerObjectMarshaller(new MapMarshaller())
+    }
+
     def setup() {
         GrailsWebMockUtil.bindMockWebRequest()
     }
@@ -66,14 +70,9 @@ class GridSpec extends Specification {
         given:
         Grid grid = new Grid(id: 'grid')
         GridColumn column = grid.addColumn(id: 'summary', skipFocus: true)
-        JSON.createNamedConfig('grid-spec', { config ->
-            config.registerObjectMarshaller(new MapMarshaller())
-        })
 
         when:
-        Map properties = JSON.use('grid-spec', {
-            new JsonSlurper().parseText(column.propertiesAsJSON)
-        }) as Map
+        Map properties = new JsonSlurper().parseText(column.propertiesAsJSON) as Map
 
         then:
         properties.skipFocus == true

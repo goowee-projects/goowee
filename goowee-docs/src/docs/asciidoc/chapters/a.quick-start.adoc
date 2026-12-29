@@ -489,26 +489,56 @@ image::images/basics-tenant-properties.png[Tenant Properties]
 
 === Languages
 
+The tenant administration interfaces and the printing plugin are translated into the following officially supported languages. Translating an application's own interface is the responsibility of its developers, who provide the corresponding `messages*.properties` files.
+
+[cols="1,1,1,1,1"]
+|===
+|image:images/flags/gb.svg[English,20,20]pass:[&nbsp;]English |image:images/flags/hi.svg[Hindi,20,20]pass:[&nbsp;]Hindi |image:images/flags/it.svg[Italian,20,20]pass:[&nbsp;]Italian |image:images/flags/jp.svg[Japanese,20,20]pass:[&nbsp;]Japanese |image:images/flags/ko.svg[Korean,20,20]pass:[&nbsp;]Korean
+|image:images/flags/br.svg[Portuguese Brazil,20,20]pass:[&nbsp;]Portuguese (Brazil) |image:images/flags/pt.svg[Portuguese Portugal,20,20]pass:[&nbsp;]Portuguese (Portugal) |image:images/flags/ru.svg[Russian,20,20]pass:[&nbsp;]Russian |image:images/flags/cn.svg[Simplified Chinese,20,20]pass:[&nbsp;]Simplified Chinese |
+|===
+
+[NOTE]
+====
+**Application Management** is available only in English. Goowee assumes application managers know English.
+====
+
+==== Application
+
 Goowee discovers application languages from `messages.properties` and `messages_<language>.properties` files on the classpath. Place them in `grails-app/i18n/`. For example, `messages.properties` provides English (`en`), while `messages_it.properties` and `messages_ja.properties` provide Italian and Japanese. Add a message file for each language the application supports.
 
 The global application property `LANGUAGE_AVAILABLE` is refreshed from these files at application startup, so do not edit it manually. `LANGUAGE_DEFAULT` supplies the default language when a tenant's language settings are first initialized; it defaults to `en`.
 
+[cols="2,4,6"]
+|===
+|Property |Example value |Description
+
+|`LANGUAGE_AVAILABLE`
+|`de, en, es, fr, hi, it, ja, ko, pt_BR, pt_PT, ru, zh_CN`
+|Languages detected from the application's `messages*.properties` files.
+
+|`LANGUAGE_DEFAULT`
+|`it`
+|Default language copied to a tenant when its language settings are first initialized.
+|===
+
+==== Tenant
+
 Language settings for an individual tenant are stored as **Application Properties**, with the tenant ID uppercased in the property name. For a tenant whose ID is `test`, configure these properties under _Application Management -> Application Properties_:
 
-[cols="2,4"]
+[cols="2,2,6"]
 |===
-|Property |Example value
+|Property |Example value |Description
 
 |`TEST_TENANT_LANGUAGE_AVAILABLE`
 |`en,it,ja`
+|Lists the languages offered to this tenant.
 
 |`TEST_TENANT_LANGUAGE_DEFAULT`
 |`it`
+|Selects the tenant's default language. It should also appear in the available-language list and have a matching message file.
 |===
 
-`<TENANT_ID>_TENANT_LANGUAGE_AVAILABLE` lists the languages offered to that tenant. `<TENANT_ID>_TENANT_LANGUAGE_DEFAULT` selects its default, which should also appear in its available-language list and have a matching message file.
-
-When a tenant is initialized, Goowee copies `LANGUAGE_AVAILABLE` and `LANGUAGE_DEFAULT` into its prefixed properties if they have not been set. Existing values are preserved at later startups. If you add a language file and want to enable that language for an existing tenant, update that tenant's `*_TENANT_LANGUAGE_AVAILABLE` property yourself. Sign out and back in to refresh the language menu for an active session.
+When a tenant is initialized, Goowee copies `LANGUAGE_AVAILABLE` and `LANGUAGE_DEFAULT` into its prefixed properties if they have not been set. Existing values are preserved at later startups. If you add a language file and want to enable that language for an existing tenant, update that tenant's `*_TENANT_LANGUAGE_AVAILABLE` property yourself. To restrict the languages offered to a tenant, remove the unwanted language codes from the same property. Sign out and back in to refresh the language menu for an active session.
 
 === Branding
 

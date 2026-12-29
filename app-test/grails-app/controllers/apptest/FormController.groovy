@@ -319,6 +319,11 @@ class FormController implements ElementsController {
                 cols: 6,
             )
             addField(
+                class: HiddenField,
+                id: 'percentageEnabled',
+                value: true,
+            )
+            addField(
                 class: ProgressBar,
                 id: 'progress',
                 value: 70,
@@ -340,10 +345,11 @@ class FormController implements ElementsController {
                 submit: 'progress',
                 loading: false,
             ).addAction(
-                action: 'togglePercentage',
+                action: 'onTogglePercentage',
                 id: 'percentage',
+                submit: 'percentageEnabled',
                 text: '%',
-                notification: '70',
+                badge: 'on',
                 hotkey: Hotkey.F1,
                 loading: false,
             )
@@ -357,7 +363,7 @@ class FormController implements ElementsController {
                 class: Button,
                 id: 'progressButton2',
                 text: 'Indefinite',
-                notification: 'X',
+                badge: 'X',
                 readonly: true,
                 cols: 3,
             )
@@ -838,7 +844,6 @@ class FormController implements ElementsController {
         BigDecimal newValue = (value - 10.0).max(0.0)
         def t = createTransition()
         t.setValue('progress', newValue)
-        t.set('percentage', 'notification', newValue.stripTrailingZeros().toPlainString())
         display transition: t
     }
 
@@ -847,13 +852,15 @@ class FormController implements ElementsController {
         BigDecimal newValue = (value + 10.0).min(140.0)
         def t = createTransition()
         t.setValue('progress', newValue)
-        t.set('percentage', 'notification', newValue.stripTrailingZeros().toPlainString())
         display transition: t
     }
 
-    def togglePercentage() {
+    def onTogglePercentage() {
+        Boolean percentageEnabled = !(params.percentageEnabled as Boolean)
         def t = createTransition()
-        t.call('progress', 'togglePercentage')
+        t.set('progress', 'percentage', percentageEnabled)
+        t.set('percentage', 'badge', percentageEnabled ? 'on' : null)
+        t.setValue('percentageEnabled', percentageEnabled)
         display transition: t
     }
 

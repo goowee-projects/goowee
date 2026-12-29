@@ -1,4 +1,4 @@
-.component-link span {
+.component-link span:not(.component-badge) {
     margin-right: var(--elements-spacing-y);
 }
 
@@ -10,7 +10,7 @@
     cursor: pointer;
 }
 
-.component-link:focus-visible:not(.component-button .component-link) > span:not(.component-notification),
+.component-link:focus-visible:not(.component-button .component-link) > span:not(.component-badge),
 .component-link:focus-visible:not(.component-button .component-link) > i {
     border-radius: var(--bs-border-radius-xs);
     background-color: rgba(var(--elements-primary-bg-shaded));

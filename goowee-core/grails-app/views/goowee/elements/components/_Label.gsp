@@ -8,7 +8,7 @@ When modifying this template, please update also:
  - The `_Link.gsp` template
 
 --%>
-<span class="component-label w-100 ${c.textAlign} ${c.textWrap} ${c.textStyle} ${c.tag ? 'tag' : ''} ${c.notification ? 'has-notification' : ''} ${c.userSelect ? 'user-select-text' : ''} ${c.html ? 'html' : ''} ${c.cssClass}"
+<span class="component-label w-100 ${c.textAlign} ${c.textWrap} ${c.textStyle} ${c.tag ? 'tag' : ''} ${c.badge ? 'has-badge' : ''} ${c.userSelect ? 'user-select-text' : ''} ${c.html ? 'html' : ''} ${c.cssClass}"
       data-21-component="${c.className}"
       data-21-id="${c.id}"
       data-21-properties="${c.propertiesAsJSON}"
@@ -24,5 +24,5 @@ When modifying this template, please update also:
     <g:if test="${c.url}"><a href="${c.url}" target="_blank"></g:if><span class="text ${c.verticalAlign}">${text}${c.tag && !c.icon && !text ? raw('&nbsp;') : ''}</span><g:if test="${c.url}"></a></g:if>
     <g:if test="${c.tooltip}"></span></g:if>
 </g:else>
-<g:if test="${c.notification}"><span class="component-label tag component-notification">${c.notification}</span></g:if>
+<g:if test="${c.badge}"><span class="badge rounded-pill position-absolute top-0 start-100 component-badge">${c.badge}</span></g:if>
 </span>

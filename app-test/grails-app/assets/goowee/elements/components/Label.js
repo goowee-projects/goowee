@@ -1,18 +1,18 @@
 class Label extends Component {
 
-    static setNotification($element, value) {
-        let $tag = $element.children('.component-notification');
+    static setBadge($element, value) {
+        let $badge = $element.children('.component-badge');
         if (value == null || value === '') {
-            $tag.remove();
-            $element.removeClass('has-notification');
+            $badge.remove();
+            $element.removeClass('has-badge');
             return;
         }
 
-        if (!$tag.length) {
-            $tag = $('<span class="component-label tag component-notification"></span>').appendTo($element);
+        if (!$badge.length) {
+            $badge = $('<span class="badge rounded-pill position-absolute top-0 start-100 component-badge"></span>').appendTo($element);
         }
-        $tag.text(value);
-        $element.addClass('has-notification');
+        $badge.text(value);
+        $element.addClass('has-badge');
     }
 
     static setText($element, value) {
@@ -31,9 +31,9 @@ class Label extends Component {
     }
 
     static setHtml($element, value) {
-        let $notification = $element.children('.component-notification').detach();
+        let $badge = $element.children('.component-badge').detach();
         $element.html(value);
-        $element.append($notification);
+        $element.append($badge);
     }
 }
 

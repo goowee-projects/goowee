@@ -1,4 +1,4 @@
-<a class="component-link ${c.textAlign} ${c.textWrap} ${c.textStyle} ${c.tag ? 'tag' : ''} ${c.notification ? 'has-notification' : ''} ${c.userSelect ? 'user-select-text' : ''} ${c.html ? 'html' : ''} ${c.cssClass}"
+<a class="component-link ${c.textAlign} ${c.textWrap} ${c.textStyle} ${c.tag ? 'tag' : ''} ${c.badge ? 'has-badge' : ''} ${c.userSelect ? 'user-select-text' : ''} ${c.html ? 'html' : ''} ${c.cssClass}"
    data-21-component="${c.className}"
    data-21-id="${c.id}"
    data-21-properties="${c.propertiesAsJSON}"
@@ -14,7 +14,7 @@
     <% text = c.text %>
     <g:if test="${c.image}"><i><asset:image src="${c.image}" class="image-icon ${c.imageClass}"/></i></g:if>
     <g:elseif test="${c.icon}"><render:icon icon="${c.icon}" /></g:elseif>
-    <g:if test="${c.text}"><span class="${c.textStyle}">${text}</span></g:if>
+    <g:if test="${c.text}"><span class="component-link-text ${c.textStyle}">${text}</span></g:if>
 </g:else>
-<g:if test="${c.notification}"><span class="component-label tag component-notification">${c.notification}</span></g:if>
+<g:if test="${c.badge}"><span class="badge rounded-pill position-absolute top-0 start-100 component-badge">${c.badge}</span></g:if>
 </a>

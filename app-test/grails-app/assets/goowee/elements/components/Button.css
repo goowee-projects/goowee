@@ -20,7 +20,7 @@ button,
     padding-right: .75rem;
 }
 
-.component-button:not(:has(i)) span {
+.component-button:not(:has(i)) span:not(.component-badge) {
     padding-left: var(--elements-spacing-y);
 }
 
@@ -28,7 +28,7 @@ button,
     min-width: 0;
 }
 
-.component-button .component-button-default-action:has(> span:not(.component-notification)) {
+.component-button .component-button-default-action:has(> span:not(.component-badge)) {
     min-width: 0;
     overflow: visible;
     display: flex;
@@ -41,14 +41,14 @@ button,
     column-gap: var(--elements-spacing-y);
 }
 
-.component-button .component-button-default-action > span:not(.component-notification) {
+.component-button .component-button-default-action > span:not(.component-badge) {
     min-width: 0;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-.component-button[disabled] .component-button-default-action:has(.component-notification) {
+.component-button[disabled] .component-button-default-action:has(.component-badge) {
     overflow: visible;
 }
 
@@ -105,7 +105,7 @@ button:is(:hover, :focus, :active) {
     outline: none;
 }
 
-.dropdown-menu .dropdown-item.component-link:focus-visible:not([disabled]) > span:not(.component-notification),
+.dropdown-menu .dropdown-item.component-link:focus-visible:not([disabled]) > span:not(.component-badge),
 .dropdown-menu .dropdown-item.component-link:focus-visible:not([disabled]) > i {
     background-color: transparent;
     box-shadow: none;

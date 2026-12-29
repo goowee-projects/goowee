@@ -89,8 +89,8 @@ class Label extends Component {
      */
     Boolean tag
 
-    /** Optional text displayed as a notification tag on this label. */
-    String notification
+    /** Optional text displayed in a badge on this label. */
+    String badge
 
     /** Formatting options used when pretty-printing {@code text} and {@code html}. */
     PrettyPrinterProperties prettyPrinterProperties
@@ -111,7 +111,7 @@ class Label extends Component {
      * {@code textStyle} ({@link TextStyle} or {@link List}),
      * {@code userSelect} ({@link Boolean}, default {@code false}),
      * {@code tag} ({@link Boolean}),
-     * {@code notification} ({@link String}),
+     * {@code badge} ({@link String}),
      * {@code renderTextPrefix} ({@link Boolean}, default {@code false}),
      * {@code renderBoolean} ({@link Boolean}, default {@code true}),
      * {@code highlightNegative} ({@link Boolean}, default {@code true}),
@@ -138,7 +138,7 @@ class Label extends Component {
 
         userSelect = args.userSelect == null ? false : args.userSelect
         tag = args.tag == null ? (html ? false : true) : args.tag
-        notification = args.notification as String
+        badge = args.badge as String
 
         prettyPrinterProperties = new PrettyPrinterProperties(args)
         prettyPrinterProperties.renderTextPrefix = args.renderTextPrefix == null ? false : args.renderTextPrefix
@@ -272,14 +272,14 @@ class Label extends Component {
     }
 
     /**
-     * Returns this label's client-side properties, including its optional notification text.
+     * Returns this label's client-side properties, including its optional badge text.
      *
      * @param properties additional properties to merge
      * @return a JSON representation of all component properties
      */
     @Override
     String getPropertiesAsJSON(Map properties = [:]) {
-        return super.getPropertiesAsJSON([notification: notification] + properties)
+        return super.getPropertiesAsJSON([badge: badge] + properties)
     }
 
 }

@@ -1598,7 +1598,7 @@ For example, use `t.set('component', 'property', value)`.
 |[.transition-property]#text# +
 [.transition-property]#icon# +
 [.transition-property]#html# +
-[.transition-property]#notification#
+[.transition-property]#badge#
 |Inherited from `Label`.
 
 |`readonly`
@@ -1707,10 +1707,10 @@ c.form.with {
 |`Boolean`
 |`true` without `html`; otherwise `false`
 |If set to `true`, renders the label as a tag. Defaults to `true` when `html` is not specified, otherwise `false`.
-|`notification`
+|`badge`
 |`String`
 |`null`
-|Optional text displayed in a notification tag on the label or link.
+|Optional text displayed in a Bootstrap badge on the label or link.
 |`renderBoolean`
 |`Boolean`
 |`true`
@@ -1739,8 +1739,8 @@ For example, use `t.set('component', 'property', value)`.
 |`html`
 |Sets raw HTML.
 
-|`notification`
-|Sets notification text.
+|`badge`
+|Sets badge text.
 
 |`readonly`
 |This method is a no-op for `Label`.

@@ -18,31 +18,17 @@
     border-radius: 100%;
 }
 
-.component-label.has-notification,
-.component-link.has-notification {
+.component-label.has-badge,
+.component-link.has-badge {
     position: relative;
 }
 
-.component-notification {
-    position: absolute;
-    right: 0;
-    top: 0;
-    transform: translate(15%, -25%);
-    z-index: 11;
-    display: inline-flex;
-    color: rgb(var(--elements-primary-text));
+.badge.component-badge {
+    --bs-badge-color: rgb(var(--elements-primary-text));
+    transform: translate(-70%, -30%);
     background-color: rgb(var(--elements-indicator-color));
-    font-size: .75em;
-    font-weight: 500;
-    line-height: 1;
-    white-space: nowrap;
+    border: 2px solid white;
     pointer-events: none;
-}
-
-.component-label.tag.component-notification {
-    height: auto;
-    padding: var(--elements-spacing-y) var(--elements-spacing-x);
-    border-radius: 50rem;
 }
 
 .component-label.tag {

@@ -76,7 +76,7 @@ When modifying this template, please update also:
                 </g:if>
                 <g:else>
                     <g:set var="label" value="${cell.component}" />
-                    <span class="component-label w-100 ${label.textAlign} ${label.textWrap} ${label.textStyle} ${label.tag ? 'tag' : ''} ${label.notification ? 'has-notification' : ''} ${label.cssClass}"
+                    <span class="component-label w-100 ${label.textAlign} ${label.textWrap} ${label.textStyle} ${label.tag ? 'tag' : ''} ${label.badge ? 'has-badge' : ''} ${label.cssClass}"
                           ${label.cssStyleColors ? raw('style="' + label.cssStyleColors + '"') : ''}
                     >
                     <g:if test="${label.html}">${raw(label.html)}</g:if>
@@ -88,7 +88,7 @@ When modifying this template, please update also:
                         <g:if test="${label.url}"><a href="${label.url}" target="_blank"></g:if><span class="text ${label.verticalAlign}">${text}${label.tag && !label.icon && !text ? raw('&nbsp;') : ''}</span><g:if test="${label.url}"></a></g:if>
                         <g:if test="${label.tooltip}"></span></g:if>
                     </g:else>
-                    <g:if test="${label.notification}"><span class="component-label tag component-notification">${label.notification}</span></g:if>
+                    <g:if test="${label.badge}"><span class="badge rounded-pill position-absolute top-0 start-100 component-badge">${label.badge}</span></g:if>
                     </span>
                 </g:else>
                 ${c.table.widths[column] ? raw('</div>') : ''}
@@ -104,7 +104,7 @@ When modifying this template, please update also:
                     ${cell.cssStyleColors ? raw('style="' + cell.cssStyleColors + '"') : ''}
                 >${c.table.widths[column] ? raw('<div style="width: ' + c.table.widths[column] + 'px">') : ''}
                 <g:set var="label" value="${cell.component}" />
-                <span class="component-label w-100 ${label.textAlign} ${label.textWrap} ${label.textStyle} ${label.tag ? 'tag' : ''} ${label.notification ? 'has-notification' : ''} ${label.userSelect ? 'user-select-text' : ''} ${label.html ? 'html' : ''} ${label.cssClass}"
+                <span class="component-label w-100 ${label.textAlign} ${label.textWrap} ${label.textStyle} ${label.tag ? 'tag' : ''} ${label.badge ? 'has-badge' : ''} ${label.userSelect ? 'user-select-text' : ''} ${label.html ? 'html' : ''} ${label.cssClass}"
                       ${label.cssStyleColors ? raw('style="' + label.cssStyleColors + '"') : ''}
                 >
                 <g:if test="${label.html}">${raw(label.html)}</g:if>
@@ -116,7 +116,7 @@ When modifying this template, please update also:
                     <g:if test="${label.url}"><a href="${label.url}" target="_blank"></g:if><span class="text ${label.verticalAlign}">${text}${label.tag && !label.icon && !text ? raw('&nbsp;') : ''}</span><g:if test="${label.url}"></a></g:if>
                     <g:if test="${label.tooltip}"></span></g:if>
                 </g:else>
-                <g:if test="${label.notification}"><span class="component-label tag component-notification">${label.notification}</span></g:if>
+                <g:if test="${label.badge}"><span class="badge rounded-pill position-absolute top-0 start-100 component-badge">${label.badge}</span></g:if>
                 </span>
                 ${c.table.widths[column] ? raw('</div>') : ''}
                 </td>

@@ -10,13 +10,13 @@
     box-shadow: none;
 }
 
-#shell-menu .nav-link:focus-visible > span:not(.component-notification),
+#shell-menu .nav-link:focus-visible > .component-link-text,
 #shell-menu .nav-link:focus-visible > i {
     background-color: transparent;
     box-shadow: none;
 }
 
-#shell-menu .nav-link span {
+#shell-menu .nav-link > .component-link-text {
     padding-left: .25rem;
 }
 

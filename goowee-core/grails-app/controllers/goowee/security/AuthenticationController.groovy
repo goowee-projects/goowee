@@ -91,6 +91,7 @@ class AuthenticationController implements ElementsController {
                 copy               : message(
                     code: tenantPropertyService.getString('LOGIN_COPY', true),
                     args: [request.contextPath],
+                    default: tenantPropertyService.getString('LOGIN_COPY', true),
                 ),
                 registerUrl        : tenantPropertyService.getString('LOGIN_REGISTRATION_URL', true),
                 passwordRecoveryUrl: tenantPropertyService.getString('LOGIN_PASSWORD_RECOVERY_URL', true),

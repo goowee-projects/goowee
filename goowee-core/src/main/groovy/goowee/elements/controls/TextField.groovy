@@ -184,15 +184,20 @@ class TextField extends Control {
 
     /**
      * Serialises the current text value to a JSON string containing the {@code type}
-     * and {@code value} fields. The value is rendered via the control's pretty-printer.
+     * and {@code value} fields. A configured pretty-printer is applied first; the
+     * resulting value is then converted to a string.
      *
      * @return a JSON string representing the current text value
      */
     @Override
     String getValueAsJSON() {
+        Object textValue = prettyPrinterProperties.prettyPrinter
+            ? prettyPrint(value, prettyPrinterProperties)
+            : value
+
         Map valueMap = [
             type : valueType,
-            value: prettyPrint(value, prettyPrinterProperties),
+            value: textValue == null ? null : textValue.toString(),
         ]
 
         return Elements.encodeAsJSON(valueMap)

@@ -184,10 +184,6 @@ class Select extends Control {
 
         setMultiple(args.multiple as Boolean)
 
-        for (option in options) {
-            option.value = prettyPrint(option.value)
-        }
-
         actions = createControl(
             class: Button,
             id: 'actions',

@@ -278,7 +278,7 @@ class TableFilters extends Form {
                 results[controlName] = controlValue
                 isFiltering = true
                 prettyResults += (prettyResults == '' ? '' : ', ')
-                prettyResults += message(controllerName + '.' + filtersFieldPrefix + controlName) + ': ' + control.prettyValue
+                prettyResults += message(controllerName + '.' + filtersFieldPrefix + controlName) + ': ' + control.value
 
             } else {
                 results.remove(controlName)

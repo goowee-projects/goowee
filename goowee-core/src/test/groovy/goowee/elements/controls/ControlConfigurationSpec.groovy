@@ -17,12 +17,15 @@ package goowee.elements.controls
 
 import goowee.elements.components.Form
 import goowee.elements.components.FormField
+import goowee.elements.core.PrettyPrinter
 import goowee.types.QuantityUnit
 import goowee.types.Type
 import grails.core.DefaultGrailsApplication
 import grails.util.GrailsWebMockUtil
 import grails.util.Holders
+import groovy.json.JsonSlurper
 import org.springframework.context.support.GenericApplicationContext
+import org.springframework.context.support.StaticMessageSource
 import org.springframework.web.context.request.RequestContextHolder
 import org.grails.core.support.GrailsApplicationDiscoveryStrategy
 import spock.lang.Specification
@@ -35,9 +38,13 @@ class ControlConfigurationSpec extends Specification {
     GenericApplicationContext applicationContext
 
     def setup() {
-        GrailsWebMockUtil.bindMockWebRequest()
+        def webRequest = GrailsWebMockUtil.bindMockWebRequest()
 
         applicationContext = new GenericApplicationContext()
+        StaticMessageSource messageSource = new StaticMessageSource()
+        messageSource.addMessage('controls.textarea.value', webRequest.locale, 'Localized {0}')
+        messageSource.addMessage('controls.select.option', webRequest.locale, 'Localized option')
+        applicationContext.beanFactory.registerSingleton('messageSource', messageSource)
         applicationContext.refresh()
         DefaultGrailsApplication application = new DefaultGrailsApplication()
         application.mainContext = applicationContext
@@ -76,6 +83,46 @@ class ControlConfigurationSpec extends Specification {
         [6L, 7L]                 | [6L, 7L]
         [[id: 6L], [id: 7L]]     | [6L, 7L]
         []                       | []
+    }
+
+    void 'keeps i18n keys in textarea values while preserving pretty printing for display'() {
+        given:
+        String value = 'controls.textarea.value'
+        Textarea textarea = new Textarea(id: 'description', value: value, textArgs: ['Goowee'])
+
+        expect:
+        (new JsonSlurper().parseText(textarea.valueAsJSON) as Map).value == value
+        textarea.prettyValue == 'Localized Goowee'
+    }
+
+    void 'uses the configured pretty-printer for textfield values'() {
+        given:
+        PrettyPrinter.register('FORM_TEXTFIELD_OBJECT', '${it.name}')
+        TextField textField = new TextField(
+            id: 'textfield2',
+            value: [name: 'pippo'],
+            prettyPrinter: 'FORM_TEXTFIELD_OBJECT',
+        )
+
+        expect:
+        (new JsonSlurper().parseText(textField.valueAsJSON) as Map).value == 'pippo'
+    }
+
+    void 'converts non-string textfield values to text without a pretty-printer'() {
+        given:
+        TextField textField = new TextField(id: 'textfield', value: [name: 'pippo'])
+
+        expect:
+        (new JsonSlurper().parseText(textField.valueAsJSON) as Map).value == '[name:pippo]'
+    }
+
+    void 'keeps select option keys raw while translating their labels'() {
+        given:
+        String value = 'controls.select.option'
+        Select select = new Select(id: 'status', optionsFromList: [value], renderTextPrefix: false)
+
+        expect:
+        select.options == [[value: value, label: 'Localized option']]
     }
 
     void 'multiple selection allows clearing by default'() {

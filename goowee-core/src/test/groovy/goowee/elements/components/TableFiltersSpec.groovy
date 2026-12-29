@@ -21,6 +21,7 @@ import grails.util.GrailsWebMockUtil
 import grails.util.Holders
 import org.grails.core.support.GrailsApplicationDiscoveryStrategy
 import org.springframework.context.support.GenericApplicationContext
+import org.springframework.context.support.StaticMessageSource
 import org.springframework.web.context.request.RequestContextHolder
 import spock.lang.Specification
 
@@ -33,6 +34,9 @@ class TableFiltersSpec extends Specification {
         webRequest.controllerName = 'sandbox'
         webRequest.actionName = 'index'
         applicationContext = new GenericApplicationContext()
+        StaticMessageSource messageSource = new StaticMessageSource()
+        messageSource.addMessage('controls.filter.value', webRequest.locale, 'Localized filter value')
+        applicationContext.beanFactory.registerSingleton('messageSource', messageSource)
         applicationContext.refresh()
         DefaultGrailsApplication application = new DefaultGrailsApplication()
         application.mainContext = applicationContext
@@ -68,6 +72,19 @@ class TableFiltersSpec extends Specification {
         table.filters.getValue('name') == 'Alice'
         table.filters.actionSession['name'] == 'Alice'
         table.pagination.goNext.params._21TableOffset == 20
+    }
+
+    void 'filter summary displays the raw string value'() {
+        given:
+        Table table = new Table(id: 'table')
+        table.filters.addField(class: TextField, id: 'status')
+        table.filters.setValue('status', 'controls.filter.value')
+
+        when:
+        table.filters.getValues()
+
+        then:
+        table.filters.prettyValues == 'sandbox.filters.status: controls.filter.value'
     }
 
     void 'resetPagination preserves explicit pagination requests'() {

@@ -81,6 +81,15 @@
     max-width: 100%;
 }
 
+.component-image-wrapper:has(> .component-keyboard-selectable:focus-visible) {
+    z-index: 5;
+    box-shadow: var(--elements-focus-ring) !important;
+}
+
+.component-image-wrapper > .component-keyboard-selectable:focus-visible {
+    z-index: auto !important;
+}
+
 .component-form .component-image-wrapper {
     border-radius: var(--bs-border-radius);
 }

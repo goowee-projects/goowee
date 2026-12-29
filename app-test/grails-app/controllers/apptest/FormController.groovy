@@ -520,6 +520,7 @@ class FormController implements ElementsController {
                         tagText: placement.name().replace('_', ' '),
                         tagBackgroundColor: tagColors.background,
                         tagTextColor: tagColors.text,
+                        onClick: 'onPlacementImageClick',
                         displayLabel: false,
                         cols: 4,
                         colsSmall: 4,
@@ -810,6 +811,10 @@ class FormController implements ElementsController {
     def onConfirm() {
         println params
         display
+    }
+
+    def onPlacementImageClick() {
+        display()
     }
 
     def increment() {

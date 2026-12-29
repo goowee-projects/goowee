@@ -498,9 +498,10 @@ The tenant administration interfaces and the printing plugin are translated into
 [options="header",cols="1,1,1"]
 |===
 3+^.^|Supported Languages
-|[.nowrap]#image:images/flags/gb.svg[English,20,20]pass:[&nbsp;]English# |[.nowrap]#image:images/flags/hi.svg[Hindi,20,20]pass:[&nbsp;]Hindi# |[.nowrap]#image:images/flags/it.svg[Italian,20,20]pass:[&nbsp;]Italian#
-|[.nowrap]#image:images/flags/jp.svg[Japanese,20,20]pass:[&nbsp;]Japanese# |[.nowrap]#image:images/flags/ko.svg[Korean,20,20]pass:[&nbsp;]Korean# |[.nowrap]#image:images/flags/br.svg[Brazilian Portuguese,20,20]pass:[&nbsp;]Brazilian Portuguese#
-|[.nowrap]#image:images/flags/pt.svg[Portuguese,20,20]pass:[&nbsp;]Portuguese# |[.nowrap]#image:images/flags/ru.svg[Russian,20,20]pass:[&nbsp;]Russian# |[.nowrap]#image:images/flags/cn.svg[Simplified Chinese,20,20]pass:[&nbsp;]Simplified Chinese#
+|[.nowrap]#image:images/flags/gb.svg[English,20,20]pass:[&nbsp;]English# |[.nowrap]#image:images/flags/fr.svg[French,20,20]pass:[&nbsp;]French# |[.nowrap]#image:images/flags/de.svg[German,20,20]pass:[&nbsp;]German#
+|[.nowrap]#image:images/flags/hi.svg[Hindi,20,20]pass:[&nbsp;]Hindi# |[.nowrap]#image:images/flags/it.svg[Italian,20,20]pass:[&nbsp;]Italian# |[.nowrap]#image:images/flags/jp.svg[Japanese,20,20]pass:[&nbsp;]Japanese#
+|[.nowrap]#image:images/flags/ko.svg[Korean,20,20]pass:[&nbsp;]Korean# |[.nowrap]#image:images/flags/pt.svg[Portuguese,20,20]pass:[&nbsp;]Portuguese# |[.nowrap]#image:images/flags/br.svg[Portuguese (Brazilian),20,20]pass:[&nbsp;]Portuguese (Brazilian)#
+|[.nowrap]#image:images/flags/ru.svg[Russian,20,20]pass:[&nbsp;]Russian# |[.nowrap]#image:images/flags/cn.svg[Simplified Chinese,20,20]pass:[&nbsp;]Simplified Chinese# |[.nowrap]#image:images/flags/es.svg[Spanish,20,20]pass:[&nbsp;]Spanish#
 |===
 
 [NOTE]

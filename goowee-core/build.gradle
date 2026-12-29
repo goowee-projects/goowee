@@ -28,13 +28,13 @@ dependencies {
     runtimeOnly "org.webjars.npm:jquery"
     runtimeOnly "org.webjars.npm:bootstrap"
 
-// Database drivers
+    // Database drivers
     runtimeOnly "org.springframework.boot:spring-boot-h2console"
-    runtimeOnly "com.h2database:h2:2.5.252"
+    runtimeOnly "com.h2database:h2:2.6.260"
     runtimeOnly "com.mysql:mysql-connector-j:26.10.0"
-    runtimeOnly "org.postgresql:postgresql:42.7.14"
-    runtimeOnly "com.microsoft.sqlserver:mssql-jdbc:13.6.2.jre11"
+    runtimeOnly "org.postgresql:postgresql:42.7.15"
+    runtimeOnly "com.microsoft.sqlserver:mssql-jdbc:13.6.3.jre11"
     runtimeOnly "com.oracle.database.jdbc:ojdbc11:23.26.4.0.0"
-    runtimeOnly "com.sap.cloud.db.jdbc:ngdbc:2.30.11"
+    runtimeOnly "com.sap.cloud.db.jdbc:ngdbc:2.31.8"
 }
 

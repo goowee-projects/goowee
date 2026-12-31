@@ -3,8 +3,9 @@ import goowee.gradle.StripGspWhitespaceTask
 def requestedTaskNames = gradle.startParameter.taskNames.collect { String taskPath ->
     taskPath.substring(taskPath.lastIndexOf(':') + 1)
 }
+
 boolean productionPackageRequested = requestedTaskNames.any { String taskName ->
-    taskName in ['bootJar', 'bootWar', 'assemble', 'build']
+    taskName in ['bootJar', 'bootWar', 'assemble', 'build', 'jar', 'war'] || taskName.startsWith('publish')
 }
 
 if (productionPackageRequested) {

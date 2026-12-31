@@ -1800,6 +1800,7 @@ html[data-theme="dark"] .documentation-grid > * {
 .goowee-site .documentation-card {
     position: relative;
     display: grid;
+    grid-column: 1 / -1;
     width: 100%;
     min-height: 180px;
     place-items: center;
@@ -1835,8 +1836,7 @@ html[data-theme="dark"] .documentation-grid > * {
     font-size: 0.9em;
 }
 
-.documentation-card-description,
-.academy-card-kicker {
+.documentation-card-description {
     position: absolute;
     top: 24px;
     left: 50%;
@@ -1847,44 +1847,6 @@ html[data-theme="dark"] .documentation-grid > * {
     letter-spacing: 0.08em;
     text-align: center;
     text-transform: uppercase;
-}
-
-.academy-card {
-    position: relative;
-    display: grid;
-    min-height: 180px;
-    align-content: start;
-    justify-items: center;
-    gap: 8px;
-    padding: 64px 28px 24px;
-    border: 1px solid var(--control-border);
-    border-radius: 14px;
-    background: #e7e9ed;
-    color: #687281;
-    text-align: center;
-}
-
-.academy-card-status {
-    font-size: 13px;
-    font-weight: 750;
-    letter-spacing: 0.08em;
-}
-
-.academy-card-title {
-    display: inline-flex;
-    align-items: center;
-    gap: 12px;
-    font-size: clamp(30px, 3.5vw, 40px);
-    font-weight: 750;
-}
-
-.academy-card-title > span {
-    min-width: 0;
-}
-
-html[data-theme="dark"] .academy-card {
-    background: #252a32;
-    color: #b0bac8;
 }
 
 html[data-theme="dark"] .documentation-card {
@@ -2304,22 +2266,13 @@ html[data-theme="dark"] .recipe-code .hljs-comment {
         font-size: clamp(24px, 6vw, 32px);
     }
 
-    .academy-card {
-        min-height: 190px;
-    }
-
-    .academy-card-title {
-        font-size: clamp(24px, 6vw, 32px);
-    }
-
     .documentation-cover {
         min-height: 300px;
         padding: 28px;
         background-position: calc(50% - 2rem) center;
     }
 
-    .documentation-card-description,
-    .academy-card-kicker {
+    .documentation-card-description {
         top: 28px;
     }
 }

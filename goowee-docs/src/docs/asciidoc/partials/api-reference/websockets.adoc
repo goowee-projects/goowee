@@ -26,6 +26,8 @@ For a standalone page displayed outside the application `Shell`, extend `PageWeb
 to open the STOMP connection in the browser.
 `PageWebsocket` extends `PageBlank` and provides the standard blank page layout
 with the WebSocket client enabled.
+To define a custom page layout instead of using the standard blank layout, see
+<<custom-page>>.
 
 .Create `~/demo/src/main/groovy/com/example/LivePage.groovy`
 [source,groovy,subs="attributes+"]

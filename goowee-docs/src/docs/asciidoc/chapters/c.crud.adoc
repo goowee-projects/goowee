@@ -145,7 +145,7 @@ abstract class MovieDataService {
 }
 ----
 
-Grails implements the abstract methods based on their names and signatures. Add query methods such as `findAllByTitleLike` or `countByReleased` when the service needs filtering and pagination. The `PersonDataService` in `app-test` demonstrates derived methods and concrete create/update logic.
+Grails implements the abstract methods based on their names and signatures. Add query methods such as `findAllByTitleLike` or `countByReleased` when filtering and pagination are required. Implement methods such as `create` or `update` when they need validation or other application logic.
 
 === SQL
 
@@ -196,7 +196,7 @@ class MovieService {
 }
 ----
 
-`TABLE` must match the physical table name configured for the domain class and the current database schema. The `CrudSqlController` in `app-test` shows `SqlUtils` in use with filters, sorting, paging and related records.
+`TABLE` must match the physical table name configured for the domain class and the current database schema. Call these service methods from a controller, passing the validated filters and paging or sorting parameters required by the application.
 
 For custom queries, Groovy's multiline GStrings can bind interpolated values as parameters when passed directly to `groovy.sql.Sql` methods such as `rows` or `execute`. This keeps values separate from SQL syntax and prevents SQL injection:
 

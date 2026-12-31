@@ -61,3 +61,110 @@ Goowee pages already load jQuery and Bootstrap; do not import additional copies
 in `goowee.js` or `goowee.css`, as duplicate libraries can interfere with
 components.
 ====
+
+[[custom-page]]
+== Custom Page
+
+Extend `Page` when an application needs a page shell that differs from the
+default Goowee page. The `Page` subclass owns the page content, while its GSP
+view defines the outer HTML structure. The following example shows the Groovy
+class, controller and view needed to render a custom page.
+Goowee uses https://getbootstrap.com/[Bootstrap,window=_blank] as its
+presentation framework, so custom page markup can use its CSS classes.
+
+=== Page class and content
+
+Create the page class under `src/main/groovy`. Set `viewPath` to the directory
+containing the page view, then create the content area that the controller will
+populate:
+
+.Example `src/main/groovy/custom/CustomPage.groovy`
+[source,groovy]
+----
+package custom
+
+import goowee.elements.core.Page
+import goowee.elements.contents.ContentBlank
+
+class CustomPage extends Page {
+
+    ContentBlank content
+
+    CustomPage(Map args) {
+        super(args)
+
+        viewPath = '/custom/'
+        content = createComponent(ContentBlank, 'content')
+    }
+}
+----
+
+`Page` defaults to `/goowee/elements/pages/`; overriding `viewPath` makes this
+class use the application's `grails-app/views/custom/_CustomPage.gsp`. The
+template name defaults to the class name, so keep the class and GSP names in
+sync. `ContentBlank` gives the controller an empty content area to fill with
+Goowee components.
+
+=== Page view and assets
+
+The custom view supplies the document shell and renders the page content. Keep
+the Goowee page tags so the framework can add its styles and scripts, render
+page-level elements, and initialize the browser components:
+
+.Example `grails-app/views/custom/_CustomPage.gsp`
+[source,html]
+----
+<!doctype html>
+<html lang="${c.locale}">
+<head>
+    <title>${c.message('app.name')}</title>
+    <page:header component="${c}" />
+    <page:colors component="${c}" />
+</head>
+
+<body data-21-page="${c.className}"
+      data-21-id="${c.id}"
+      data-21-events="${c.eventsAsJSON}">
+    <page:loading />
+    <div class="ps-3 pe-3">
+        <render:component instance="${c.content}" />
+    </div>
+    <page:footer component="${c}" />
+    <page:initialize />
+</body>
+</html>
+----
+
+Put application-wide styles in `grails-app/assets/stylesheets/goowee.css` and
+scripts in `grails-app/assets/javascripts/goowee.js`, as described in
+<<custom-css>> and <<custom-js>>. The page header and footer include these
+optional assets automatically. Use a CSS class on a component when a style
+should target only part of the custom page.
+
+=== Controller
+
+Create the page in an action, add components to its content, and pass the page
+to `display`:
+
+[source,groovy]
+----
+package com.example
+
+import custom.CustomPage
+import goowee.elements.ElementsController
+import goowee.elements.components.Label
+
+class CustomPageController implements ElementsController {
+
+    def index() {
+        def page = createPage(CustomPage)
+        page.content.addComponent(Label, 'welcome', [text: 'Welcome'])
+        display page: page
+    }
+}
+----
+
+To make the page public, annotate the controller with
+`@Secured(['permitAll'])` from
+`grails.plugin.springsecurity.annotation.Secured`. Otherwise, apply the access
+rules required by the application.

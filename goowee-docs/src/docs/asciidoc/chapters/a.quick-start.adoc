@@ -401,15 +401,15 @@ Authentication Providers control which sign-in methods are available to each ten
 |OpenID Connect sign-in with Google.
 
 |Microsoft Entra ID
-|`OIDC_MS_ENTRA`
+|`OIDC_MICROSOFT`
 |OpenID Connect sign-in with Microsoft Entra ID.
 
 |SAP Identity Authentication Service
-|`OIDC_SAP_IAS`
+|`OIDC_SAP`
 |OpenID Connect sign-in with SAP IAS.
 
 |OpenID Connect
-|`OIDC_GENERIC`
+|`OIDC`
 |OpenID Connect sign-in with another compatible identity provider.
 
 |Remember Me

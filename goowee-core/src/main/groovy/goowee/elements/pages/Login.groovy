@@ -170,8 +170,8 @@ class Login extends Page {
     private static String oidcProviderIcon(AuthenticationProviderType providerType) {
         switch (providerType) {
             case AuthenticationProviderType.OIDC_GOOGLE: return 'fa-brands fa-google'
-            case AuthenticationProviderType.OIDC_MS_ENTRA: return 'fa-brands fa-microsoft'
-            case AuthenticationProviderType.OIDC_SAP_IAS: return 'fa-bookmark'
+            case AuthenticationProviderType.OIDC_MICROSOFT: return 'fa-brands fa-microsoft'
+            case AuthenticationProviderType.OIDC_SAP: return 'fa-bookmark'
             default: return 'fa-brands fa-openid'
         }
     }
@@ -179,16 +179,16 @@ class Login extends Page {
     private static String oidcProviderTextColor(AuthenticationProviderType providerType) {
         switch (providerType) {
             case AuthenticationProviderType.OIDC_GOOGLE: return '#333333'
-            case AuthenticationProviderType.OIDC_MS_ENTRA: return '#ffffff'
-            case AuthenticationProviderType.OIDC_SAP_IAS: return '#ffffff'
+            case AuthenticationProviderType.OIDC_MICROSOFT: return '#ffffff'
+            case AuthenticationProviderType.OIDC_SAP: return '#ffffff'
         }
     }
 
     private static String oidcProviderBackgroundColor(AuthenticationProviderType providerType) {
         switch (providerType) {
             case AuthenticationProviderType.OIDC_GOOGLE: return '#F5F6F7'
-            case AuthenticationProviderType.OIDC_MS_ENTRA: return '#00A4EF'
-            case AuthenticationProviderType.OIDC_SAP_IAS: return '#0070F2'
+            case AuthenticationProviderType.OIDC_MICROSOFT: return '#00A4EF'
+            case AuthenticationProviderType.OIDC_SAP: return '#0070F2'
         }
     }
 

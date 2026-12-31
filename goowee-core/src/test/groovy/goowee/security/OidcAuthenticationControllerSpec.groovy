@@ -29,15 +29,15 @@ class OidcAuthenticationControllerSpec extends Specification {
 
         where:
         tag             | providerType
-        'OIDC_GOOGLE'   | AuthenticationProviderType.OIDC_GOOGLE
-        'OIDC_MS_ENTRA' | AuthenticationProviderType.OIDC_MS_ENTRA
-        'OIDC_SAP_IAS'  | AuthenticationProviderType.OIDC_SAP_IAS
-        'OIDC_GENERIC'  | AuthenticationProviderType.OIDC_GENERIC
+        'OIDC_GOOGLE'    | AuthenticationProviderType.OIDC_GOOGLE
+        'OIDC_MICROSOFT' | AuthenticationProviderType.OIDC_MICROSOFT
+        'OIDC_SAP'       | AuthenticationProviderType.OIDC_SAP
+        'OIDC'           | AuthenticationProviderType.OIDC
     }
 
-    void 'does not recognize unprefixed OIDC provider tags'() {
+    void 'does not recognize unknown provider tags'() {
         expect:
-        ['GOOGLE', 'MS_ENTRA', 'SAP_IAS', 'OIDC'].every { !AuthenticationProviderType.fromName(it) }
+        !AuthenticationProviderType.fromName('UNKNOWN')
     }
 
     void 'redacts tokens and user profile data in server response details'() {

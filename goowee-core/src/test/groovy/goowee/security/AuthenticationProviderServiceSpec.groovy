@@ -44,12 +44,12 @@ class AuthenticationProviderServiceSpec extends Specification implements Service
         then:
         TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_GOOGLE).redirectUri ==
             'https://app.example.com/authentication/oidc/OIDC_GOOGLE'
-        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_MS_ENTRA).redirectUri ==
-            'https://app.example.com/authentication/oidc/OIDC_MS_ENTRA'
-        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_SAP_IAS).redirectUri ==
-            'https://app.example.com/authentication/oidc/OIDC_SAP_IAS'
-        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_GENERIC).redirectUri ==
-            'https://app.example.com/authentication/oidc/OIDC_GENERIC'
+        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_MICROSOFT).redirectUri ==
+            'https://app.example.com/authentication/oidc/OIDC_MICROSOFT'
+        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_SAP).redirectUri ==
+            'https://app.example.com/authentication/oidc/OIDC_SAP'
+        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC).redirectUri ==
+            'https://app.example.com/authentication/oidc/OIDC'
     }
 
     void 'fills a missing redirect URI without replacing a configured one'() {
@@ -64,7 +64,7 @@ class AuthenticationProviderServiceSpec extends Specification implements Service
         ).save(failOnError: true)
         new TAuthenticationProvider(
             tenant: tenant,
-            providerType: AuthenticationProviderType.OIDC_MS_ENTRA,
+            providerType: AuthenticationProviderType.OIDC_MICROSOFT,
             sequence: 6,
             enabled: false,
             redirectUri: 'https://login.example.org/auth/callback',
@@ -79,7 +79,7 @@ class AuthenticationProviderServiceSpec extends Specification implements Service
         then:
         TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_GOOGLE).redirectUri ==
             'https://app.example.com/authentication/oidc/OIDC_GOOGLE'
-        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_MS_ENTRA).redirectUri ==
+        TAuthenticationProvider.findByTenantAndProviderType(tenant, AuthenticationProviderType.OIDC_MICROSOFT).redirectUri ==
             'https://login.example.org/auth/callback'
     }
 

@@ -25,9 +25,9 @@ enum AuthenticationProviderType {
     LDAP('ldapAuthenticationProvider'),
     IBM('ibmAuthenticationProvider'),
     OIDC_GOOGLE('oidc'),
-    OIDC_MS_ENTRA('oidc'),
-    OIDC_SAP_IAS('oidc'),
-    OIDC_GENERIC('oidc'),
+    OIDC_MICROSOFT('oidc'),
+    OIDC_SAP('oidc'),
+    OIDC('oidc'),
     REMEMBERME('rememberMeAuthenticationProvider');
 
     final String authenticationProviderBeanName
@@ -37,7 +37,7 @@ enum AuthenticationProviderType {
     }
 
     boolean isOidcProvider() {
-        return this in [OIDC_GOOGLE, OIDC_MS_ENTRA, OIDC_SAP_IAS, OIDC_GENERIC]
+        return this in [OIDC_GOOGLE, OIDC_MICROSOFT, OIDC_SAP, OIDC]
     }
 
     static boolean isOidcProviderType(Object providerType) {

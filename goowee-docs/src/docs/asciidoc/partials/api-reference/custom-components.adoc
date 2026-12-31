@@ -7,10 +7,28 @@ When an event submits a Control, Goowee sends that Control's value as a submitte
 
 The parts shared by both types have these responsibilities:
 
-* The Groovy class receives configuration and selects the GSP template.
-* The GSP renders the element and exposes its name, properties, and events through `data-21-*` attributes. A Control also exposes its initial value.
-* The JavaScript class initializes browser behaviour and reads the attributes.
-* CSS supplies presentation, while asset manifests load CSS, JavaScript, and any third-party libraries in dependency order.
+[cols="1,4"]
+|===
+|Part|Responsibility
+
+|Groovy
+|Receives configuration and selects the GSP template.
+
+|GSP
+|Renders the element and exposes its name, properties, and events through `data-21-*` attributes. A Control also exposes its initial value.
+
+|JavaScript
+|Initializes browser behaviour and reads the attributes.
+
+|CSS
+|Supplies presentation.
+
+|===
+
+[NOTE]
+====
+HTML output is minified when building a production package with `bootJar`. In development, HTML is left unchanged.
+====
 
 === Shared Structure and Lifecycle
 

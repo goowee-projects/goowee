@@ -1,0 +1,27 @@
+import goowee.gradle.StripGspWhitespaceTask
+
+def requestedTaskNames = gradle.startParameter.taskNames.collect { String taskPath ->
+    taskPath.substring(taskPath.lastIndexOf(':') + 1)
+}
+boolean productionPackageRequested = requestedTaskNames.any { String taskName ->
+    taskName in ['bootJar', 'bootWar', 'assemble', 'build']
+}
+
+if (productionPackageRequested) {
+    [
+        compileGroovyPages: 'grails-app/views',
+        compileWebappGroovyPages: 'src/main/webapp',
+    ].each { String compilerTaskName, String sourcePath ->
+        String stripTaskName = "strip${compilerTaskName.capitalize()}Whitespace"
+        def strippedPages = tasks.register(stripTaskName, StripGspWhitespaceTask) { StripGspWhitespaceTask task ->
+            task.sourceDirectory.set(layout.projectDirectory.dir(sourcePath))
+            task.sourceFiles.from(fileTree(sourcePath) { include '**/*.gsp' })
+            task.destinationDirectory.set(layout.buildDirectory.dir("generated/stripped-gsp/${compilerTaskName}"))
+        }
+
+        tasks.named(compilerTaskName).configure { compilerTask ->
+            compilerTask.dependsOn(strippedPages)
+            compilerTask.source = strippedPages.get().destinationDirectory
+        }
+    }
+}

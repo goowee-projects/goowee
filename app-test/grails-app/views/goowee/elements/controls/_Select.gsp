@@ -15,11 +15,17 @@
     data-21-value="${c.valueAsJSON}"
 ></div>
 
-<g:if test="${c.actions.hasActions()}"><!--
-<g:each var="action" in="${c.actions.defaultAction}">
-    --><render:component instance="${action.link}" properties="[cssClass: 'btn btn-secondary', readonly: c.readonly]" /><!--
-</g:each>
-<g:each var="action" in="${c.actions.getMenuActions()}">
-    --><render:component instance="${action.link}" properties="[cssClass: 'btn btn-secondary', readonly: c.readonly]" /><!--
-</g:each>
---></g:if>
+<g:if test="${c.actions.hasActions()}">
+    <g:if test="${c.actions.defaultAction}">
+        <render:component
+            instance="${c.actions.defaultAction.link}"
+            properties="[cssClass: 'btn btn-secondary', readonly: c.readonly]"
+        />
+    </g:if>
+    <g:each var="action" in="${c.actions.getMenuActions()}">
+        <render:component
+            instance="${action.link}"
+            properties="[cssClass: 'btn btn-secondary', readonly: c.readonly]"
+        />
+    </g:each>
+</g:if>

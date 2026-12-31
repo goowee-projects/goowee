@@ -7,6 +7,11 @@ Everything in Goowee is a `Component`. A component is a small web application wi
 
 You do not need to know HTML, CSS, or JavaScript to develop a Goowee application unless you want to create a new component.
 
+[NOTE]
+====
+HTML output is minified when building a production package with `bootJar`. In development, HTML is left unchanged.
+====
+
 Each component extends the base class `Component`, so all components share the following properties and methods.
 
 ==== Properties

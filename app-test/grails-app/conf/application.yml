@@ -64,6 +64,12 @@ environments:
         key-store-password: password
         key-alias: tomcat
 
+---
+server:
+  compression:
+    enabled: true
+    mime-types: text/html,text/xml,text/plain,text/css,text/javascript,application/javascript,application/json
+
 # CREATE PRODUCTION CERTIFICATE
 # See: https://certbot.eff.org/en/instructions
 #

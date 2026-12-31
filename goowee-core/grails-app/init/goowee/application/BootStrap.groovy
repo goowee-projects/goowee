@@ -32,7 +32,6 @@ import groovy.transform.CompileStatic
 @CompileStatic
 class BootStrap {
 
-//    GroovyPagesTemplateEngine groovyPagesTemplateEngine
     GooweeApplication gooweeApplication
     CryptoService cryptoService
     AuthenticationProviderService authenticationProviderService
@@ -60,10 +59,6 @@ class BootStrap {
 
         gooweeApplication.beforeInit {
             securityService.init()
-
-            // It works only from the 'app-test' within this project
-            // not working as application dependency when compiled as plugin
-//            groovyPagesTemplateEngine.groovyPageSourceDecorators = [new PageWhitespacesStripper() as GroovyPageSourceDecorator]
 
             Types.register(Money)
             Types.register(Quantity)

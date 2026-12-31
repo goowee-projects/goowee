@@ -3,6 +3,7 @@ plugins {
     id "org.apache.grails.gradle.grails-gsp"
     id "org.apache.grails.gradle.grails-plugin"
     id "cloud.wondrify.asset-pipeline"
+    id "goowee-gsp-whitespace"
     id "goowee-asciidoctor"
     id "goowee-codenarc"
     id "goowee-publish"

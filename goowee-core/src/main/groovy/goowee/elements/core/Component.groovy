@@ -142,31 +142,21 @@ abstract class Component implements WebRequestAware, Serializable {
         textColor = args.textColor
         backgroundColor = args.backgroundColor
 
-        mainTextColor = args.mainTextColor ?: '#333030'
-        mainTextColorInt = Color.hexToIntColor(mainTextColor) ?: warnColorError(mainTextColor)
-        mainBackgroundColor = args.mainBackgroundColor ?: '#f4f1f1'
-        mainBackgroundColorInt = Color.hexToIntColor(mainBackgroundColor) ?: warnColorError(mainBackgroundColor)
-        mainForegroundColor = args.mainForegroundColor ?: '#ffffff'
-        mainForegroundColorInt = Color.hexToIntColor(mainForegroundColor) ?: warnColorError(mainForegroundColor)
+        setMainTextColor(args.mainTextColor as String ?: '#333030')
+        setMainBackgroundColor(args.mainBackgroundColor as String ?: '#f4f1f1')
+        setMainForegroundColor(args.mainForegroundColor as String ?: '#ffffff')
 
-        frameTextColor = args.frameTextColor ?: '#f4f1f1'
-        frameTextColorInt = Color.hexToIntColor(frameTextColor) ?: warnColorError(frameTextColor)
-        frameBackgroundColor = args.frameBackgroundColor ?: '#333030'
-        frameBackgroundColorInt = Color.hexToIntColor(frameBackgroundColor) ?: warnColorError(frameBackgroundColor)
+        setFrameTextColor(args.frameTextColor as String ?: '#f4f1f1')
+        setFrameBackgroundColor(args.frameBackgroundColor as String ?: '#333030')
 
-        primaryTextColor = args.primaryTextColor ?: '#ffffff'
-        primaryTextColorInt = Color.hexToIntColor(primaryTextColor) ?: warnColorError(primaryTextColor)
-        primaryBackgroundColor = args.primaryBackgroundColor ?: '#aa0000'
-        primaryBackgroundColorInt = Color.hexToIntColor(primaryBackgroundColor) ?: warnColorError(primaryBackgroundColor)
-        primaryBackgroundColorAlpha = (Double) (args.primaryBackgroundColorAlpha == null ? 0.15d : args.primaryBackgroundColorAlpha)
+        setPrimaryTextColor(args.primaryTextColor as String ?: '#ffffff')
+        setPrimaryBackgroundColor(args.primaryBackgroundColor as String ?: '#aa0000')
+        setPrimaryBackgroundColorAlpha(args.primaryBackgroundColorAlpha == null ? 0.15d : args.primaryBackgroundColorAlpha as Double)
 
-        secondaryTextColor = args.secondaryTextColor ?: '#ffffff'
-        secondaryTextColorInt = Color.hexToIntColor(secondaryTextColor) ?: warnColorError(secondaryTextColor)
-        secondaryBackgroundColor = args.secondaryBackgroundColor ?: '#504545'
-        secondaryBackgroundColorInt = Color.hexToIntColor(secondaryBackgroundColor) ?: warnColorError(secondaryBackgroundColor)
+        setSecondaryTextColor(args.secondaryTextColor as String ?: '#ffffff')
+        setSecondaryBackgroundColor(args.secondaryBackgroundColor as String ?: '#504545')
 
-        indicatorColor = args.indicatorColor ?: '#aa0000'
-        indicatorColorInt = Color.hexToIntColor(indicatorColor) ?: warnColorError(indicatorColor)
+        setIndicatorColor(args.indicatorColor as String ?: '#aa0000')
 
         cssClass = args.cssClass ?: ''
     }
@@ -341,6 +331,60 @@ abstract class Component implements WebRequestAware, Serializable {
     private List<Integer> warnColorError(String hexRgbColor) {
         log.warn "Color '${hexRgbColor}' is not a valid RGB color. Component '${getId()}', primaryTextColor: '${primaryTextColor}', primaryBackgroundColor: '${primaryBackgroundColor}'"
         return []
+    }
+
+    void setMainTextColor(String value) {
+        this.mainTextColor = value
+        this.mainTextColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setMainBackgroundColor(String value) {
+        this.mainBackgroundColor = value
+        this.mainBackgroundColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setMainForegroundColor(String value) {
+        this.mainForegroundColor = value
+        this.mainForegroundColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setFrameTextColor(String value) {
+        this.frameTextColor = value
+        this.frameTextColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setFrameBackgroundColor(String value) {
+        this.frameBackgroundColor = value
+        this.frameBackgroundColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setPrimaryTextColor(String value) {
+        this.primaryTextColor = value
+        this.primaryTextColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setPrimaryBackgroundColor(String value) {
+        this.primaryBackgroundColor = value
+        this.primaryBackgroundColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setPrimaryBackgroundColorAlpha(Double value) {
+        this.primaryBackgroundColorAlpha = value
+    }
+
+    void setSecondaryTextColor(String value) {
+        this.secondaryTextColor = value
+        this.secondaryTextColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setSecondaryBackgroundColor(String value) {
+        this.secondaryBackgroundColor = value
+        this.secondaryBackgroundColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
+    }
+
+    void setIndicatorColor(String value) {
+        this.indicatorColor = value
+        this.indicatorColorInt = Color.hexToIntColor(value) ?: warnColorError(value)
     }
 
     private void initializeComponent(Map args) {

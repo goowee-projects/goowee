@@ -4,6 +4,18 @@ endif::[]
 ifeval::["{docname}" != "index"]
 :api-reference-xref: z.api-reference.adoc
 endif::[]
+ifeval::["{docname}" == "index"]
+:business-logic-xref: chapters/c.crud.adoc#crud
+endif::[]
+ifeval::["{docname}" != "index"]
+:business-logic-xref: c.crud.adoc#crud
+endif::[]
+ifeval::["{docname}" == "index"]
+:first-application-xref: chapters/b.first-application.adoc#first-application
+endif::[]
+ifeval::["{docname}" != "index"]
+:first-application-xref: b.first-application.adoc#first-application
+endif::[]
 
 Goowee (pronounced “GUI”) stands for Groovy Object-Oriented Web Enterprise Enabler and is released under the Apache License 2.0.
 
@@ -51,7 +63,7 @@ In Goowee, everything is a component. Every visual element derives from the `Com
 
 The `org.goowee:goowee-core` Grails plugin automatically creates and manages some components for each application. Let's take a closer look.
 
-=== The Shell
+=== Shell
 The `Shell` component provides the Goowee user interface. All Goowee applications share a common user experience and content structure.
 
 ==== Login
@@ -232,8 +244,15 @@ class PersonController implements ElementsController {
 <3> The implicit `params` variable is a `Map` of submitted parameters. Here, it contains the `id` from the `edit` URL.
 <4> The `display` method ends the action and tells the browser which component to display.
 
+[NOTE]
+====
+Call `isMobileDevice()` in an action to check whether the device uses a mobile operating system. The check is based on the operating system, not the screen resolution. See xref:{api-reference-xref}#responsive-ui[Mobile & Responsive UI] for details.
+====
+
 === Services
 Keep business logic out of controllers and put it in _services_. A service is a class whose methods can be called from a controller.
+
+The xref:{first-application-xref}[First Application] chapter demonstrates a service using Grails Data (GORM) for Hibernate, Grails' default approach to working with databases. Business logic can be implemented in any way that fits the application; see xref:{business-logic-xref}[Business Logic] for other approaches.
 
 For example, the following service provides a `sayHello()` method.
 

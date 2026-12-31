@@ -1,5 +1,5 @@
 [[page]]
-== Page
+== Page & Shell
 
 `Page` is the root page object. It provides keyboard events, scroll events, and the content area displayed within the page.
 
@@ -106,6 +106,9 @@ Extends `ContentForm` and configures the header's primary button with the _Save_
 Extends `ContentHeader` and embeds a `Table` component. Provides a _New_ `Button` that redirects to the `create` action.
 
 By default, the table displays _Edit_ and _Delete_ actions for each row and passes the row's key values to the corresponding actions, `edit` and `onDelete`. The row's `id` is used as a key when available; otherwise, the first table column is used. _Delete_ asks for confirmation before invoking `onDelete`.
+
+==== ContentGrid
+Extends `ContentHeader` and embeds a `Grid` component. Provides a _New_ `Button` that redirects to the `create` action. Configure the grid's columns and their contents through the `grid` property.
 
 [[page-sticky-box]]
 === Sticky Box

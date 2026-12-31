@@ -117,7 +117,7 @@ For example, use `t.call('component', 'method', args)`.
 |===
 
 === Grid
-A `Grid` lays out components in responsive columns using the Bootstrap grid system. Create each column with `addColumn(Map)`, then add components to it in sequence with `GridColumn.addComponent(Map)`. Configure column breakpoints and row height in `addColumn(Map)`.
+`Grid` is Goowee's component for responsive layouts. It arranges components in columns using the Bootstrap grid system. Create each column with `addColumn(Map)`, then add components to it in sequence with `GridColumn.addComponent(Map)`. Configure column breakpoints and row height in `addColumn(Map)`.
 
 [source,groovy]
 ----

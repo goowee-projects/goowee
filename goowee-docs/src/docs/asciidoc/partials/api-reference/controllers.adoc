@@ -405,6 +405,62 @@ The _User Menu_ automatically displays the available languages based on the lang
 
 image::images/reference-book-languages.png[Available languages]
 
+[[responsive-ui]]
+=== Mobile & Responsive UI
+
+Controllers can call `isMobileDevice()` to check whether the device uses a mobile operating system. The method is available through `ElementsController` and returns a `Boolean`.
+
+The check is based on the operating system, not the screen resolution. A phone or tablet is still considered mobile when it has a high-resolution display, while a desktop browser in a narrow window is not. Use this check to tailor the user experience to the device. In Goowee, the `Grid` component manages responsive layouts.
+
+When `isMobileDevice()` returns `true`, assume that users interact through touch or multitouch rather than a mouse. You can route mobile devices to a separate action that displays a `Grid` arranged for vertical scrolling on a phone, while desktop devices use a simple table:
+
+[source,groovy]
+----
+class ResponsiveController implements ElementsController {
+
+    def index() {
+        def action = isMobileDevice() ? 'indexMobile' : 'indexDesktop'
+        display(action: action)
+    }
+
+    def indexDesktop() {
+        def c = createContent(ContentTable)
+        // ...
+
+        display content: c
+    }
+
+    def indexMobile() {
+        def c = createContent(ContentGrid)
+        // ...
+
+        display content: c
+    }
+}
+----
+
+Alternatively, implement `ResponsiveController` with a single `index` action that chooses the content to display. Prefer separate actions as the logic grows, rather than adding multiple decision points to one action:
+
+[source,groovy]
+----
+class ResponsiveController implements ElementsController {
+
+    def index() {
+        def c
+
+        if (isMobileDevice()) {
+            c = createContent(ContentGrid)
+            // ...
+        } else {
+            c = createContent(ContentTable)
+            // ...
+        }
+
+        display content: c
+    }
+}
+----
+
 === display()
 The `display` method is a key Goowee feature. It renders the GUI on the server and sends it to the browser.
 

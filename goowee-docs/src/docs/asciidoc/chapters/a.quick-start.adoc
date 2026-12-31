@@ -566,6 +566,10 @@ Language settings for an individual tenant are stored as **Application Propertie
 
 When a tenant is initialized, Goowee copies `LANGUAGE_AVAILABLE` and `LANGUAGE_DEFAULT` into its prefixed properties if they have not been set. Existing values are preserved at later startups. If you add a language file and want to enable that language for an existing tenant, update that tenant's `*_TENANT_LANGUAGE_AVAILABLE` property yourself. To restrict the languages offered to a tenant, remove the unwanted language codes from the same property. Sign out and back in to refresh the language menu for an active session.
 
+=== Icons
+
+Goowee uses Font Awesome icons, which you can browse on the https://fontawesome.com/[Font Awesome website,window=_blank] and refer to by name. To use a different version, https://fontawesome.com/download[download a Font Awesome pack,window=_blank] and copy its distribution files into `/assets/stylesheets/fontawesome`. For example, copy the contents of `fontawesome-pro-7.3.1-web` there.
+
 === Branding & Colors
 
 Tenant Properties let each tenant present its own brand. Follow these steps to add a logo, customize the login page, and apply a color palette.

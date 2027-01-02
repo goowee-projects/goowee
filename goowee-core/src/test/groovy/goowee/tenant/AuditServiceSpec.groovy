@@ -108,6 +108,23 @@ class AuditServiceSpec extends Specification implements ServiceUnitTest<AuditSer
         service.verifyLogIntegrity(record)
     }
 
+    void 'records an audit entry without request metadata when no request is available'() {
+        given:
+        RequestContextHolder.resetRequestAttributes()
+
+        when:
+        service.log(AuditOperation.LOGIN, 'Background login')
+        TAuditLog record = TAuditLog.first()
+
+        then:
+        record.message == 'Background login'
+        record.ip == null
+        record.port == null
+        record.requestInfo == null
+        record.userAgent == null
+        service.verifyLogIntegrity(record)
+    }
+
     private void bindRequest(String ip, String userAgent) {
         MockServletContext servletContext = new MockServletContext()
         MockHttpServletRequest request = new MockHttpServletRequest(servletContext)

@@ -108,7 +108,7 @@ class AuditService implements WebRequestAware {
     }
 
     /**
-     * Persists an audit entry with request metadata and an HMAC integrity digest.
+     * Persists an audit entry with optional request metadata and an HMAC integrity digest.
      *
      * @param operation operation being audited
      * @param message audit message
@@ -121,12 +121,12 @@ class AuditService implements WebRequestAware {
         String username = securityService.currentUsername ?: SecurityService.USERNAME_SUPERADMIN
         LocalDateTime dateCreated = LocalDateTime.now()
 
-        Map log = buildLog(dateCreated, username, operation, message, objectName, stateBefore, stateAfter, getClientIp(request), request.getHeader('User-Agent'))
+        Map log = buildLog(dateCreated, username, operation, message, objectName, stateBefore, stateAfter, getClientIp(), getClientUserAgent())
         Map integrity = buildLogIntegrity(log)
 
         // We can not use the following to compute HMAC since they could be different on each request
-        log.port = getClientPort(request)
-        log.requestInfo = getClientRequestInfo(request)
+        log.port = getClientPort()
+        log.requestInfo = getClientRequestInfo()
 
         TAuditLog obj = new TAuditLog(log + integrity)
         obj.dateCreated = dateCreated
@@ -227,32 +227,71 @@ class AuditService implements WebRequestAware {
     }
 
     /**
-     * Returns the remote address from the request.
+     * Returns the remote address from the current request, if available.
      *
-     * @param request HTTP request
-     * @return request remote address
+     * @return remote address, or {@code null} when no request is available
      */
-    private String getClientIp(HttpServletRequest request) {
-        return request.getRemoteAddr()
+    private String getClientIp() {
+        HttpServletRequest currentRequest = getCurrentRequest()
+        if (currentRequest == null) {
+            return null
+        }
+
+        return currentRequest.getRemoteAddr()
     }
 
     /**
-     * Returns the remote port from the request.
+     * Returns the current request, or {@code null} when no request is available.
      *
-     * @param request HTTP request
-     * @return request remote port
+     * @return current HTTP request, or {@code null}
      */
-    private String getClientPort(HttpServletRequest request) {
-        return request.getRemotePort()
+    private HttpServletRequest getCurrentRequest() {
+        if (!hasRequest()) {
+            return null
+        }
+
+        return request
+    }
+
+    /**
+     * Returns the user agent from the current request.
+     *
+     * @return user agent, or {@code null} when no request is available
+     */
+    private String getClientUserAgent() {
+        HttpServletRequest currentRequest = getCurrentRequest()
+        if (currentRequest == null) {
+            return null
+        }
+
+        return currentRequest.getHeader('User-Agent')
+    }
+
+    /**
+     * Returns the remote port from the current request, if available.
+     *
+     * @return remote port, or {@code null} when no request is available
+     */
+    private String getClientPort() {
+        HttpServletRequest currentRequest = getCurrentRequest()
+        if (currentRequest == null) {
+            return null
+        }
+
+        return currentRequest.getRemotePort()
     }
 
     /**
      * Collects selected proxy and forwarding headers into a readable request information string.
      *
-     * @param request HTTP request to inspect
-     * @return non-empty selected headers joined into a string
+     * @return selected headers joined into a string, or {@code null} when no request is available
      */
-    private String getClientRequestInfo(HttpServletRequest request) {
+    private String getClientRequestInfo() {
+        HttpServletRequest currentRequest = getCurrentRequest()
+        if (currentRequest == null) {
+            return null
+        }
+
         List relevantHeaders = [
             'CF-Connecting-IP',        // Cloudflare: actual client IP behind its CDN
             'True-Client-IP',          // Akamai / other CDNs: actual client IP
@@ -272,7 +311,7 @@ class AuditService implements WebRequestAware {
 
         Map results = [:]
         for (header in relevantHeaders) {
-            String ip = request.getHeader(header)
+            String ip = currentRequest.getHeader(header)
             if (ip != null && ip.length() != 0 && !'unknown'.equalsIgnoreCase(ip)) {
                 results.put(header, ip)
             }
